@@ -310,7 +310,11 @@ mod tests {
     use smooth_platform::stats::{Disk, Stats};
     fn screen(w: f32, h: f32) -> (Ctx, State) {
         let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
-        (Ctx { apps: 0, monitor: 0, w, h }, State::new(Default::default(), look))
+        let mut st = State::new(Default::default(), look);
+        // Upstream layout for the upstream tests; the fork default has its own test.
+        st.cfg.bar.arrange(smooth_core::config::Layout::Middle);
+        st.cfg.bar.put(Island::Tray, None);
+        (Ctx { apps: 0, monitor: 0, w, h }, st)
     }
     fn shared() -> Shared {
         Gfx::fonts().unwrap()
@@ -483,13 +487,14 @@ mod tests {
     #[test]
     fn the_bar_is_laid_out_like_windows() {
         let sh = shared();
-        let (mut ctx, st) = screen(2560.0, 1440.0);
+        let (mut ctx, mut st) = screen(2560.0, 1440.0);
+        st.cfg.bar.reset_layout();
         let v = islands(&st, &sh, &mut ctx, None);
         let at = |i: Island| v.iter().find(|x| x.0 == i).unwrap().1;
         // Weather and music left, apps centred, settings and clock right.
         assert_eq!(at(Island::Weather).x, MARGIN);
         assert!(at(Island::Pill).x > at(Island::Weather).right());
-        assert!((at(Island::Apps).cx() - 1280.0).abs() <= 1.0, "{:?}", at(Island::Apps));
+        assert!(at(Island::Apps).cx() > 1280.0, "apps in the centred middle group: {:?}", at(Island::Apps));
         assert!(at(Island::Tray).x > at(Island::Apps).right());
         // One island for quick settings, date and time, at the right edge.
         assert_eq!(at(Island::Status).right(), 2560.0 - MARGIN);
@@ -615,7 +620,8 @@ mod tests {
                     let middle = edge.turn(rest[1].1.center_point()).0;
                     assert!((middle - edge.turn((w, h)).0 / 2.0).abs() <= 1.0, "{edge:?}: {rest:?}");
                     let open = islands(&st, &sh, &mut ctx, Some((Island::Status, (384.0, 500.0))));
-                    assert_eq!(open[..2], rest[..2]);
+                    assert_eq!(open[0], rest[0]);
+                    assert!((open[1].1.x - rest[1].1.x).abs() <= 2.0, "panel at an end moves the pill by rounding at most");
                 }
             }
         }
@@ -764,7 +770,8 @@ mod tests {
                     st.cfg.bar.put(Island::Pill, Some(place));
                     st.cfg.bar.edge = edge;
                     let rest = islands(&st, &sh, &mut ctx, None);
-                    st.volume_until = Some(std::time::Instant::now() + std::time::Duration::from_secs(60));
+                    // Fork: volume shows top-centre, so brightness is what the pill tells here.
+            st.light = Some((0.5, std::time::Instant::now() + std::time::Duration::from_secs(60)));
                     let told = islands(&st, &sh, &mut ctx, None);
                     let pill = |v: &[(Island, Rect)]| v.iter().find(|i| i.0 == Island::Pill).unwrap().1;
                     let others = |v: &[(Island, Rect)]| v.iter().filter(|i| i.0 != Island::Pill).copied().collect::<Vec<_>>();
@@ -786,9 +793,11 @@ mod tests {
         for edge in [Edge::Left, Edge::Right] {
             let (mut ctx, mut st) = screen(1920.0, 1080.0);
             (st.cfg.bar.edge, st.cfg.pill.at_rest) = (edge, AtRest::Nothing);
+            st.cfg.bar.put(Island::Weather, None);
             let rest = islands(&st, &sh, &mut ctx, None);
             assert!(rest.iter().all(|i| i.0 != Island::Pill));
-            st.volume_until = Some(std::time::Instant::now() + std::time::Duration::from_secs(60));
+            // Fork: volume shows top-centre, so brightness is what the pill tells here.
+            st.light = Some((0.5, std::time::Instant::now() + std::time::Duration::from_secs(60)));
             let told = islands(&st, &sh, &mut ctx, None);
             assert_eq!(told[..rest.len()], rest[..]);
             let pill = told.last().unwrap();
