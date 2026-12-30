@@ -734,6 +734,9 @@ impl Overlay {
         if first {
             self.carry(st, motion, None, |i| self.side.shows(i).then_some(true));
         }
+        // Fresh painting context: the one above borrowed `self` immutably, which
+        // `unite`/`trace` needed mutably. Volume and toast use this one.
+        let cx = Cx { gfx: &self.gfx, st, motion, ctx: self.ctx, scale: self.scale, lens: &self.lens };
         // An app's volume floats centred above the bar as its own glass, under every panel:
         // a preview's play button stays visible and clickable over it. It takes no clicks
         // itself (see `mask`/`hit`, which leave it out), so it blocks nothing either.
@@ -774,7 +777,6 @@ impl Overlay {
             }
             (None, None) => {}
         }
-        let cx = Cx { gfx: &self.gfx, st, motion, ctx: self.ctx, scale: self.scale, lens: &self.lens };
 
         // What floats: at most one popover, one sheet, one menu, one tooltip.
         let floating =
