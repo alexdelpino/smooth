@@ -513,6 +513,11 @@ pub struct Bar {
     pub recycle_bin: bool,
     pub middle_click_closes: bool,
     pub several: Several,
+    /// Renamed from upstream's `wheel`: a config written by upstream (or an old
+    /// trial of it) says `wheel = "nothing"`, which this fork always ignored
+    /// while the wheel turned the app's volume. Reading that key now would
+    /// silently switch the wheel off, so only `app_wheel` counts.
+    #[serde(rename = "app_wheel")]
     pub wheel: Wheel,
     pub marks: Marks,
     /// So many apps that were used lately stay at the end.
@@ -1616,6 +1621,20 @@ mod tests {
         let saved = Config::parse(&toml::to_string_pretty(&c).unwrap());
         assert!(saved.bar.middle_click_closes);
         assert!(!saved.bar.magnify);
+    }
+
+    #[test]
+    fn the_wheel_over_an_app_turns_its_volume_unless_told_otherwise() {
+        // A config from upstream says `wheel = "nothing"`; this fork never read
+        // that key, so it must not switch the wheel off now.
+        assert_eq!(Config::parse("[bar]\nwheel = \"nothing\"").bar.wheel, Wheel::Volume);
+        assert_eq!(Config::parse("[bar]\nmagnify = false").bar.wheel, Wheel::Volume);
+        // A choice made here is kept, under the new key.
+        let mut c = Config::parse("[bar]\napp_wheel = \"nothing\"");
+        assert_eq!(c.bar.wheel, Wheel::Nothing);
+        c.bar.wheel = Wheel::Windows;
+        assert_eq!(Config::parse(&toml::to_string_pretty(&c).unwrap()).bar.wheel, Wheel::Windows);
+        assert_eq!(c.reset(&["bar.app_wheel"]).bar.wheel, Wheel::Volume);
     }
 
     #[test]

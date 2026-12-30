@@ -422,7 +422,7 @@ fn keys_of(p: Page) -> &'static [&'static str] {
             "bar.recycle_bin",
             "bar.middle_click_closes",
             "bar.several",
-            "bar.wheel",
+            "bar.app_wheel",
             "bar.marks",
             "bar.recent",
             "bar.titles",

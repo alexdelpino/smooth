@@ -1186,7 +1186,10 @@ impl App {
     /// The wheel over an app of the bar.
     fn wheel_over(&mut self, id: String, monitor: isize, delta: i32) {
         // Alex's wheel: that app's volume, shown top-centre; the pill keeps the music.
-        if self.st.cfg.bar.wheel == Wheel::Volume && self.app_volume(&id, delta) {
+        // In volume mode it never falls through to cycling windows, even when
+        // the app has no program to match an audio session to.
+        if self.st.cfg.bar.wheel == Wheel::Volume {
+            self.app_volume(&id, delta);
             return;
         }
         let notch = if self.st.cfg.bar.wheel == Wheel::Windows { 120 } else { 60 };
