@@ -3,6 +3,10 @@
 What is under a version here becomes the text of its release, and what the program shows before it updates. So it is written for
 those who use Smooth: what they will notice, in plain words.
 
+## 0.7.11
+
+Fork build on upstream 0.7.1, with Alex's mod (wheel volume, layout, chevron, calendar).
+
 ## 0.7.1
 
 ### Fixed

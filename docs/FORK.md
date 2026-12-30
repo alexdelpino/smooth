@@ -30,3 +30,16 @@ fork copy goes.
   `level()` drew them again; only `level()` draws now).
 - Force an island back after Settings removed it, or ignore an upstream
   setting. Defaults may differ; choices may not.
+
+## Updates
+
+- The in-app updater points at this fork (`REPO` in `crates/core/src/release.rs`),
+  never upstream, so an update cannot wipe the mod.
+- Fork version: upstream X.Y.Z becomes X.Y.(Z*10+1); fork-only fixes use
+  Z*10+2..9 (`.github/fork/bump.py`).
+- `.github/workflows/fork-update.yml` checks upstream daily: a clean merge is
+  bumped, pushed, built on Windows and published as a fork release; running
+  copies then offer it in Settings > About (one click, sha256, rollback).
+  A conflicting merge opens an issue and publishes nothing.
+- Pushes to the fork branch also build and publish the current fork version.
+- Only x64 is published; ARM copies get no fork update offer.
