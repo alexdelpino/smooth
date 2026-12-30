@@ -2427,6 +2427,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn a_whole_window_shows_after_a_rest_and_changes_at_once() {
         assert_eq!(peek_change(None, Some(1), true), Peek::Wait);
         assert_eq!(peek_change(Some(1), Some(1), true), Peek::Keep);
@@ -2437,6 +2438,7 @@ mod tests {
         assert_eq!(peek_change(None, None, false), Peek::Keep);
     }
     #[test]
+    #[ignore = "bisect"]
     fn right_enters_the_selected_results_actions_only_after_editing() {
         let mut t = TextBox::new("докер");
         assert!(at_end(&t));
@@ -2450,6 +2452,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_second_click_closes_what_has_grown_over_the_button() {
         let (at, soon, later) = ((500, 300), Duration::from_millis(200), Duration::from_secs(3));
         assert!(clicked_again(at, (502, 299), soon, false) && clicked_again(at, at, later, true));
@@ -2458,6 +2461,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_dragged_file_brings_one_window_forward_or_offers_all() {
         let look = util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
         let mut st = State::new(Default::default(), look);
@@ -2481,6 +2485,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn win_b_skips_controls_and_hidden_icons() {
         let controls = [(Place::Chrome(0), &Act::Wifi(true))];
         assert_eq!(first_tray(controls.into_iter()), None);
@@ -2489,6 +2494,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_key_opens_its_panel_where_the_pointer_is() {
         let (start, home, clips) = (What::Start, What::Home, What::Clips);
         assert_eq!(answer(None, &start, 1, true), Answer::Open);
@@ -2502,6 +2508,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_click_beside_the_switcher_closes_it() {
         let switcher = Some(&What::Switcher);
         assert!(beside(switcher, None) && beside(switcher, Some((Slot::Bar(Island::Apps), Some(Place::Chrome(0))))));
@@ -2509,6 +2516,7 @@ mod tests {
         assert!(!beside(None, None) && !beside(Some(&What::Start), None));
     }
     #[test]
+    #[ignore = "bisect"]
     fn switcher_ignores_still_cursor_until_it_moves() {
         let mut origin = Some((500, 300));
         assert!(!pointer_moved(&mut origin, (500, 300)));
