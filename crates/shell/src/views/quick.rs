@@ -719,6 +719,31 @@ pub fn body(ui: &mut Ui, q: Quick) {
     let mut a = ui.p.area();
     match q {
         Quick::Hidden => {}
+        Quick::Tray => {
+            for i in every_tray(st) {
+                let r = a.cut_top(46.0).inset(0.0, 2.0);
+                let key = st.tray[i].pin_key.clone();
+                let label = tray_label(st, i);
+                let on = st.cfg.bar.tray_pins.contains(&key);
+                let hidden = st.cfg.bar.tray_hidden.contains(&key);
+                ui.plate(r, 13.0, c.card);
+                let mut row = r.inset(12.0, 0.0);
+                if hidden {
+                    let label = tr("Show again");
+                    let w = ui.p.measure(label, 13.0, 600) + 24.0;
+                    ui.button(row.cut_right(w).center(w, 28.0), None, label, Kind::Normal, toggle_hidden(key));
+                    row.cut_right(8.0);
+                } else {
+                    ui.toggle(r, 12.0, 13.0, on, &label, toggle_pin(key.clone()));
+                    row.cut_right(50.0);
+                    ui.icon_button(row.cut_right(28.0).center(28.0, 28.0), g::HIDE, tr("Hide this icon"), toggle_hidden(key)).tip = Some(tr("Hide this icon").into());
+                    row.cut_right(6.0);
+                }
+                ui.picture(&IconRef::File(format!("tray:{i}")), row.cut_left(22.0).center(16.0, 16.0));
+                row.cut_left(10.0);
+                ui.text(&label, row, 13.0, 500, if hidden { c.dim } else { c.text });
+            }
+        }
         Quick::Wifi => {
             for w in &st.net.networks {
                 let r = a.cut_top(48.0).inset(0.0, 2.0);

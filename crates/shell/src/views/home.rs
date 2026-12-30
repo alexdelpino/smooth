@@ -613,7 +613,7 @@ pub fn draw_calendar(ui: &mut Ui) {
     let w = ui.p.measure(&time, 30.0, 600) + 6.0;
     ui.right(&time, head.cut_right(w), 30.0, 600, c.text);
     ui.text(tr("Notifications"), rect(head.x, head.y + 2.0, head.w, 26.0), 19.0, 600, c.text);
-    ui.text(&capital(&long_date(st.today())), rect(head.x, head.y + 28.0, head.w, 18.0), 12.5, 400, c.dim);
+    ui.text(&capital(&st.long_date(st.today())), rect(head.x, head.y + 28.0, head.w, 18.0), 12.5, 400, c.dim);
     a.cut_top(12.0);
     // Calendar pinned to the bottom, focus just above it; notifications
     // take everything that is left and scroll.

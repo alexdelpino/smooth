@@ -938,14 +938,6 @@ impl App {
         // Keyboard users can have their pointer on an entirely different monitor.
         if let (Some(t), Some(screen)) = (self.st.tray.get(i).cloned(), self.screen(at.monitor)) {
             let input = screen.input;
-            // The chevron dropdown is topmost glass: left open, it sits over
-            // the menu the icon is about to show (Explorer's eject list, say)
-            // and that menu only surfaces once the dropdown eventually goes.
-            // Like Windows, choosing an icon closes the dropdown at once, so
-            // the menu appears straight away.
-            if self.panel() == Some(&What::Quick(Quick::Hidden)) {
-                self.close(false);
-            }
             let mut point = (at.x, at.y);
             if screen.edge.upright() && matches!(at.slot, Slot::Bar(_)) {
                 // Programs open their menus at that point, above or below it. This way it is beside the bar.
@@ -954,6 +946,15 @@ impl App {
                 point = (r.x, r.y);
             }
             let (x, y, place) = screen.on_desktop(point, at.from);
+            // The chevron dropdown is topmost glass: left open, it sits over
+            // the menu the icon is about to show (Explorer's eject list, say)
+            // and that menu only surfaces once the dropdown eventually goes.
+            // Like Windows, choosing an icon closes the dropdown at once, so
+            // the menu appears straight away. Done after reading the screen,
+            // which closing would borrow against.
+            if self.panel() == Some(&What::Quick(Quick::Hidden)) {
+                self.close(false);
+            }
             // Some programs open their menu with the left button too.
             if c == tray::Click::Right || self.shown.panel.is_none() || self.tray_in_panel() {
                 self.begin_tray_menu(input, t.hwnd, tray::owner_pid(&t));

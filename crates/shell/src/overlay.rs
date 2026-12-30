@@ -741,9 +741,9 @@ impl Overlay {
         match (self.volume.as_mut(), want_volume) {
             (Some(s), Some(r)) => s.update(&cx, &What::AppVolume, r, dirty, motion.follow())?,
             (None, Some(r)) => {
-                let s = Surface::new(&cx, &self.style, size, &What::AppVolume, r, edge)?;
+                let s = Surface::new(&cx, &self.style, size, &What::AppVolume, r, (0.5, 0.0))?;
                 self.bars.Children()?.InsertAtTop(&s.glass.root)?;
-                let at = (r.cx(), if bottom { r.bottom() } else { r.y });
+                let at = (r.cx(), r.y);
                 s.glass.pop_in((at.0 * self.scale, at.1 * self.scale), motion.popover())?;
                 self.volume = Some(s);
             }
@@ -864,7 +864,7 @@ impl Overlay {
                     }
                     let at = match &p.what {
                         What::Menu(_) => (p.from.x, p.from.y),
-                        What::Start => (r.cx(), if bottom { r.bottom() } else { r.y }),
+                        What::Start => (r.cx(), if edge == Edge::Bottom { r.bottom() } else { r.y }),
                         _ if anchor == (0.5, 0.5) => (r.cx(), r.cy()),
                         What::Switcher => foot(r),
                         _ => edge.turn((edge.turn(p.from.center_point()).0, edge.turn(foot(r)).1)),
