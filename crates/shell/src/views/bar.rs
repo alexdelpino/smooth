@@ -1590,13 +1590,8 @@ fn says(f: &mut Flow, st: &State, ctx: Ctx, what: Pill, wide: f32) {
                 f.add(96.0, |ui, r| ui.text(&name, r, 13.0, 600, c.text));
                 f.gap(12.0);
             }
-            f.add(130.0, |ui, r| {
-                let b = rect(r.x, r.cy() - 3.0, r.w, 6.0);
-                ui.p.fill(b, 3.0, c.track);
-                ui.p.fill(rect(b.x, b.y, (b.w * v).max(if v > 0.0 { 6.0 } else { 0.0 }), b.h), 3.0, c.accent);
-            });
-            f.gap(12.0);
-            f.sized(&percent(v), "100%", 13.0, 600, c.text);
+            // `level` draws the bar and the percent; drawing them here too
+            // showed both twice in the app-volume pill.
             level(f, v, wide);
         }
         Pill::Light => {
