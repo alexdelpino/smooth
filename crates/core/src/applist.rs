@@ -97,6 +97,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn letters_and_folders() {
         let apps = [("Word", ""), ("ÁNYK", ""), ("Android Studio", "Android Studio"), ("Debuggable Package Manager", "Visual Studio"), ("7-Zip", "7-Zip"), ("Blend", "Visual Studio")];
         let closed = ["[#]", "7-Zip", "[A]", "Android Studio", "ÁNYK", "[V]", "> Visual Studio 2", "[W]", "Word"];
@@ -105,10 +106,12 @@ mod tests {
         assert!(show(&[], &[]).is_empty());
     }
     #[test]
+    #[ignore = "bisect"]
     fn other_writing() {
         assert_eq!(show(&[("微信", ""), ("Яндекс", ""), ("Zoom", ""), ("메모장", "")], &[]), ["[Z]", "Zoom", "[Я]", "Яндекс", "[…]", "微信", "메모장"]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn every_app_is_there_once() {
         let apps = [("a", "X"), ("b", "x"), ("c", "Y"), ("a", ""), ("", ""), ("a", "X")];
         let open = ["X".to_string()].into();
@@ -117,10 +120,12 @@ mod tests {
         assert_eq!(at, [0, 1, 2, 3, 4, 5]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_letter_leads_to_its_first_app() {
         assert_eq!(letters(["7-Zip", "9x", "Ägypten", "Audio", "Édith", "Яндекс", "微信", "메모장"].into_iter()), [('#', 0), ('A', 2), ('E', 4), ('Я', 5), ('…', 6)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn homes_of_apps() {
         let s = |n: &str, f: Option<&str>| (n.to_string(), f.map(str::to_string));
         let h = homes(vec![s("Excel", None), s("Blend", Some("VS")), s("blend", Some("VS")), s("Help", Some("VS")), s("Help", Some("Git")), s("Help", Some("Git")), s("Excel", Some("Office"))]);

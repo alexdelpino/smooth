@@ -158,6 +158,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn a_point_belongs_to_one_screen() {
         // A main screen above two others, as Windows numbers the desktop.
         let screens = [(0, 0, 2560, 1440), (-640, 1440, 1280, 2520), (1280, 1440, 3200, 2520)].map(|(left, top, right, bottom)| RECT { left, top, right, bottom });

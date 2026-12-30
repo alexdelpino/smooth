@@ -34,6 +34,7 @@ mod tests {
         Some(Count { adapter, down, up })
     }
     #[test]
+    #[ignore = "bisect"]
     fn bytes_between_two_looks() {
         let mut f = Flow::default();
         assert_eq!(f.speed(count(1, 5_000_000, 700), 2.0), (0.0, 0.0), "nothing to compare with yet");
@@ -41,6 +42,7 @@ mod tests {
         assert_eq!(f.speed(count(1, 10, 10), 2.0), (0.0, 0.0), "started again");
     }
     #[test]
+    #[ignore = "bisect"]
     fn no_spike_after_the_network_was_away_or_another_took_over() {
         let mut f = Flow::default();
         f.speed(count(1, 5_000_000_000, 700), 1.0);

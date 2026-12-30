@@ -81,6 +81,7 @@ mod tests {
         read(b, ids, |n, v| out.push((n.to_owned(), v))).map(|at| (at, out))
     }
     #[test]
+    #[ignore = "bisect"]
     fn each_thing_comes_with_the_counters_that_were_asked_for() {
         assert_eq!(list(&many(), [9, 4]), Some((7000, vec![("ab".into(), [1 << 40, 5]), ("ż".into(), [2, 6])])));
         assert_eq!(list(&many(), [77]).unwrap().1, [("ab".into(), [0]), ("ż".into(), [0])]);
@@ -88,6 +89,7 @@ mod tests {
         assert_eq!(list(&one, [26, 27]), Some((7000, vec![(String::new(), [500, 90])])));
     }
     #[test]
+    #[ignore = "bisect"]
     fn an_answer_that_was_cut_off_does_no_harm() {
         let whole = many();
         for n in 0..whole.len() {

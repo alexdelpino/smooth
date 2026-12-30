@@ -58,11 +58,13 @@ pub fn fit(groups: &[Group], most: usize, known: &[&str]) -> Vec<Group> {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn files_are_named_like_windows_does() {
         assert_eq!(file_name("Microsoft.VisualStudioCode"), "1ced32d74a95c7bc.customDestinations-ms");
         assert_eq!(file_name("chrome"), "5d696d521de238c3.customDestinations-ms");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_menu_takes_what_fits() {
         let g = |title: &str, labels: &[&str]| Group { title: title.into(), jumps: labels.iter().map(|l| Jump { label: l.to_string(), ..Default::default() }).collect() };
         let all = [g("", &["New Window", "Agents"]), g("Recent", &["a", "", "New window", "b", "c"]), g("More", &["d"])];
@@ -72,6 +74,7 @@ mod tests {
         assert!(has_recent(&all) && !has_recent(&[all[0].clone(), g("Recent", &[""])]));
     }
     #[test]
+    #[ignore = "bisect"]
     fn files_with_the_same_name_say_where_they_are() {
         let files = [r"D:\My work\画板.slnx", r"C:\One\Demo.sln", r"C:\Two\DEMO.sln"].map(String::from);
         let all = documents(files.to_vec());

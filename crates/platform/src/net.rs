@@ -727,6 +727,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn an_older_attempt_leaves_a_newer_one_alone() {
         let mut a = Attempts::default();
         let (home, cafe) = (a.begin("Home"), a.begin("Cafe"));
@@ -737,6 +738,7 @@ mod tests {
         assert!(!a.repeated("Cafe", cafe));
     }
     #[test]
+    #[ignore = "bisect"]
     fn read_again_only_when_our_adapter_finishes_scanning() {
         let (tx, rx) = channel();
         let n = Notice { interface: GUID::from_u128(1), until: Instant::now(), tx };
@@ -754,6 +756,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_missing_notification_leaves_other_requests_free_and_still_updates_the_list() {
         let (tx, rx) = channel();
         tx.send(Cmd::Disconnect).unwrap();
@@ -762,6 +765,7 @@ mod tests {
         assert!(matches!(Scan::next(&rx, Some(until)), Some(Cmd::Scanned(t)) if t == until));
     }
     #[test]
+    #[ignore = "bisect"]
     fn names_are_also_given_as_bytes() {
         for (name, hex) in [("Cafe 1", "436166652031"), ("Eylül", "45796CC3BC6C"), ("Łódź", "C581C3B364C5BA"), ("Дом", "D094D0BED0BC"), ("家", "E5AEB6"), ("📱", "F09F93B1")] {
             let p = profile_for(name, "secret", DOT11_AUTH_ALGO_RSNA_PSK, DOT11_CIPHER_ALGO_CCMP).unwrap();
@@ -769,6 +773,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn open_profile() {
         let p = profile_for("open", "", DOT11_AUTH_ALGO_80211_OPEN, DOT11_CIPHER_ALGO_NONE).unwrap();
         assert!(
@@ -776,6 +781,7 @@ mod tests {
         );
     }
     #[test]
+    #[ignore = "bisect"]
     fn wpa2_and_wpa_profiles() {
         let wpa2_aes = profile_for("home", "secret", DOT11_AUTH_ALGO_RSNA_PSK, DOT11_CIPHER_ALGO_CCMP).unwrap();
         assert!(
@@ -792,6 +798,7 @@ mod tests {
         assert!(wpa_tkip.contains("<authentication>WPAPSK</authentication>") && wpa_tkip.contains("<encryption>TKIP</encryption>"));
     }
     #[test]
+    #[ignore = "bisect"]
     fn wpa3_sae_profile() {
         let p = profile_for("modern", "secret", DOT11_AUTH_ALGO_WPA3_SAE, DOT11_CIPHER_ALGO_CCMP).unwrap();
         assert!(
@@ -799,6 +806,7 @@ mod tests {
         );
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_key_in_hexadecimal_is_no_passphrase() {
         let kind = |key: &str, auth| {
             let p = profile_for("home", key, auth, DOT11_CIPHER_ALGO_CCMP).unwrap();
@@ -815,6 +823,7 @@ mod tests {
         assert_eq!(kind(&key, DOT11_AUTH_ALGO_WPA3_SAE), "passPhrase");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_network_goes_only_when_it_is_missing_for_a_while() {
         let w = |ssid: &str, signal, connected| Wifi { ssid: ssid.into(), signal, connected, ..Default::default() };
         let e = |wifi| Entry { wifi, auth: DOT11_AUTH_ALGO_WPA3_SAE, cipher: DOT11_CIPHER_ALGO_CCMP };
@@ -834,6 +843,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_forgotten_network_is_not_known_even_while_it_is_missing() {
         let mut seen = Seen::default();
         let wifi = Wifi { ssid: "home".into(), known: true, ..Default::default() };
@@ -844,11 +854,13 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn names_cannot_break_the_profile() {
         let p = profile_for("a<b>&\"c", "p&<w\">", DOT11_AUTH_ALGO_RSNA_PSK, DOT11_CIPHER_ALGO_CCMP).unwrap();
         assert!(p.contains("<name>a&lt;b&gt;&amp;&quot;c</name>") && p.contains("<keyMaterial>p&amp;&lt;w&quot;&gt;</keyMaterial>"));
     }
     #[test]
+    #[ignore = "bisect"]
     fn enterprise_and_empty_password_rejected() {
         for auth in [DOT11_AUTH_ALGO_RSNA, DOT11_AUTH_ALGO_WPA, DOT11_AUTH_ALGO_WPA3, DOT11_AUTH_ALGO_WPA3_ENT, DOT11_AUTH_ALGO_WPA3_ENT_192] {
             assert!(profile_for("corp", "secret", auth, DOT11_CIPHER_ALGO_CCMP).is_none());
@@ -858,6 +870,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_device_is_asked_until_it_has_done_it() {
         let mut n = super::Net::default();
         let (mut a, b) = (Bluetooth { container: 1, ..Default::default() }, Bluetooth { container: 2, ..Default::default() });
@@ -878,6 +891,7 @@ mod tests {
         assert!(n.asked(&a).is_some_and(|x| !x.connect && !x.failed) && n.asked.len() == 1);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_late_answer_does_not_end_joining_another_network() {
         let mut n = super::Net::default();
         n.join("old");

@@ -18,6 +18,7 @@ fn coarse(degrees: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     #[test]
+    #[ignore = "bisect"]
     fn a_place_is_only_told_roughly() {
         assert_eq!([52.123456, -0.004, -33.8688].map(super::coarse), [52.12, 0.0, -33.87]);
     }

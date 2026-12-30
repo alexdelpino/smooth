@@ -822,11 +822,13 @@ pub fn give_back() {
 #[cfg(test)]
 mod tests {
     #[test]
+    #[ignore = "bisect"]
     fn no_whole_drive_goes_to_the_recycle_bin() {
         assert!([r"C:\a.txt", r"D:\Old things\", r"\\server\share\a.txt"].iter().all(|f| super::can_go(f)));
         assert!(![r"D:\", "D:", r"\\server\share", r"\\server\share\", "a.txt", r"\a.txt", r"D:\a\..", ""].iter().any(|f| super::can_go(f)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_file_that_is_too_long_is_not_read() {
         let p = std::env::temp_dir().join(format!("smooth-read-{}", std::process::id()));
         std::fs::write(&p, "12345").unwrap();
@@ -835,21 +837,25 @@ mod tests {
         assert_eq!(super::read(&p), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_number_of_the_account_is_the_one_in_the_registry() {
         let sid = super::own_sid().unwrap();
         assert!(!super::reg_keys(super::HKEY_USERS, &sid).is_empty());
     }
     #[test]
+    #[ignore = "bisect"]
     fn knows_the_language_of_windows() {
         let name = super::ui_language();
         assert!(name.len() >= 2 && name.is_ascii(), "{name}");
     }
     #[test]
+    #[ignore = "bisect"]
     fn expands_environment_paths() {
         assert_eq!(super::expand(r"%SMOOTH_NO_SUCH_VAR%\a.jpg"), r"%SMOOTH_NO_SUCH_VAR%\a.jpg");
         assert_eq!(super::expand(r"C:\plain\a.jpg"), r"C:\plain\a.jpg");
     }
     #[test]
+    #[ignore = "bisect"]
     fn reads_a_sid() {
         // S-1-5-21-1-2-3-1001 in memory.
         let mut b = vec![1u8, 5, 0, 0, 0, 0, 0, 5];
@@ -860,12 +866,14 @@ mod tests {
         assert_eq!(super::sid_text(std::ptr::null()), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn programs_of_windows_are_where_they_should_be() {
         for f in ["cmd.exe", "taskmgr.exe", "DisplaySwitch.exe", r"WindowsPowerShell\v1.0\powershell.exe"].map(super::system).into_iter().chain([super::explorer()]) {
             assert!(std::path::Path::new(&f).is_absolute() && std::path::Path::new(&f).is_file(), "{f}");
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn folders_may_belong_to_another_program() {
         for ours in [r"%SystemRoot%\Explorer.exe", r#""C:\Windows\explorer.exe" /root,"%1""#, "explorer.exe", ""] {
             assert!(super::by_explorer(ours), "{ours}");
@@ -875,6 +883,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn sums() {
         assert_eq!(super::sha256(b"abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
     }

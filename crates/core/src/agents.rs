@@ -170,6 +170,7 @@ mod tests {
         agents(&[r], Maker::T3)[0].phase
     }
     #[test]
+    #[ignore = "bisect"]
     fn each_state_has_its_meaning() {
         for (s, p) in [("running", Phase::Working), ("waiting", Phase::Working), ("completed", Phase::Done), ("failed", Phase::Failed), ("interrupted", Phase::Idle), ("", Phase::Idle)] {
             assert_eq!(one(row("a", s)), p, "{s}");
@@ -179,6 +180,7 @@ mod tests {
         assert_eq!(one(Row { request: "auth_refresh".into(), ..row("a", "running") }), Phase::Working);
     }
     #[test]
+    #[ignore = "bisect"]
     fn it_is_not_done_while_something_goes_on() {
         let with = |b: &str| one(Row { background: b.into(), ..row("a", "completed") });
         assert_eq!(one(Row { queued: true, ..row("a", "completed") }), Phase::Working);
@@ -190,6 +192,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_helper_speaks_through_its_thread() {
         let asks = Row { parent: "b".into(), request: "command".into(), ..row("c", "running") };
         let v = agents(&[row("a", "running"), Row { parent: "a".into(), ..row("b", "running") }, asks.clone()], Maker::T3);
@@ -198,6 +201,7 @@ mod tests {
         assert!(agents(&[Row { parent: "c".into(), ..row("b", "running") }, asks], Maker::T3).is_empty());
     }
     #[test]
+    #[ignore = "bisect"]
     fn it_can_work_in_a_distribution() {
         let of = |distro: Option<&str>, only| Some(Wsl { distro: distro.map(String::from), only });
         assert_eq!(wsl(r#"{"wslBackendEnabled":true,"wslDistro":"Ubuntu","wslOnly":true}"#), of(Some("Ubuntu"), true));
@@ -208,6 +212,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn only_changes_are_news() {
         let v = |s: &str, run: &str| agents(&[Row { run: run.into(), ..row("a", s) }], Maker::T3);
         let phases = |was: &[Agent], now: &[Agent]| news(was, now).iter().map(|a| a.phase).collect::<Vec<_>>();

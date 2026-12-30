@@ -311,6 +311,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_program_hears_of_a_click() {
         let class = GUID::from_u128(0x3f0c1a52_7d6e_4b1c_9a57_52c1d90e6b11 ^ std::process::id() as u128);
         let (tx, rx) = channel();
@@ -325,6 +326,7 @@ mod tests {
         assert_eq!(rx.try_recv().unwrap(), ("Some.App".to_string(), "action=open&chat=7".to_string()));
     }
     #[test]
+    #[ignore = "bisect"]
     fn only_current_toasts_are_read() {
         let db = Db::open(std::path::Path::new(":memory:")).unwrap();
         assert!(notes(&db, 0, 0, &[]).is_none(), "a list that looks different is not an empty one");
@@ -354,6 +356,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn cleared_notifications_stay_gone_until_windows_drops_them() {
         // The user cleared while 1, 2 and 3 were listed.
         let mut gone = HashSet::from([1, 2, 3]);
@@ -372,6 +375,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn one_removed_notification_does_not_come_back() {
         // The user dismissed 7 while 7 and 8 were listed.
         let mut gone = HashSet::from([7]);

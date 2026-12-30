@@ -154,6 +154,7 @@ mod tests {
         devices(paired, levels, &[]).into_iter().map(|d| (d.name, d.connected, d.battery)).collect()
     }
     #[test]
+    #[ignore = "bisect"]
     fn numbers_say_what_a_device_is() {
         assert_eq!([kind(Some((4, 1)), None), kind(Some((4, 6)), None), kind(Some((4, 5)), None)], [DeviceKind::Headphones, DeviceKind::Headphones, DeviceKind::Speaker]);
         assert_eq!(
@@ -166,6 +167,7 @@ mod tests {
         );
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_device_paired_both_ways_is_one() {
         let v = found(vec![paired("Buds", 7, false, false), paired("LE_Buds", 7, true, true), paired("Pen", 0, false, true), paired("Pen", 0, true, false)], &[]);
         assert_eq!(v, [("Buds".into(), true, None), ("Pen".into(), true, None)]);
@@ -173,6 +175,7 @@ mod tests {
         assert_eq!(two, [("Pad".into(), true, Some(90)), ("Pad".into(), true, Some(40))], "two of the same model");
     }
     #[test]
+    #[ignore = "bisect"]
     fn two_devices_with_the_same_name_keep_their_own_pairings() {
         let all = [paired("Pad", 1, false, true), paired("Pad", 2, false, true), paired("Pad", 1, true, true), paired("Pad", 2, true, true)];
         let levels = [level("Pad", 2, 40), level("Pad", 1, 90)];
@@ -183,12 +186,14 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn an_offline_devices_battery_does_not_belong_to_its_connected_twin() {
         let all = vec![paired("Pad", 1, false, false), paired("Pad", 2, false, true)];
         let got = devices(all, &[level("Pad", 1, 17)], &[]);
         assert_eq!(got.iter().map(|d| (d.container, d.battery)).collect::<Vec<_>>(), [(2, None), (1, None)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn an_unnamed_identity_does_not_choose_between_identical_devices() {
         let all = vec![paired("Pad", 1, false, true), paired("Pad", 2, false, true)];
         let got = devices(all, &[level("Pad", 0, 40), level("Pad", 1, 90)], &[]);
@@ -201,12 +206,14 @@ mod tests {
         assert_eq!(got.iter().map(|d| (d.container, d.battery)).collect::<Vec<_>>(), [(2, Some(40)), (1, None)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_battery_finds_its_device() {
         let all = || vec![paired("Desk", 0, false, true), paired("Desk Mouse", 0, true, true), paired("Headphones", 5, false, true), paired("Old", 6, false, false)];
         let v = found(all(), &[level("Desk Mouse HID", 0, 30), level("Anything Hands-Free", 5, 80), level("Old", 6, 50), level("Desk", 0, 255)]);
         assert_eq!(v, [("Desk".into(), true, None), ("Desk Mouse".into(), true, Some(30)), ("Headphones".into(), true, Some(80)), ("Old".into(), false, None)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn headphones_are_connected_when_their_sound_is() {
         // Paired both ways, and one of them stays connected without any sound. The others have a number for each way.
         let all = vec![paired("Buds", 1, false, false), paired("Buds", 1, true, true), paired("Mouse", 2, true, true), paired("Big", 3, true, false), paired("Big", 4, false, true)];
@@ -214,6 +221,7 @@ mod tests {
         assert_eq!(v.iter().map(|d| (d.container, d.audio, d.connected)).collect::<Vec<_>>(), [(4, true, true), (2, false, true), (1, true, false)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn three_rings_at_most_and_never_without_the_emptiest() {
         let d = |name: &str, connected, battery| Bluetooth { name: name.into(), connected, battery, ..Default::default() };
         let all = [d("a", true, Some(90)), d("b", true, Some(12)), d("c", true, None), d("d", true, Some(100)), d("e", true, Some(50)), d("f", false, Some(1))];

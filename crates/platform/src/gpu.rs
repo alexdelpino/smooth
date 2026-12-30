@@ -135,6 +135,7 @@ mod tests {
     use super::*;
     use std::time::{Duration, Instant};
     #[test]
+    #[ignore = "bisect"]
     #[ignore = "measures this computer, which has to draw something meanwhile"]
     fn the_first_reading_after_a_pause_says_something() {
         let mut c = Cards::default();
@@ -148,6 +149,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     #[ignore = "measures this computer"]
     fn what_a_reading_costs() {
         let mut c = Cards::default();

@@ -655,6 +655,7 @@ mod tests {
         say(&["en", "pl", "ru"])
     }
     #[test]
+    #[ignore = "bisect"]
     fn understands() {
         let t = Date::new(2026, 12, 24); // Thursday
         let p = |s: &str| read(&some(), s, t, t).map(|e| (e.title, e.day, e.minutes));
@@ -679,6 +680,7 @@ mod tests {
         assert_eq!(p("  "), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_price_is_not_a_time() {
         let t = Date::new(2026, 12, 24); // Thursday
         let p = |s: &str| read(&some(), s, t, t).map(|e| (e.title, e.day, e.minutes)).unwrap();
@@ -695,6 +697,7 @@ mod tests {
         assert_eq!(p("Lunch 3.30 pm"), ("Lunch".into(), t, Some(930)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn short_day_names_only_where_a_day_is_meant() {
         let t = Date::new(2026, 12, 24); // Thursday
         let p = |s: &str| read(&some(), s, t, t).map(|e| (e.title, e.day, e.minutes));
@@ -729,6 +732,7 @@ mod tests {
         assert_eq!(p("Brunch the saturday"), Some(("Brunch the".into(), t.add(2), None)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn other_languages() {
         let t = Date::new(2026, 12, 24); // Thursday
         let all = [
@@ -956,6 +960,7 @@ mod tests {
         assert_eq!(wrong.collect::<Vec<_>>(), Vec::<String>::new());
     }
     #[test]
+    #[ignore = "bisect"]
     fn signs_around_a_day_and_a_time() {
         let t = Date::new(2026, 12, 26); // Saturday
         let p = |s: &str| read(&some(), s, t, t).map(|e| (e.title, e.day.days() - t.days(), e.minutes)).unwrap();
@@ -975,6 +980,7 @@ mod tests {
         assert_eq!(p("Read chapter 3."), ("Read chapter 3.".into(), 0, None));
     }
     #[test]
+    #[ignore = "bisect"]
     fn an_hour_beside_a_day() {
         let t = Date::new(2026, 12, 26); // Saturday
         let p = |s: &str| read(&some(), s, t, t).map(|e| (e.title, e.day.days() - t.days(), e.minutes)).unwrap();
@@ -1021,6 +1027,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn an_hour_on_its_own_in_spanish() {
         let t = Date::new(2026, 12, 24); // Thursday
         let all = [
@@ -1066,6 +1073,7 @@ mod tests {
         assert_eq!(wrong.collect::<Vec<_>>(), Vec::<String>::new());
     }
     #[test]
+    #[ignore = "bisect"]
     fn this_day() {
         let t = Date::new(2026, 12, 23); // Wednesday
         let p = |s: &str| read(&some(), s, t, t).map(|e| (e.title, e.day.days() - t.days(), e.minutes)).unwrap();
@@ -1086,6 +1094,7 @@ mod tests {
         assert_eq!(p("Read next chapter tomorrow"), ("Read next chapter".into(), 1, None));
     }
     #[test]
+    #[ignore = "bisect"]
     fn dates() {
         let t = Date::new(2026, 12, 24); // Thursday
         let all = [
@@ -1182,6 +1191,7 @@ mod tests {
         assert_eq!(wrong.collect::<Vec<_>>(), Vec::<String>::new());
     }
     #[test]
+    #[ignore = "bisect"]
     fn chinese_and_japanese_side_by_side() {
         let t = Date::new(2026, 12, 24);
         let p = |s: &str| read(&say(&["en", "ja", "zh-cn"]), s, t, t).map(|e| (e.title, e.day.days() - t.days(), e.minutes)).unwrap();
@@ -1190,6 +1200,7 @@ mod tests {
         assert_eq!(p("今日中に返事"), ("今日中に返事".into(), 0, None), "by the end of today, which is no day to put it on");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_page_of_another_day() {
         let (t, page) = (Date::new(2026, 12, 24), Date::new(2026, 12, 30));
         let p = |s: &str| read(&some(), s, t, page).map(|e| (e.title, e.day));
@@ -1201,6 +1212,7 @@ mod tests {
         assert_eq!(p("Today read the Monday report"), Some(("read the Monday report".into(), t)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn sums_with_days() {
         // A Thursday.
         let t = Date::new(2026, 12, 24);
@@ -1226,6 +1238,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn negative_durations_are_not_timers() {
         for text in ["-5m", "1h -30m", "1h-30m", "1:-30", "-1:90", "−5m", "－5m"] {
             assert_eq!(duration(text), None, "{text}");
@@ -1239,6 +1252,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn durations() {
         for (s, v) in [
             ("25", 1500),

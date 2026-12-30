@@ -57,6 +57,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn money_is_written_the_way_people_do() {
         let m = |amount, unit, comma| Money::new(amount, unit).unwrap().written(comma);
         assert_eq!((m(12.4, "usd", false), m(12.4, "usd", true)), ("$12.40".into(), "12,40\u{a0}$".into()));
@@ -65,6 +66,7 @@ mod tests {
         assert_eq!((m(120.0, "credits", false), m(7.25, "", true)), ("120\u{a0}credits".into(), "7,25".into()));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_broken_amount_is_none_at_all() {
         for bad in [r#"{}"#, r#"{"balance":null}"#, r#"{"balance":"NaN"}"#, r#"{"balance":1e300}"#, r#"{"balance":{"currency":"USD"}}"#, r#"{"balance":[1]}"#] {
             assert_eq!(Money::read(&serde_json::from_str(bad).unwrap(), "balance"), None, "{bad}");

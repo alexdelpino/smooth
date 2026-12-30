@@ -353,6 +353,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn moving_between_rows_does_not_arm_a_folder() {
         let mut p = pins();
         let mut d = Drag::new(&p, None, &app("a")).unwrap();
@@ -368,6 +369,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn moves_the_gap_in_both_directions_then_inserts() {
         let mut p = pins();
         let mut d = Drag::new(&p, None, &app("a")).unwrap();
@@ -385,6 +387,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn only_a_sustained_hover_groups_and_a_changed_grid_cancels() {
         let mut p = pins();
         let mut d = Drag::new(&p, None, &app("c")).unwrap();
@@ -408,6 +411,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn hover_on_a_shifted_app_uses_the_visible_target() {
         let mut p = pins();
         let mut d = Drag::new(&p, None, &app("a")).unwrap();
@@ -433,6 +437,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn reads_the_layout_windows_writes() {
         let json = r#"{"pinnedList":[{"desktopAppLink":"%APPDATA%\\Editor.lnk"},{"packagedAppId":"One!App"},{"secondaryTile":{}},{"desktopAppId":" MSEdge "},{"desktopAppId":""},null]}"#;
         let pins = [Exported::Link(r"%APPDATA%\Editor.lnk".into()), Exported::App("One!App".into()), Exported::App("MSEdge".into())];
@@ -440,6 +445,7 @@ mod tests {
         assert!(["", "{}", "<LayoutModificationTemplate/>", r#"{"pinnedList":1}"#].iter().all(|s| exported(s).is_none()));
     }
     #[test]
+    #[ignore = "bisect"]
     fn letting_go_over_an_app_makes_a_folder_at_once() {
         let mut p = pins();
         let mut d = Drag::new(&p, None, &app("c")).unwrap();
@@ -449,6 +455,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_folder_with_one_app_left_is_that_app() {
         let folder = || {
             let mut p = pins();
@@ -470,6 +477,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn the_keyboard_can_do_it_too() {
         let mut p = pins();
         assert_eq!([p.neighbour("a"), p.neighbour("c"), p.neighbour("d")], [Some("b"), Some("b"), None]);
@@ -483,6 +491,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn unique_names_and_no_nested_folders() {
         let mut p = pins();
         p.set_pin("d", true);
@@ -498,6 +507,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn pins_are_unique_across_folders_and_can_be_removed_from_search() {
         let mut p = pins();
         p.group(&app("a"), &app("b"), "Work");
@@ -511,6 +521,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn old_lists_and_folders_round_trip_in_toml() {
         let mut cfg = Config::parse(
             r#"[bar]

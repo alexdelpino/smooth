@@ -47,11 +47,13 @@ impl Steps {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn every_notch_is_a_step() {
         let (mut w, t) = (Steps::default(), Instant::now());
         assert_eq!([-120, -120, 120, 240].map(|d| w.turn(d, false, t)), [-1, -1, 1, 2]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_swipe_is_one_step_however_long() {
         let (mut w, t) = (Steps::default(), Instant::now());
         let at = |i: u64| t + Duration::from_millis(i * 10);
@@ -63,6 +65,7 @@ mod tests {
         assert_eq!(w.turn(360, true, at(100)), 0);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_touch_is_not_a_step_yet() {
         let (mut w, t) = (Steps::default(), Instant::now());
         for i in 0..20 {

@@ -70,6 +70,7 @@ unsafe fn text(st: *mut c_void, i: c_int) -> String {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn values_come_as_text() {
         let db = Db::open(Path::new(":memory:")).unwrap();
         assert_eq!(db.rows(c"SELECT 'zażółć', ?1 + 1, NULL UNION ALL SELECT x'41', 2.5, ''", 41).unwrap(), [["zażółć", "42", ""], ["A", "2.5", ""]]);

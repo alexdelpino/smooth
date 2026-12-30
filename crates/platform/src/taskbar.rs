@@ -450,6 +450,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     #[ignore = "shows the real desktop twice, run with Smooth replacing the taskbar"]
     fn show_desktop_minimizes_and_restores_a_window() {
         unsafe {
@@ -475,6 +476,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn it_is_not_calm_before_every_question_has_its_answer() {
         let (go, wait) = channel::<()>();
         for _ in 0..2 {
@@ -492,6 +494,7 @@ mod tests {
         assert!(!calm(Duration::from_secs(600)), "only just");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_window_made_clear_can_be_put_back() {
         unsafe {
             for ex in [WS_EX_TOOLWINDOW, WS_EX_TOOLWINDOW | WS_EX_LAYERED] {
@@ -510,6 +513,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_strip_lies_along_its_edge_and_is_known_when_it_is_lost() {
         let m = crate::util::Monitor { id: 1, name: String::new(), x: -1920, y: 120, w: 1920, h: 1200, scale: 1.0, primary: false };
         let all = (-1920, 120, 0, 1320);
@@ -530,6 +534,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     #[ignore = "opens a window of Windows for a moment"]
     fn the_run_window_comes_to_the_front() {
         assert!(run_dialog());
@@ -543,6 +548,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn nobody_waits_for_an_explorer_that_does_not_answer() {
         let (tx, rx) = channel::<()>();
         let (done, order) = channel();

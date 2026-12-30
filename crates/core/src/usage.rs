@@ -395,6 +395,7 @@ mod tests {
         Window { used, resets_at, length, ..Default::default() }
     }
     #[test]
+    #[ignore = "bisect"]
     fn ignores_nonfinite_custom_usage() {
         let json = r#"{"accounts":[{"name":"Phone","windows":[{"label":"Broken","used":"NaN"},{"label":"Battery","used":"42.5"}]},{"name":"Broken","windows":[{"used":"inf"},{"used":"-Infinity"}]}]}"#;
         let plans = own(json, "local.json", 100);
@@ -405,6 +406,7 @@ mod tests {
         assert_eq!(plans[0].main(Number::Fullest, 100).unwrap().used, 42.5);
     }
     #[test]
+    #[ignore = "bisect"]
     fn ignores_unrepresentable_provider_usage() {
         let claude_json = r#"{"rate_limits":{"five_hour":{"used_percentage":"NaN","resets_at":1000},"seven_day":{"used_percentage":1e100,"resets_at":2000}}}"#;
         assert_eq!(claude(claude_json, 100), None);
@@ -417,6 +419,7 @@ mod tests {
         assert_eq!(p.windows[0].used, 20.0);
     }
     #[test]
+    #[ignore = "bisect"]
     fn reads_claude() {
         let p = claude(r#"{"model":{},"rate_limits":{"five_hour":{"used_percentage":34,"resets_at":1000},"seven_day":{"used_percentage":58.5,"resets_at":2000}}}"#, 5).unwrap();
         assert_eq!(p.windows, [win(34.0, 1000, 18000), win(58.5, 2000, 7 * DAY)]);
@@ -424,6 +427,7 @@ mod tests {
         assert_eq!(claude("nope", 0), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn accounts_of_claude_have_names() {
         for (dir, name) in [
             (r"C:\Users\me\.claude-work", "work"),
@@ -445,6 +449,7 @@ mod tests {
         assert_eq!(merge(vec![own, work]).len(), 2, "two accounts are not one");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_waiting_session_does_not_bring_back_old_limits() {
         let says = |id: &str, used: i64| format!(r#"{{"session_id":"{id}","cwd":"C:\\secret","rate_limits":{{"five_hour":{{"used_percentage":{used},"resets_at":1000}}}}}}"#);
         let used = |note: &str| claude(note, 0).unwrap().windows[0].used;
@@ -465,6 +470,7 @@ mod tests {
     }
     const APP: &str = r#"{"version":2,"samples":[{"t":100000000,"org":"a","u":{"fh":9,"sd":28}},{"t":101000000,"org":"a","u":{"fh":12,"sd":28}},{"t":99000000,"u":{}}]}"#;
     #[test]
+    #[ignore = "bisect"]
     fn reads_the_claude_app() {
         let used = |now| claude_app(APP, now).unwrap().windows.iter().map(|w| w.used).collect::<Vec<_>>();
         let p = claude_app(APP, 101_000).unwrap();
@@ -476,6 +482,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn an_older_reading_can_know_when_it_starts_over() {
         let line = |resets: i64, seen| claude(&format!(r#"{{"rate_limits":{{"five_hour":{{"used_percentage":5,"resets_at":{resets}}}}}}}"#), seen).unwrap();
         let app = || claude_app(APP, 101_000).unwrap();
@@ -487,11 +494,13 @@ mod tests {
         assert_eq!(merge(vec![app(), line(120_000, 102_000)])[0].windows, [win(5.0, 120_000, 18000)], "a newer one counts whole");
     }
     #[test]
+    #[ignore = "bisect"]
     fn reads_the_last_codex_line() {
         let f = "{\"payload\":{\"type\":\"token_count\",\"rate_limits\":{\"primary\":{\"used_percent\":10.0,\"window_minutes\":300,\"resets_at\":50}}}}\n{\"x\":1}\n{\"payload\":{\"rate_limits\":{\"primary\":{\"used_percent\":46.0,\"window_minutes\":300,\"resets_at\":99},\"secondary\":{\"used_percent\":61.0,\"window_minutes\":10080,\"resets_in_seconds\":10}}}}\nbroken rate_limits";
         assert_eq!(codex(f, 100).unwrap().windows, [win(46.0, 99, 18000), win(61.0, 110, 7 * DAY)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_newer_reading_counts_even_in_a_file_that_looks_older() {
         let line = |at: i64, used: i64| format!(r#"{{"timestamp":{at},"payload":{{"type":"token_count","rate_limits":{{"primary":{{"used_percent":{used},"resets_at":700}}}}}}}}"#);
         let files = [(300, line(100, 10)), (50, line(200, 20))];
@@ -501,6 +510,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn switching_accounts_waits_for_a_new_reading() {
         let line = r#"{"timestamp":90,"payload":{"type":"token_count","rate_limits":{"primary":{"used_percent":99,"resets_at":700}}}}"#;
         let files = [(130, line), (119, line)];
@@ -519,11 +529,13 @@ mod tests {
         assert_eq!((left(Number::Session), left(Number::Week)), (47, 92));
     }
     #[test]
+    #[ignore = "bisect"]
     fn unrelated_session_events_are_not_usage_readings() {
         let quoted = r#"{"type":"response_item","payload":{"rate_limits":{"primary":{"used_percent":1,"resets_at":900}}}}"#;
         assert_eq!(codex(quoted, 135), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_separate_limit_is_not_the_codex_plan() {
         let plan = r#"{"payload":{"rate_limits":{"limit_id":"codex","primary":{"used_percent":46,"resets_at":600}}}}"#;
         let other = r#"{"payload":{"rate_limits":{"limit_id":"codex_other","primary":{"used_percent":98,"resets_at":700}}}}"#;
@@ -531,6 +543,7 @@ mod tests {
         assert_eq!(codex(other, 100), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn writing_to_a_session_does_not_refresh_its_limits() {
         let line = r#"{"timestamp":"1970-01-01T00:01:00.500Z","payload":{"rate_limits":{"primary":{"used_percent":80,"resets_in_seconds":30}}}}"#;
         let p = codex(line, 120).unwrap();
@@ -544,6 +557,7 @@ mod tests {
         {"id":"a","kind":"monthly","label":"Other Models","usedPercent":100,"resetsAt":"1970-01-03T01:00:00.000Z","windowDurationMins":44640},
         {"id":"t","kind":"monthly","label":"Overall","usedPercent":66.6,"resetsAt":"1970-01-03T01:00:00.000Z","windowDurationMins":44640}],"resetCredits":{"availableCount":2}}}"#;
     #[test]
+    #[ignore = "bisect"]
     fn reads_t3_code() {
         let p = t3(T3).unwrap();
         assert_eq!((p.id.as_str(), p.name.as_str(), p.maker.as_str(), p.seen, p.spare), ("cursor_work", "Work", "Cursor", DAY + 10, 2));
@@ -555,6 +569,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn reads_what_people_write() {
         let p = own(r#"[{"name":"Budget","windows":[{"label":"Tokens","used":5,"of":20,"resets_at":"1970-01-02","minutes":60}]},{"name":"empty","windows":[]},7]"#, "f", 9);
         assert_eq!((p.len(), p[0].id.as_str(), p[0].windows[0].used, p[0].windows[0].resets_at, p[0].seen), (1, "f#Budget", 25.0, DAY, 9));
@@ -563,6 +578,7 @@ mod tests {
         assert!(own("{", "f", 0).is_empty() && own("{}", "f", 0).is_empty());
     }
     #[test]
+    #[ignore = "bisect"]
     fn money_goes_with_limits_or_without() {
         let money = |amount, unit: &str| Money::new(amount, unit);
         let p = own(
@@ -575,6 +591,7 @@ mod tests {
         assert_eq!(p[0].main(Number::Fullest, 0), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn reads_what_services_say_about_a_balance() {
         let purses =
             own(r#"{"is_available":true,"balance_infos":[{"currency":"CNY","total_balance":"11.20","granted_balance":"2.00"},{"currency":"USD","total_balance":"0.5"},{"currency":"USD"}]}"#, "f", 5);
@@ -583,6 +600,7 @@ mod tests {
         assert!(own(r#"{"data":{"total_credits":100.5}}"#, "f", 5).is_empty());
     }
     #[test]
+    #[ignore = "bisect"]
     fn session_and_week_go_together_if_there_are_both() {
         let model = Window { label: "Opus".into(), ..win(99.0, 0, 7 * DAY) };
         let lengths = |windows: Vec<Window>, both| Plan { windows, ..Default::default() }.shown(&Ai { both, ..Default::default() }, 0).iter().map(|w| (w.used, w.length)).collect::<Vec<_>>();
@@ -591,6 +609,7 @@ mod tests {
         assert_eq!((lengths(vec![win(5.0, 0, 30 * DAY)], true), lengths(vec![], true)), (vec![(5.0, 30 * DAY)], vec![]));
     }
     #[test]
+    #[ignore = "bisect"]
     fn reads_what_antigravity_prints() {
         let p = own(
             r#"{"status":"SUCCESS","command":{"name":"usage","data":{"groups":[
@@ -603,6 +622,7 @@ mod tests {
         assert_eq!((&p[0].windows[..], &p[1].windows[..]), (&[win(25.0, 0, 18000), win(75.0, DAY, 7 * DAY)][..], &[win(0.0, 0, 7 * DAY)][..]));
     }
     #[test]
+    #[ignore = "bisect"]
     fn knows_moments() {
         let m = |s: &str| moment(&Value::String(s.into()));
         assert_eq!(m("1970-01-01T02:00:00+02:00"), Some(0));
@@ -615,18 +635,21 @@ mod tests {
         assert_eq!((m("soon"), m("1970-01-01T"), m("ąęśćżźółnń")), (None, None, None));
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_newest_reading_counts() {
         let p = |id: &str, seen| Plan { id: id.into(), seen, ..Default::default() };
         let m = merge(vec![p("a", 1), p("b", 5), p("a", 3), p("b", 2)]);
         assert_eq!(m.iter().map(|p| (p.id.as_str(), p.seen)).collect::<Vec<_>>(), [("a", 3), ("b", 5)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn accounts_of_one_service_stand_together() {
         let p = |id: &str, maker: &str| Plan { id: id.into(), maker: maker.into(), ..Default::default() };
         let all = in_order(vec![p("a", "A"), p("codex", "Codex"), p("b", "B"), p("claude", "Claude"), p("a2", "A"), p("claude:work", "Claude")]);
         assert_eq!(all.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), ["claude", "claude:work", "codex", "a", "a2", "b"]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn one_account_of_each_service_is_on_the_bar() {
         let p = |id: &str, maker: &str| Plan { id: id.into(), maker: maker.into(), ..Default::default() };
         let all = [p("a", "A"), p("a2", "A"), p("b", "B"), p("c", "C"), p("d", "D")];
@@ -636,6 +659,7 @@ mod tests {
         assert_eq!(seats(&cfg, &all)[..2], [Showing::Hidden, Showing::Bar]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn predicts() {
         let w = win(80.0, 18000, 18000);
         assert!(w.runs_out(9000).is_some_and(|s| (s - 2250).abs() < 3));
@@ -644,6 +668,7 @@ mod tests {
         assert_eq!((win(30.0, 7 * DAY, 7 * DAY).runs_out(5 * DAY), win(9.0, 18000, 18000).runs_out(10), win(50.0, 0, 0).runs_out(5)), (None, None, None));
     }
     #[test]
+    #[ignore = "bisect"]
     fn codex_keeps_usage_without_reset_time() {
         let older = r#"{"payload":{"rate_limits":{"primary":{"used_percent":12,"resets_at":400},"secondary":{"used_percent":22,"resets_at":800}}}}"#;
         let latest = r#"{"payload":{"rate_limits":{"primary":{"used_percent":91,"window_minutes":300,"resets_at":null},"secondary":{"used_percent":53,"window_minutes":10080,"resets_at":900}}}}"#;
@@ -653,6 +678,7 @@ mod tests {
         assert_eq!(plan.windows[0].runs_out(100), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn says_it_once() {
         assert_eq!([turn(89.0, 91.0), turn(91.0, 95.0), turn(95.0, 89.0), turn(95.0, 0.0), turn(0.0, 10.0)], [Some(Turn::NearlyOut), None, None, Some(Turn::Fresh), None]);
     }

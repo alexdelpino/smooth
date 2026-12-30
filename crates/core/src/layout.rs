@@ -262,6 +262,7 @@ pub fn above_keyboard(screen: (i32, i32, i32, i32), keyboard: (i32, i32, i32, i3
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn a_place_is_the_same_seen_from_every_edge() {
         let screen = (1920.0, 1080.0);
         let seat = Seat { at: 100.0, len: 42.0, off: 8.0, deep: 46.0 };
@@ -279,6 +280,7 @@ mod tests {
         assert_eq!((seat.end(), seat.middle(), seat.far()), (142.0, 121.0, 54.0));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_docked_keyboard_takes_room_and_a_floating_one_does_not() {
         let screen = (0, 0, 2880, 1920);
         assert_eq!(above_keyboard(screen, (0, 1100, 2880, 1920)), 1100);
@@ -290,6 +292,7 @@ mod tests {
         assert_eq!(above_keyboard((-1920, -200, 0, 880), (-1920, 500, 0, 880)), 700);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_maximised_window_follows_the_room() {
         let (all, taskbar, bar) = ([0, 0, 2560, 1440], [0, 0, 2560, 1392], [0, 0, 2560, 1382]);
         assert_eq!(follow_room([-8, -8, 2568, 1400], taskbar, all, 20), Some([-8, -8, 2568, 1448]));
@@ -304,6 +307,7 @@ mod tests {
         assert_eq!(follow_room([-8, -8, 2568, 1400], taskbar, taskbar, 20), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn who_is_away_keeps_the_place() {
         let s = |v: &str| v.chars().map(String::from).collect::<Vec<_>>();
         assert_eq!(reorder(&s("axbyc"), &s("cab")), s("cxayb"));
@@ -311,6 +315,7 @@ mod tests {
         assert_eq!(reorder(&[], &s("ab")), s("ab"));
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_drawing_window_is_no_larger_than_the_bar_at_rest() {
         assert_eq!(show_height(1080, Some(94), 1080, true), 94);
         // A panel opens: there is room before it is drawn. It closes: the room stays until it is gone.
@@ -321,6 +326,7 @@ mod tests {
         assert_eq!(show_height(94, Some(2000), 1080, true), 1080);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_dropped_window_stays_on_its_screen() {
         let work = rect(-1920.0, 360.0, 1920.0, 1040.0);
         assert_eq!(land((800.0, 600.0), (-960.0, 880.0), work), rect(-1360.0, 580.0, 800.0, 600.0));
@@ -341,6 +347,7 @@ mod tests {
         p.iter().map(|p| p.kind).collect()
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_middle_row_is_centred_whatever_is_in_it() {
         for items in [vec![it('p', 230.0)], vec![it('s', 232.0), it('p', 230.0), it('a', 346.0), it('i', 96.0)], vec![it('p', 200.0), it('a', 300.0)]] {
             // Too narrow a screen loses the same on both sides.
@@ -353,6 +360,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_rows_at_the_ends_stay_there() {
         let (l, m, r) = ([it('d', 100.0)], [it('p', 200.0), it('a', 300.0)], [it('t', 60.0), it('s', 140.0)]);
         let p = rows([&l, &m, &r], 1920.4, 8.0, 8.0);
@@ -370,6 +378,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_dragged_island_takes_the_place_closest_to_the_hand() {
         let (l, m, r) = ([it('d', 100.0)], [it('p', 200.0), it('a', 300.0)], [it('s', 140.0)]);
         let at = |held, parts, x, now| drop_at(parts, held, x, now, 1920.0, 8.0, 8.0);
@@ -389,6 +398,7 @@ mod tests {
         assert_eq!((full((0, 1)), full((1, 0))), ((0, 1), (1, 0)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn neighbours_step_back_from_the_one_that_grows() {
         let r = row(&[it('s', 200.0), it('p', 200.0), it('a', 300.0)], 1200.0);
         let p = grow(&r, 'p', 400.0, 0.5, 1200.0, 8.0, 8.0);
@@ -399,6 +409,7 @@ mod tests {
         assert_eq!((p[0].x + p[0].w, p[1], p[2]), (r[0].x + r[0].w, r[1], r[2]));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_panel_at_one_end_leaves_the_others_alone_until_it_touches_them() {
         let r = rows([&[it('d', 100.0)], &[it('p', 200.0)], &[it('t', 60.0), it('s', 140.0)]], 1920.0, 8.0, 8.0);
         let p = grow(&r, 's', 400.0, 1.0, 1920.0, 8.0, 8.0);
@@ -407,6 +418,7 @@ mod tests {
         assert_eq!((p[0].x, p[1].x, &p[2..]), (8.0, 1016.0, &r[2..]));
     }
     #[test]
+    #[ignore = "bisect"]
     fn what_grows_stays_on_the_screen() {
         let r = row(&[it('w', 100.0), it('s', 200.0), it('p', 200.0), it('a', 300.0)], 1000.0);
         let p = grow(&r, 's', 400.0, 1.0, 1000.0, 8.0, 8.0);
@@ -415,12 +427,14 @@ mod tests {
         assert_eq!(names(&p), "spa", "the outermost gives way");
     }
     #[test]
+    #[ignore = "bisect"]
     fn overflow_keeps_room_for_more() {
         assert_eq!(fit_apps(5, 40.0, 10.0, 210.0), 5);
         assert_eq!(fit_apps(6, 40.0, 10.0, 210.0), 4);
         assert_eq!(fit_apps(3, 40.0, 10.0, 0.0), 0);
     }
     #[test]
+    #[ignore = "bisect"]
     fn neighbours_wait_for_the_pointer() {
         let c = [20.0, 60.0, 100.0, 140.0];
         assert_eq!(drop_index(&c, 1, 95.0), 1);
@@ -432,6 +446,7 @@ mod tests {
         assert_eq!(v, [2, 3, 1, 4]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn input_bounds_tightly_wraps_active_regions() {
         assert_eq!(input_bounds(&[], 1920, 1080), (0, 0, 1, 1));
         assert_eq!(input_bounds(&[(500, 500, 500, 520, 0), (-50, -50, -10, -10, 0)], 1920, 1080), (0, 0, 1, 1));

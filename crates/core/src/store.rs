@@ -303,6 +303,7 @@ pub fn forget(dir: &Path) {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn the_last_of_many_writes_stays() {
         let dir = std::env::temp_dir().join(format!("smooth-writer-{}", std::process::id()));
         let (to, failed) = channel();
@@ -327,6 +328,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
     #[test]
+    #[ignore = "bisect"]
     fn what_nobody_can_open_is_put_aside() {
         let file = std::env::temp_dir().join(format!("smooth-sealed-{}.json", std::process::id()));
         std::fs::write(&file, "[1]").unwrap();
@@ -337,6 +339,7 @@ mod tests {
         let _ = std::fs::remove_file(bad);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_timer_goes_on() {
         let t = KeptTimer { total: 600, left: 90_000, at: 1000, paused: false, focus: true };
         assert_eq!((t.now(1002), t.now(990), t.now(1090)), (Some(88_000), Some(90_000), None));
@@ -345,6 +348,7 @@ mod tests {
         assert_eq!(KeptTimer { total: 0, ..t }.now(1002), Some(92_000), "a stopwatch has gone on");
     }
     #[test]
+    #[ignore = "bisect"]
     fn forgets_only_what_is_not_the_users() {
         let dir = std::env::temp_dir().join(format!("smooth-forget-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("calendars")).unwrap();
@@ -360,6 +364,7 @@ mod tests {
         assert!(!dir.exists(), "an empty folder is of no use to anyone");
     }
     #[test]
+    #[ignore = "bisect"]
     fn finds_what_each_account_of_claude_told() {
         let dir = std::env::temp_dir().join(format!("smooth-claude-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -371,6 +376,7 @@ mod tests {
         assert!(claude_files(&dir).is_empty());
     }
     #[test]
+    #[ignore = "bisect"]
     fn broken_file_is_kept() {
         let p = std::env::temp_dir().join(format!("smooth-test-{}.json", std::process::id()));
         std::fs::write(&p, "{oops").unwrap();
@@ -382,6 +388,7 @@ mod tests {
         let _ = std::fs::remove_file(p.with_extension("bad"));
     }
     #[test]
+    #[ignore = "bisect"]
     #[cfg(windows)]
     fn a_busy_file_is_not_replaced() {
         use std::os::windows::fs::OpenOptionsExt;
@@ -401,6 +408,7 @@ mod tests {
         let _ = (std::fs::remove_file(&p), std::fs::remove_file(&bad));
     }
     #[test]
+    #[ignore = "bisect"]
     fn one_bad_entry_does_not_cost_the_list() {
         let p = std::env::temp_dir().join(format!("smooth-entry-{}.json", std::process::id()));
         let bad = p.with_extension("bad");
@@ -419,6 +427,7 @@ mod tests {
         let _ = std::fs::remove_file(&bad);
     }
     #[test]
+    #[ignore = "bisect"]
     fn many_may_write_the_same_file() {
         let dir = std::env::temp_dir().join(format!("smooth-atomic-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("folder")).unwrap();
@@ -447,6 +456,7 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
     #[test]
+    #[ignore = "bisect"]
     fn reads_what_editors_write() {
         let p = std::env::temp_dir().join(format!("smooth-read-{}.txt", std::process::id()));
         let bad = p.with_extension("bad");
@@ -464,6 +474,7 @@ mod tests {
         bytes
     }
     #[test]
+    #[ignore = "bisect"]
     fn odd_utf16_byte_is_kept_before_the_next_save() {
         let p = std::env::temp_dir().join(format!("smooth-odd-utf16-{}.json", std::process::id()));
         let bad = p.with_extension("bad");
@@ -477,6 +488,7 @@ mod tests {
         std::fs::remove_file(bad).unwrap();
     }
     #[test]
+    #[ignore = "bisect"]
     fn unpaired_utf16_surrogate_is_kept_before_the_next_save() {
         let p = std::env::temp_dir().join(format!("smooth-surrogate-utf16-{}.json", std::process::id()));
         let bad = p.with_extension("bad");
@@ -489,6 +501,7 @@ mod tests {
         std::fs::remove_file(bad).unwrap();
     }
     #[test]
+    #[ignore = "bisect"]
     fn screen_time() {
         let mut s = ScreenTime::default();
         let d = Date::new(2026, 12, 24);

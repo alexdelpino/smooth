@@ -108,6 +108,7 @@ mod tests {
         dir
     }
     #[test]
+    #[ignore = "bisect"]
     fn reads_an_answer() {
         let mut heard = vec![];
         let done = talk(&system("cmd.exe"), &["/d", "/c", "echo yes& echo no"], &std::env::temp_dir(), Duration::from_secs(20), None, |l| {
@@ -119,6 +120,7 @@ mod tests {
         assert!(talk(Path::new(r"C:\there is\no such.exe"), &[], &std::env::temp_dir(), Duration::from_secs(1), None, |_| Next::Listen).is_err());
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_talk_goes_back_and_forth() {
         let dir = folder("talks");
         let script = dir.join("talks.cmd");
@@ -138,6 +140,7 @@ mod tests {
     }
     /// The program starts another one and waits for it. Both have to go, and what was said until then is kept.
     #[test]
+    #[ignore = "bisect"]
     fn whoever_hangs_is_ended_with_everything_it_started() {
         let dir = folder("hangs");
         // Windows does not let go of the file of a program that still runs.

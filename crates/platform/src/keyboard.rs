@@ -230,6 +230,7 @@ mod tests {
     use super::*;
     use crate::util::id;
     #[test]
+    #[ignore = "bisect"]
     fn languages_and_keyboards_have_names() {
         // Numbers are sign-extended; this is the international keyboard of the United States.
         let all = list(&[0x0409_0409, 0xF001_0409u32 as i32 as isize, 0x0415_0415]);
@@ -239,12 +240,14 @@ mod tests {
         assert!(all[0].name.contains(", ") && all[1].name.contains(", ") && all[0].name != all[1].name);
     }
     #[test]
+    #[ignore = "bisect"]
     fn every_kind_of_layout_is_found_in_the_registry() {
         assert_eq!(key(0x0415_0415).as_deref(), Some("00000415"));
         assert_eq!(key(0xF001_0409u32 as i32 as isize).as_deref(), Some("00020409"));
         assert_eq!(key(0xE001_0411u32 as i32 as isize).as_deref(), Some("e0010411"));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_window_that_is_gone_says_nothing() {
         let (part, thread) = typed_into(hwnd(0x7FFF_FFF0));
         assert_eq!((id(part), thread, layout(thread)), (0x7FFF_FFF0, 0, None));

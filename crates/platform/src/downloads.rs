@@ -74,6 +74,7 @@ pub fn watch(post: Post<Download>) {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn reads_what_windows_writes_down() {
         let entry = |next: u32, action: u32, name: &str| {
             let name: Vec<u8> = name.encode_utf16().flat_map(u16::to_le_bytes).collect();

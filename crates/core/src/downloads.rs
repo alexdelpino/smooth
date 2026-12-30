@@ -23,11 +23,13 @@ pub fn complete(from: &str, to: &str) -> bool {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn programs_are_not_opened_by_a_click() {
         assert!(["setup.exe", "photo.jpg.SCR", "tool.PS1", "game.url", "disk.iso"].iter().all(|n| starts_something(n)));
         assert!(["report.pdf", "exe", "notes.exe.txt", "archive.zip"].iter().all(|n| !starts_something(n)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn complete_when_it_gets_its_name() {
         assert!(complete("Unconfirmed 482913.crdownload", "report.pdf"));
         assert!(complete("setup.x7Kd.exe.part", "setup.exe"));

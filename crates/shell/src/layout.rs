@@ -327,7 +327,6 @@ mod tests {
         a.x >= b.right() || b.x >= a.right() || a.y >= b.bottom() || b.y >= a.bottom()
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_pill_can_rest_in_other_ways() {
         use smooth_core::config::AtRest;
         let sh = shared();
@@ -358,7 +357,6 @@ mod tests {
         assert!(shown(&st, None));
     }
     #[test]
-    #[ignore = "bisect"]
     fn from_right_to_left_the_bar_begins_on_the_right() {
         let sh = shared();
         let (mut ctx, mut st) = screen(1920.0, 1080.0);
@@ -395,7 +393,6 @@ mod tests {
         assert!(on_screen(ctx, super::at(&st, ctx, 60.0, 400.0, (200.0, 300.0))));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_card_in_a_corner_is_clear_of_the_bar() {
         let (ctx, mut st) = screen(1920.0, 1080.0);
         for edge in Edge::ALL.iter().copied() {
@@ -407,7 +404,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn tray_only_takes_space_for_visible_pins() {
         let sh = shared();
         let (mut ctx, mut st) = screen(1920.0, 1080.0);
@@ -454,7 +450,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn a_notification_sits_top_centre_below_the_close_button() {
         let sh = shared();
         let (mut ctx, mut st) = screen(1920.0, 1080.0);
@@ -469,7 +464,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn volume_is_top_centre_where_notifications_are_and_moves_nothing() {
         let sh = shared();
         let (mut ctx, mut st) = screen(1920.0, 1080.0);
@@ -491,7 +485,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn the_bar_is_laid_out_like_windows() {
         let sh = shared();
         let (mut ctx, mut st) = screen(2560.0, 1440.0);
@@ -509,7 +502,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn neighbours_make_room_for_an_open_panel() {
         let sh = shared();
         for (w, h) in [(1920.0, 1080.0), (2560.0, 1440.0), (1366.0, 768.0), (1080.0, 1920.0)] {
@@ -528,7 +520,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn popovers_clear_the_bar_on_every_edge() {
         let sh = shared();
         for (w, h) in [(1920.0, 1080.0), (1366.0, 768.0), (800.0, 600.0), (540.0, 960.0)] {
@@ -552,7 +543,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_app_launcher_stands_centred_just_above_the_bar() {
         // Start (640 wide) and search (800 wide) share the same centred place,
         // hard against the bar rather than in the middle of the screen.
@@ -575,7 +565,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_button_for_the_desktop_goes_to_the_corner() {
         let sh = shared();
         let (mut ctx, mut st) = screen(1536.4, 864.0);
@@ -604,7 +593,6 @@ mod tests {
         st.tasks = (0..12).map(|i| smooth_core::tasks::Task { id: i.to_string(), pinned: true, ..Default::default() }).collect();
     }
     #[test]
-    #[ignore = "bisect"]
     fn islands_keep_to_their_ends_on_every_screen() {
         let sh = shared();
         for (w, h) in [(2560.0, 1440.0), (1920.0, 1080.0), (1366.0, 768.0), (1080.0, 1920.0), (960.0, 540.0), (720.0, 1280.0)] {
@@ -639,7 +627,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_is_clicked_stays_longer_than_what_is_read() {
         let sh = shared();
         let (mut ctx, mut st) = screen(1000.0, 900.0);
@@ -649,7 +636,6 @@ mod tests {
         assert!(on(Island::ShowDesktop) && !on(Island::Cpu), "{v:?}");
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_open_panel_stays_where_it_is_when_its_row_grows() {
         let sh = shared();
         for right in [false, true] {
@@ -668,7 +654,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_full_bar_gives_up_widgets_before_apps() {
         let sh = shared();
         let mut st = screen(0.0, 0.0).1;
@@ -686,7 +671,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_open_widget_survives_a_tighter_bar() {
         let sh = shared();
         for i in [Island::Cpu, Island::Ai, Island::Wallpaper] {
@@ -705,7 +689,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn moved_settings_stay_on_the_screen() {
         let (ctx, _) = screen(1366.0, 768.0);
         let (r, by) = aside(ctx, (880.0, 620.0), (0.0, 0.0));
@@ -715,7 +698,6 @@ mod tests {
         assert_eq!(aside(ctx, (880.0, 620.0), by).0, r, "it is remembered as far as it got");
     }
     #[test]
-    #[ignore = "bisect"]
     fn titles_stand_next_to_the_icons_while_there_is_room() {
         let sh = shared();
         let (mut ctx, mut st) = screen(1920.0, 1080.0);
@@ -731,7 +713,6 @@ mod tests {
         assert_eq!(wide(16, true), wide(16, false), "too many to read any");
     }
     #[test]
-    #[ignore = "bisect"]
     fn knows_when_there_are_more_apps() {
         let sh = shared();
         let (ctx, mut st) = screen(1366.0, 768.0);
@@ -743,7 +724,6 @@ mod tests {
         assert!(!more_apps(&st, &sh, ctx));
     }
     #[test]
-    #[ignore = "bisect"]
     fn panels_follow_their_island() {
         let sh = shared();
         let (mut ctx, st) = screen(1920.0, 1080.0);
@@ -761,7 +741,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn panels_and_menus_stay_on_the_screen() {
         let (ctx, mut st) = screen(1366.0, 768.0);
         let screen = (ctx.w, ctx.h);
@@ -781,7 +760,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_the_pill_of_an_upright_bar_tells_moves_nobody() {
         let sh = shared();
         for (w, h) in [(1920.0, 1080.0), (1366.0, 768.0), (1080.0, 1920.0)] {
@@ -810,7 +788,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_pill_without_a_place_tells_beside_an_upright_bar() {
         let sh = shared();
         for edge in [Edge::Left, Edge::Right] {
@@ -828,7 +805,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_full_load_moves_nothing() {
         let sh = shared();
         let (mut ctx, mut st) = screen(1920.0, 1080.0);
@@ -845,7 +821,6 @@ mod tests {
         assert_eq!(row(100), before);
     }
     #[test]
-    #[ignore = "bisect"]
     fn menu_follows_an_island_when_a_panel_closes() {
         let sh = shared();
         for order in [[Island::Status, Island::Pill, Island::Apps], [Island::Apps, Island::Pill, Island::Status]] {
@@ -863,7 +838,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_finds_no_room_is_told() {
         let sh = shared();
         let (ctx, mut st) = screen(2560.0, 1440.0);
@@ -874,7 +848,6 @@ mod tests {
         assert!(lost.contains(&Island::Github) && lost.iter().all(|i| !i.fixed() && *i != Island::Tray), "{lost:?}");
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_bar_keeps_its_distance() {
         let sh = shared();
         for distance in [0.0, 8.0, 24.0] {

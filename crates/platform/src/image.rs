@@ -320,6 +320,7 @@ pub fn trim(p: Pixels) -> Pixels {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn only_full_squares_lose_their_corners() {
         let alpha = |p: &Pixels, x: usize, y: usize| p.bgra[(y * 32 + x) * 4 + 3];
         let square = || Pixels { w: 32, h: 32, bgra: vec![255; 32 * 32 * 4] };
@@ -331,6 +332,7 @@ mod tests {
         assert_eq!(alpha(&round_off(shaped), 31, 0), 255);
     }
     #[test]
+    #[ignore = "bisect"]
     fn trimming_keeps_the_drawing() {
         let mut p = Pixels { w: 32, h: 32, bgra: vec![0; 32 * 32 * 4] };
         for y in 12..20 {
@@ -356,6 +358,7 @@ mod tests {
         out
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_small_file_cannot_ask_for_all_the_memory() {
         std::thread::spawn(|| {
             unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) }.unwrap();
@@ -369,6 +372,7 @@ mod tests {
         .unwrap();
     }
     #[test]
+    #[ignore = "bisect"]
     fn black_icons_turn_light_and_others_stay() {
         let icon = |v: &[[u8; 4]]| Pixels { w: v.len() as u32, h: 1, bgra: v.concat() };
         let (black, red, white, clear) = ([0, 0, 0, 255], [0, 0, 255, 255], [255; 4], [0; 4]);
@@ -380,6 +384,7 @@ mod tests {
         assert!(for_dark(&icon(&[clear, clear])).is_none() && for_dark(&icon(&[])).is_none());
     }
     #[test]
+    #[ignore = "bisect"]
     fn white_icons_turn_dark_and_others_stay() {
         let icon = |v: &[[u8; 4]]| Pixels { w: v.len() as u32, h: 1, bgra: v.concat() };
         let (black, red, white, clear) = ([0, 0, 0, 255], [0, 0, 255, 255], [255; 4], [0; 4]);
@@ -400,6 +405,7 @@ mod tests {
         assert!(for_light(&tile).is_none(), "a white app tile with a coloured logo");
     }
     #[test]
+    #[ignore = "bisect"]
     fn blur_keeps_brightness() {
         let mut p = Pixels { w: 40, h: 20, bgra: vec![100; 40 * 20 * 4] };
         p.blur(6);

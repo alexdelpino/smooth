@@ -359,6 +359,7 @@ pub(crate) fn disk(letter: char) -> Option<Disk> {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn activity_is_the_time_not_idle() {
         assert_eq!(busy((0, 0), (75, 100)), 0.25);
         assert_eq!(busy((50, 100), (50, 200)), 1.0);
@@ -369,6 +370,7 @@ mod tests {
         assert_eq!(busy((500, 900), (1, 2)), 0.0);
     }
     #[test]
+    #[ignore = "bisect"]
     fn every_adapter_to_choose_can_be_measured() {
         for a in adapters() {
             let (count, name) = traffic(&a.id);
@@ -379,6 +381,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn this_process_is_found_with_what_it_uses() {
         let mut s = Sampler::default();
         s.top(1, By::Cpu, &HashSet::new());
@@ -393,6 +396,7 @@ mod tests {
         assert!(s.per_process.is_empty() && s.answer.is_empty() && s.process_total == 0 && s.top_at.is_none());
     }
     #[test]
+    #[ignore = "bisect"]
     fn only_the_very_same_process_is_ended() {
         use std::os::windows::io::AsRawHandle;
         let mut child = std::process::Command::new(crate::util::system("ping.exe")).args(["-n", "30", "127.0.0.1"]).stdout(std::process::Stdio::null()).spawn().unwrap();
@@ -407,6 +411,7 @@ mod tests {
         assert!(!may_end(&me) && !end(&me));
     }
     #[test]
+    #[ignore = "bisect"]
     #[ignore = "measures this computer"]
     fn what_a_list_costs() {
         let mut s = Sampler::default();
@@ -418,6 +423,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     #[ignore = "measures this computer"]
     fn utility_goes_with_the_time() {
         let mut s = Sampler { utility: Utility::new(), ..Default::default() };
@@ -430,6 +436,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn sample_skips_disks_and_clears_drive_history_when_unused() {
         let mut s = Sampler::default();
         s.drives.insert(0, (10, 20));

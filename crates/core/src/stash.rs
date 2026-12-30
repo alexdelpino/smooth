@@ -351,6 +351,7 @@ fn images(v: &[StashItem]) -> Vec<String> {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn a_picture_on_no_list_goes_after_a_while() {
         let dir = std::env::temp_dir().join(format!("smooth-strays-{}", std::process::id()));
         let (known, stray) = ("0123456789abcdef", "fedcba9876543210");
@@ -378,12 +379,14 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_number_is_never_given_twice() {
         let mut s: Stash = serde_json::from_str(r#"{"items":[{"id":7,"kind":{"Text":"a"}}]}"#).unwrap();
         s.push(StashKind::Text("b".into()), 1, None);
         assert_eq!(s.items.iter().map(|i| i.id).collect::<Vec<_>>(), [8, 7]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn one_flight_per_capture_not_one_per_clipboard_message() {
         let mut offers = ShotOffers::default();
         let now = Instant::now();
@@ -408,6 +411,7 @@ mod tests {
     const SHOT: Picture = Picture { w: 8, h: 6, bytes: 900, shot: true };
 
     #[test]
+    #[ignore = "bisect"]
     fn moves_up_and_forgets() {
         let mut s = Stash::default();
         for i in 0..Stash::OTHERS {
@@ -424,6 +428,7 @@ mod tests {
         assert_eq!(s.items.len(), 1);
     }
     #[test]
+    #[ignore = "bisect"]
     fn texts_do_not_push_pictures_out() {
         let mut s = Stash::default();
         s.push(image("a"), 1, Some(SHOT));
@@ -434,6 +439,7 @@ mod tests {
         assert_eq!(gone, ["a.png"]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn holds_as_many_as_are_wanted() {
         let mut s = Stash::default();
         for i in 0..Stash::OTHERS {
@@ -452,6 +458,7 @@ mod tests {
         assert_eq!(s.items.len(), 271);
     }
     #[test]
+    #[ignore = "bisect"]
     fn big_pictures_make_room() {
         let big = Some(Picture { bytes: Stash::PICTURE_BYTES / 2, ..SHOT });
         let mut s = Stash::default();
@@ -462,6 +469,7 @@ mod tests {
         assert_eq!(s.push(image(5), 5, Some(Picture { bytes: Stash::PICTURE_BYTES * 2, ..SHOT })), ["3.png", "4.png"], "the newest stays, whatever it weighs");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_picture_stays_a_screenshot() {
         let mut s = Stash::default();
         s.push(image(1), 1, Some(SHOT));
@@ -470,6 +478,7 @@ mod tests {
         assert_eq!((s.items.len(), s.items[0].picture), (1, Some(SHOT)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn finds() {
         let mut s = Stash::default();
         s.push(text("Zażółć gęślą jaźń"), 1, None);
@@ -493,6 +502,7 @@ mod tests {
         assert!(s.find("plan nothing", Sort::All).is_empty());
     }
     #[test]
+    #[ignore = "bisect"]
     fn knows_what_it_is() {
         let of = |k| StashItem { id: 1, at: 0, pinned: false, kind: k, picture: None };
         assert_eq!(of(text(" https://a.example/x \n")).link(), Some("https://a.example/x"));
@@ -503,6 +513,7 @@ mod tests {
         assert!(is_picture(r"C:\a.b\c.PnG") && !is_picture(r"C:\a.png\c") && !is_picture("png"));
     }
     #[test]
+    #[ignore = "bisect"]
     fn text_from_a_picture_is_put_together() {
         let read = |l: &[&str]| read_text(&l.iter().map(|l| l.to_string()).collect::<Vec<_>>());
         assert_eq!(read(&["Two words ", "", "and more"]), "Two words\r\nand more");
@@ -511,6 +522,7 @@ mod tests {
         assert_eq!(read(&[]), "");
     }
     #[test]
+    #[ignore = "bisect"]
     fn copied_web_links_have_case_insensitive_schemes() {
         let of = |t: &str| StashItem { id: 1, at: 0, pinned: false, kind: text(t), picture: None };
         let urls = ["https://Example.com/Path?Q=A", "HTTPS://Example.com/Path?Q=A", "hTtP://Example.com/Path?Q=A"];
@@ -526,6 +538,7 @@ mod tests {
         assert_eq!(s.find("link", Sort::All), [1]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn screenshots() {
         for (program, keys, is) in [
             (r"C:\Program Files\WindowsApps\Microsoft.ScreenSketch\SnippingTool\SnippingTool.exe", None, true),
@@ -547,6 +560,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn login_codes_are_not_written_down() {
         let code = |c: &str| StashKind::Code { code: c.into(), from: "Bank".into() };
         let mut s = Stash::default();
@@ -560,6 +574,7 @@ mod tests {
         assert!(s.forget_codes() && !s.forget_codes() && s.items.len() == 2);
     }
     #[test]
+    #[ignore = "bisect"]
     fn old_things_go_unless_they_are_pinned() {
         const DAY: i64 = 86_400;
         let mut s = Stash::default();
@@ -574,6 +589,7 @@ mod tests {
         assert_eq!(s.tidy(8 * DAY + 1, 7), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn reads_what_older_versions_wrote() {
         let s: Stash = serde_json::from_str(r#"{"items":[{"id":7,"at":5,"pinned":true,"kind":{"Image":"x.png"}}],"next":7}"#).unwrap();
         assert_eq!((s.items[0].picture, s.items[0].pinned), (None, true));

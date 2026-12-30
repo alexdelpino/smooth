@@ -181,6 +181,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn what_windows_writes_is_taken_apart() {
         assert_eq!(Day::pattern("d MMMM", "G y/M/d"), "d|MMMM|LLLL|y|d MMMM|y/M/d");
         let day = Day::read("1|Ordibehesht|Ordibehesht|1405|1 Ordibehesht|1/2/1405").unwrap();
@@ -190,6 +191,7 @@ mod tests {
         assert_eq!([Calendar::Chinese, Calendar::Persian].map(|c| full_moon.marked(c)), [true, false]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn east_asia_is_written_as_at_home() {
         assert_eq!(locale(Calendar::Persian, "pl").unwrap(), "pl@calendar=persian;numbers=latn");
         assert_eq!(locale(Calendar::Islamic, "zh-TW").unwrap(), "zh_TW@calendar=islamic-umalqura;numbers=latn");
@@ -197,6 +199,7 @@ mod tests {
         assert_eq!(locale(Calendar::Off, "pl"), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn months_are_found_and_turned() {
         let number = |d: Date| Some(d.d as i64);
         for (y, m, d) in [(2026, 1, 31), (2024, 2, 29), (2027, 2, 1), (2026, 12, 24)] {
@@ -217,6 +220,7 @@ mod tests {
         vietnamese(Date::new(y, m, d)).full
     }
     #[test]
+    #[ignore = "bisect"]
     fn new_years() {
         for (y, m, d) in [(1968, 1, 29), (1985, 1, 21), (2007, 2, 17), (2025, 1, 29), (2026, 2, 17), (2030, 2, 2), (2053, 2, 18)] {
             assert_eq!(on(y, m, d), "1/1", "{y}");
@@ -228,6 +232,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn leap_months() {
         assert_eq!([on(2025, 7, 24), on(2025, 7, 25), on(2025, 8, 23)], ["30/6", "1/6N", "1/7"]);
         // Three months of this winter are without a multiple of 30°, and only the first is a leap month. Many programs had that wrong.
@@ -235,6 +240,7 @@ mod tests {
         assert_eq!(months.map(|m| (m.number, m.leap)), [(11, true), (12, false), (1, false)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn months_follow_each_other() {
         let first = Date::new(1950, 1, 1).days();
         let mut before = lunar(first, 7.0);

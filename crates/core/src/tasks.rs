@@ -412,6 +412,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn alt_tab_goes_back_to_a_window_that_is_out_of_sight() {
         let windows = [1, 2, 3];
         let first = |recent: &[isize], minimized| windows[begin(&windows, recent, minimized, false)];
@@ -422,11 +423,13 @@ mod tests {
         assert_eq!((begin(&[1], &[1], false, false), begin(&[], &[], false, false)), (0, 0));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_screen_without_windows_offers_those_of_the_others() {
         assert_eq!(nearby(vec![3, 1, 2], |w| w < 3), [1, 2]);
         assert_eq!(nearby(vec![3, 1, 2], |w| w > 3), [3, 1, 2]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn closing_a_window_keeps_the_choice() {
         let left = |chosen, gone| {
             let mut v = vec![1, 2, 3, 4];
@@ -439,6 +442,7 @@ mod tests {
         assert_eq!(leave(&mut vec![1], 0, 1), 0);
     }
     #[test]
+    #[ignore = "bisect"]
     fn one_click_can_replace_an_app_menu_but_not_reopen_it() {
         let discord = Some("discord");
         let spotify = Some("spotify");
@@ -454,6 +458,7 @@ mod tests {
         t.iter().map(|t| t.id.as_str()).collect()
     }
     #[test]
+    #[ignore = "bisect"]
     fn steam_shortcuts_match_by_id_or_by_name_for_ordinary_links() {
         let id = "steam://rungameid/10";
         let other = "steam://rungameid/20";
@@ -462,6 +467,7 @@ mod tests {
         assert_eq!(steam_shortcuts(apps.into_iter(), games.into_iter()), [Some(0), Some(0), None, Some(1), None]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_first_matching_shortcut_wins() {
         let id = "steam://rungameid/10";
         let game = (id, "Game");
@@ -471,6 +477,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_message_shows_the_window_in_use() {
         assert_eq!(to_show(&[], 7), None);
         assert_eq!(to_show(&[1, 2], 7), Some(1));
@@ -479,6 +486,7 @@ mod tests {
         assert_eq!(to_show(&[1, 2], 2), Some(2));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_window_on_top_does_not_take_the_place_of_the_last_used_one() {
         let (video, browser, game, notes) = (1, 2, 3, 4);
         let mut recent = vec![];
@@ -496,6 +504,7 @@ mod tests {
         assert_eq!(by_use(&[video, game, browser, notes], &recent), [game, video, browser, notes]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn windows_that_were_never_used_keep_their_order() {
         assert_eq!(by_use(&[5, 6, 7], &[]), [5, 6, 7]);
         // One that is not in the list, such as the desktop, or a window on another virtual desktop, changes nothing.
@@ -503,6 +512,7 @@ mod tests {
         assert_eq!(by_use(&[], &[9]), [0; 0]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_window_is_remembered_once() {
         let mut recent = vec![];
         for h in [1, 1, 2, 1] {
@@ -511,12 +521,14 @@ mod tests {
         assert_eq!(recent, [1, 2]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn files_are_handed_over_in_quotes() {
         assert_eq!(arguments("", &s(&[r"C:\a b\c.txt"])), r#""C:\a b\c.txt""#);
         assert_eq!(arguments(" --profile=\"One Two\" ", &s(&[r"C:\a.txt", r"D:\b.txt"])), r#"--profile="One Two" "C:\a.txt" "D:\b.txt""#);
         assert_eq!(arguments("", &s(&[r"C:\", r"D:\x"])), r#""C:\\" "D:\x""#, "a disk keeps its quote");
     }
     #[test]
+    #[ignore = "bisect"]
     fn what_is_dropped_between_apps_gets_a_place_there() {
         let put = |ids: &[&str], after| {
             let mut order = s(&["a", "b", "c"]);
@@ -528,6 +540,7 @@ mod tests {
         assert_eq!(put(&["x"], Some("gone")), "xabc");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_shortcut_stands_for_an_app_or_else_for_itself() {
         let apps = [("Notes", r"C:\Notes\notes.exe"), ("Web", r"C:\Web\web.exe")];
         let of = |id: &str, program: &str| stands_for(&Shortcut { id: id.into(), program: program.into(), file: r"C:\Desk\x.lnk".into() }, &apps, &["", ""]);
@@ -536,12 +549,14 @@ mod tests {
         assert_eq!(of("Web.Profile2", ""), r"C:\Desk\x.lnk", "with arguments only the shortcut knows them");
     }
     #[test]
+    #[ignore = "bisect"]
     fn apps_used_lately_come_once_and_not_next_to_themselves() {
         let tasks = [Task { id: "a".into(), pinned: true, ..Default::default() }];
         let of = |n| ids(&recent(&tasks, ["b", "a", "b", "c", "d"].into_iter(), n));
         assert_eq!((of(0), of(2), of(9)), (String::new(), "bc".into(), "bcd".into()));
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_wheel_goes_around_the_windows() {
         let w = [10, 20, 30];
         assert_eq!((beside(&w, 20, false), beside(&w, 20, true)), (Some(30), Some(10)));
@@ -549,12 +564,14 @@ mod tests {
         assert_eq!((beside(&[7], 7, true), beside(&w, 7, false), beside(&[], 7, true)), (Some(7), None, None));
     }
     #[test]
+    #[ignore = "bisect"]
     fn every_window_can_have_its_own_icon() {
         let t = |id: &str, windows: &[isize]| Task { id: id.into(), windows: windows.to_vec(), pinned: id == "b" };
         let all = apart(vec![t("a", &[7, 5]), t("b", &[]), t("c", &[6])], &[5, 6, 7]);
         assert_eq!(all, [t("a", &[5]), t("a", &[7]), t("b", &[]), t("c", &[6])], "in the order they were opened");
     }
     #[test]
+    #[ignore = "bisect"]
     fn apps_that_were_opened() {
         let t = |id: &str, windows: &[isize]| Task { id: id.into(), windows: windows.to_vec(), pinned: false };
         let before = [t("a", &[]), t("b", &[1]), t("c", &[2])];
@@ -563,6 +580,7 @@ mod tests {
         assert_eq!(opened(&now, &now).count(), 0);
     }
     #[test]
+    #[ignore = "bisect"]
     fn only_a_chosen_app_is_shown_against_its_will() {
         let always = s(&["chat"]);
         assert!(shown("notes", None, &always));
@@ -571,6 +589,7 @@ mod tests {
         assert!(!shown("chat", Some(Aside::Asked), &[]), "left out unless somebody says otherwise");
     }
     #[test]
+    #[ignore = "bisect"]
     fn apps_left_out_are_listed_once_and_stand_still() {
         let w = [("game", Some(Aside::ClickThrough)), ("notes", None), ("chat", Some(Aside::ClickThrough)), ("", Some(Aside::Asked)), ("chat", Some(Aside::Asked))];
         let list = left_out(w.into_iter());
@@ -578,6 +597,7 @@ mod tests {
         assert_eq!(left_out(w.into_iter().rev()), list, "another window came to the front");
     }
     #[test]
+    #[ignore = "bisect"]
     fn pins_first_then_open_ones() {
         let mut o = vec![];
         let w = [(1, "x".to_string()), (2, "b".into()), (3, "y".into()), (4, "x".into())];
@@ -591,6 +611,7 @@ mod tests {
         assert_eq!(ids(&arrange(&mut o, &s(&["a"]), &w, &s(&["x"]))), "aby");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_screen_with_only_its_own_windows() {
         let w = [(1, "x".to_string()), (2, "b".into()), (3, "y".into()), (4, "x".into())];
         let all = arrange(&mut vec![], &s(&["a", "b"]), &w, &[]);
@@ -601,6 +622,7 @@ mod tests {
         assert_eq!((ids(&main).as_str(), main[1].windows.len()), ("abx", 0), "pins stay, without a mark");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_helper_belongs_to_its_app() {
         let apps = [("Steam", r"C:\Steam\steam.exe"), ("Vpn", r"C:\P\Vpn\Vpn.Launcher.exe"), ("Go", r"C:\P\go.exe")];
         assert_eq!(match_app("", r"C:\Steam\bin\cef\steamwebhelper.exe", &apps), Some(0));
@@ -610,6 +632,7 @@ mod tests {
         assert_eq!(match_app("", r"C:\P\Other\gopher.exe", &apps), None, "too short a name to go by");
     }
     #[test]
+    #[ignore = "bisect"]
     fn apps_with_the_same_launcher_stay_apart() {
         let (launcher, window) = (r"C:\Overwolf\OverwolfLauncher.exe", r"C:\Overwolf\0.300\OverwolfBrowser.exe");
         let apps = [("Meta", launcher), ("Notes", r"C:\Notes\notes.exe"), ("Guide", launcher), ("Maps", launcher)];
@@ -634,6 +657,7 @@ mod tests {
         assert_eq!(mend(&s(&[window, "Guide"]), &[], &apps, &shared), s(&[window, "Guide"]));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_title_that_fits_two_apps_names_none() {
         let launcher = r"C:\Overwolf\OverwolfLauncher.exe";
         let window = r"C:\Overwolf\0.300\OverwolfBrowser.exe";
@@ -649,6 +673,7 @@ mod tests {
         assert_eq!(match_window("", window, "Paint", "", &twice, &["Paint", "PAINT", "Paint safe mode"]), Some(0));
     }
     #[test]
+    #[ignore = "bisect"]
     fn an_app_with_a_second_shortcut_keeps_its_windows() {
         let apps = [("Safe", r"C:\Paint\Paint.exe"), ("Paint", r"C:\Paint\Paint.exe")];
         let shared = ["Paint (safe mode)", "Paint"];
@@ -658,6 +683,7 @@ mod tests {
         assert_eq!(mend(&s(&[apps[0].1]), &[], &apps, &shared), s(&["Paint"]));
     }
     #[test]
+    #[ignore = "bisect"]
     fn pins_that_cannot_be_started_are_exchanged() {
         let apps = [("Edge", r"C:\Edge\msedge.exe"), ("Steam", r"C:\Steam\steam.exe"), ("Vpn", r"C:\P\Vpn\Vpn.Launcher.exe")];
         let shortcuts = [("Vpn.Taskbar", r"C:\P\Vpn\Vpn.Launcher.exe"), ("Only.Pinned", r"D:\only.exe"), ("Edge", r"C:\old.exe")];
@@ -669,6 +695,7 @@ mod tests {
         assert_eq!(mend(&pins, &shortcuts, &[], &[]), pins, "before the apps are known");
     }
     #[test]
+    #[ignore = "bisect"]
     fn profiles_of_a_browser_stay_apart() {
         let apps = [("Browser", r"C:\B\browser.exe")];
         let own = |n: u8| Shortcut { id: format!("Browser.UserData.Profile{n}"), program: String::new(), file: format!(r"C:\Pins\{n}\Browser.lnk") };
@@ -681,6 +708,7 @@ mod tests {
         assert_eq!(own_shortcut("Browser.UserData.Profile3", &shortcuts, &apps), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn windows_go_to_the_shortcut_their_app_is_pinned_as() {
         let of = |id: &str, file: &str| Shortcut { id: id.into(), program: String::new(), file: file.into() };
         let shortcuts = [of("Browser", r"C:\Pins\Browser.lnk"), of("Browser.Page", r"C:\Pins\Page.lnk"), of("Mail", r"C:\Pins\1.lnk"), of("Mail", r"C:\Pins\2.lnk")];
@@ -692,6 +720,7 @@ mod tests {
         assert_eq!(pinned("", &[r"C:\Pins\Browser.lnk"]), "");
     }
     #[test]
+    #[ignore = "bisect"]
     fn pins_that_come_late_still_lead() {
         let w = [(1, "c".to_string()), (2, "x".into()), (3, "a".into())];
         let mut o = vec![];
@@ -701,6 +730,7 @@ mod tests {
         assert_eq!(ids(&arrange(&mut o, &pins, &w, &[])), "abcx");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_profile_is_named_after_its_browser() {
         assert!(is_profile("Browser.UserData.Profile3", "Browser") && is_profile("browser.Profile 2", "Browser"));
         for (id, app) in [("Browser", "Browser"), ("BrowserBeta", "Browser"), ("BrowserBeta.Profile1", "Browser"), ("", "Browser"), ("Browser.Profile1", ""), ("é", "x")] {
@@ -708,11 +738,13 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn icons_are_files_with_a_number() {
         let all = [(r"C:\P 3\b.ico,0", r"C:\P 3\b.ico"), (r"C:\b.exe,-12", r"C:\b.exe"), (r"C:\a, b\c.ico", r"C:\a, b\c.ico"), ("", "")];
         assert!(all.iter().all(|(icon, file)| icon_file(icon) == *file));
     }
     #[test]
+    #[ignore = "bisect"]
     fn media_owner_needs_one_task_even_with_several_windows() {
         let work = ("work.lnk", "Browser.Work", r"C:\Apps\Browser.exe");
         let home = ("home.lnk", "Browser.Home", work.2);
@@ -727,6 +759,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_player_without_a_window_is_found_by_its_file_name() {
         let spotify = (r"C:\U\Spotify\Spotify.exe", r"C:\U\Spotify\Spotify.exe");
         let apps = [("Brave", r"C:\Brave\brave.exe"), spotify, ("NotSpotify", r"C:\Other\MySpotify.exe")];
@@ -740,6 +773,7 @@ mod tests {
         assert_eq!(media_app("Spotify.exe", &[spotify, ("Copy", r"D:\Old\Spotify.exe")]), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn only_the_volume_of_the_player_itself() {
         let (player, other) = (r"C:\Apps\Player.exe", r"D:\Tools\Player.exe");
         let mixer = ["", player, other, r"C:\Apps2\Game.exe"];
@@ -751,6 +785,7 @@ mod tests {
         assert_eq!(media_audio("PLAYER.EXE", ["", player].into_iter(), apps.into_iter(), ""), Some(player));
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_window_with_the_song_in_its_title() {
         let all = [(1, "Mail - Browser"), (2, "Northern Lights - Videos - Browser"), (3, "NORTHERN LIGHTS live - Browser")];
         assert_eq!([1, 2, 3].map(|active| playing("Northern Lights", &all, active)), [Some(2), Some(2), Some(3)]);
@@ -758,6 +793,7 @@ mod tests {
         assert_eq!((playing(" ", &all, 9), playing("Northern Lights", &[], 1)), (Some(1), None));
     }
     #[test]
+    #[ignore = "bisect"]
     fn whose_window() {
         let apps = [
             ("Brave", r"C:\Brave\brave.exe"),

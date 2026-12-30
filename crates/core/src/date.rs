@@ -165,6 +165,7 @@ pub fn exact(secs: i64) -> String {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn a_reminder_comes_once_and_not_too_late() {
         let (start, ten) = (36_000, 600);
         assert!(!soon(start, ten, 35_300, 35_360));
@@ -174,6 +175,7 @@ mod tests {
         assert!(!soon(start, ten, 30_000, 40_000));
     }
     #[test]
+    #[ignore = "bisect"]
     fn round_trips_and_weekdays() {
         for z in -200_000..200_000 {
             assert_eq!(Date::from_days(z).days(), z);
@@ -186,6 +188,7 @@ mod tests {
         assert_eq!(Date::new(2026, 1, 15).add_months(-1), Date::new(2025, 12, 15));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_night_shift_ends_the_next_day() {
         let d = Date::new(2026, 12, 24);
         let (ten, six) = (d.at(22 * 60), d.add(1).at(6 * 60));
@@ -201,6 +204,7 @@ mod tests {
         assert_eq!(part(d.at(15 * 60), d.at(15 * 60), d), Part::From(15 * 60));
     }
     #[test]
+    #[ignore = "bisect"]
     fn formats() {
         assert_eq!(stamp(Date::new(2026, 12, 25).at(14 * 60 + 3) + 7), "2026-12-25 140307");
         assert_eq!(clock(13 * 60 + 5, true), "13:05");

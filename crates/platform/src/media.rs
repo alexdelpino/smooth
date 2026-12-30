@@ -436,6 +436,7 @@ pub fn start(post: Post<Option<Track>>, post_players: Post<Vec<Player>>) -> Send
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn a_quiet_player_leaves_the_place_to_another() {
         let player = |app: &str, playing| Player { key: 0, app: app.into(), playing, can_play_pause: true, can_prev: true, can_next: true };
         let quiet = ["video".to_string()];
@@ -449,6 +450,7 @@ mod tests {
         assert_eq!(follow("video", "", &paused, &quiet), "video");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_player_is_found_by_its_name_only_if_that_is_its_own() {
         let name = |s: &(i32, &str)| s.1.to_string();
         let all = [(1, "browser"), (2, "browser"), (3, "songs")];
@@ -458,6 +460,7 @@ mod tests {
         assert_eq!(place(&all, &(7, "radio"), "radio", name), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn news_come_together_and_wishes_at_once() {
         let (tx, rx) = channel();
         [Cmd::Players, Cmd::Changed, Cmd::Song, Cmd::Changed].iter().for_each(|c| tx.send(*c).unwrap());

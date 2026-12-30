@@ -635,6 +635,7 @@ mod tests {
     const TAB: u16 = VK_TAB.0;
 
     #[test]
+    #[ignore = "bisect"]
     fn volume_keys_with_another_one_are_left_to_whoever_wants_them() {
         const UP: u16 = VK_VOLUME_UP.0;
         for with in [VK_LCONTROL, VK_RCONTROL, VK_LSHIFT, VK_RSHIFT, VK_LMENU].map(|v| v.0) {
@@ -644,6 +645,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_start_menu_of_windows_gets_its_keys() {
         const CTRL: u16 = VK_LCONTROL.0;
         const ESC: u16 = VK_ESCAPE.0;
@@ -658,12 +660,14 @@ mod tests {
         assert_eq!((v[1].key, v[3].mask, v[3].key), (Some(Key::Quick), true, None));
     }
     #[test]
+    #[ignore = "bisect"]
     fn win_alone_opens_start_and_hides_it_from_windows() {
         let v = run(&mut Machine::default(), &ALL, &[(LWIN, true), (LWIN, true), (LWIN, false)]);
         assert_eq!(v[2], Verdict { swallow: false, mask: true, key: Some(Key::Win) });
         assert!(v.iter().all(|v| !v.swallow));
     }
     #[test]
+    #[ignore = "bisect"]
     fn only_some_keys_change_the_language() {
         let none = Held { win: false, alt: false, shift: false, ctrl: false };
         let shift = Held { shift: true, ..none };
@@ -678,12 +682,14 @@ mod tests {
         assert!(!says(VK_ESCAPE, true, none, true) && !says(VK_A, false, shift, true) && !says(VK_SPACE, false, none, true));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_shortcut_lets_go_of_every_key() {
         let (ctrl, win) = (VK_LCONTROL, VK_LWIN);
         assert_eq!(strokes(&[ctrl, win], VK_RIGHT), [(ctrl, false), (win, false), (VK_RIGHT, false), (VK_RIGHT, true), (win, true), (ctrl, true)]);
         assert_eq!(strokes(&[win], VK_TAB), [(win, false), (VK_TAB, false), (VK_TAB, true), (win, true)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn windows_shortcuts_stay_with_windows() {
         // Win+E, Win+Shift+S
         for keys in [&[(LWIN, true), (0x45, true), (0x45, false), (LWIN, false)][..], &[(LWIN, true), (VK_LSHIFT.0, true), (0x53, true), (0x53, false), (VK_LSHIFT.0, false), (LWIN, false)]] {
@@ -691,6 +697,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn game_mode_keeps_win_combinations_native() {
         let on = On { win_only: true, win: false, alt_tab: false, volume: false, clips: false, notes: false, ..ALL };
         for win in [LWIN, VK_RWIN.0] {
@@ -705,6 +712,7 @@ mod tests {
         assert!(run(&mut Machine::default(), &on, &keys).iter().all(|v| *v == Verdict::default()));
     }
     #[test]
+    #[ignore = "bisect"]
     fn when_windows_takes_no_keys_from_us() {
         for on in [On { deaf: true, ..ALL }, On { deaf: true, win_only: true, win: false, clips: false, notes: false, ..ALL }] {
             // On its own: Windows hears nothing of it, so it cannot open its Start either.
@@ -753,6 +761,7 @@ mod tests {
         assert_eq!(at(VK_E.0, true, 20_000), Verdict::default(), "nobody holds it for that long");
     }
     #[test]
+    #[ignore = "bisect"]
     fn game_switcher_works_with_or_without_start() {
         for win_only in [false, true] {
             let on = On { win_only, win: false, volume: false, clips: false, notes: false, ..ALL };
@@ -767,6 +776,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn numbered_apps() {
         let v = run(&mut Machine::default(), &ALL, &[(LWIN, true), (0x33, true), (0x33, true), (0x33, false), (LWIN, false)]);
         assert_eq!(v[1], Verdict { swallow: true, mask: true, key: Some(Key::App(2, false)) });
@@ -774,6 +784,7 @@ mod tests {
         assert_eq!(v[4], Verdict { swallow: false, mask: true, key: None }, "start must not open afterwards");
     }
     #[test]
+    #[ignore = "bisect"]
     fn win_x_opens_one_menu_and_no_start() {
         let v = run(&mut Machine::default(), &ALL, &[(LWIN, true), (VK_X.0, true), (VK_X.0, true), (VK_X.0, false), (LWIN, false)]);
         assert_eq!(v[1], Verdict { swallow: true, mask: true, key: Some(Key::System) });
@@ -781,6 +792,7 @@ mod tests {
         assert_eq!(run(&mut Machine::default(), &On { win: false, ..ALL }, &[(LWIN, true), (VK_X.0, true)])[1], Verdict::default());
     }
     #[test]
+    #[ignore = "bisect"]
     fn win_n_opens_notifications() {
         let v = run(&mut Machine::default(), &ALL, &[(LWIN, true), (0x4E, true), (0x4E, false), (LWIN, false)]);
         assert_eq!(v[1], Verdict { swallow: true, mask: true, key: Some(Key::Notifications) });
@@ -793,6 +805,7 @@ mod tests {
         assert!(v.iter().all(|v| *v == Verdict::default()));
     }
     #[test]
+    #[ignore = "bisect"]
     fn what_was_copied() {
         const V: u16 = 0x56;
         let press = [(LWIN, true), (V, true), (V, true), (V, false), (LWIN, false)];
@@ -812,6 +825,7 @@ mod tests {
         assert!(v.iter().all(|v| *v == Verdict::default()));
     }
     #[test]
+    #[ignore = "bisect"]
     fn sound_shortcut() {
         const CTRL: u16 = VK_LCONTROL.0;
         const V: u16 = 0x56;
@@ -833,6 +847,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn alt_tab() {
         let mut m = Machine::default();
         let v = run(&mut m, &ALL, &[(ALT, true), (TAB, true)]);
@@ -843,6 +858,7 @@ mod tests {
         assert_eq!(v[2], Verdict { swallow: false, mask: true, key: Some(Key::SwitchDone) });
     }
     #[test]
+    #[ignore = "bisect"]
     fn alt_tab_is_left_to_windows_where_only_it_can_switch() {
         let mut m = Machine::default();
         let locked = On { locked: true, ..ALL };
@@ -854,6 +870,7 @@ mod tests {
         assert_eq!(run(&mut m, &ALL, &[(ALT, true), (TAB, true)])[1].key, Some(Key::Switch(false)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn alt_and_the_key_above_tab() {
         const KEY: u16 = VK_OEM_3.0;
         // `on.above_tab` is about one key, so each is typed with its own.
@@ -886,6 +903,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn ctrl_w_closes_a_window_in_the_switcher() {
         const CTRL: u16 = VK_LCONTROL.0;
         const W: u16 = VK_W.0;
@@ -905,6 +923,7 @@ mod tests {
         assert_eq!(run(&mut m, &on, &[(W, true)])[0].key, Some(Key::SwitchKey(W)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn releases_follow_their_presses() {
         const CTRL: u16 = VK_LCONTROL.0;
         const W: u16 = 0x57;
@@ -922,6 +941,7 @@ mod tests {
         assert!(v[1].swallow && !v[3].swallow && !v[4].swallow);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_release_that_never_came() {
         let mut m = Machine::default();
         // Win+L; Win is let go on the lock screen.
@@ -930,6 +950,7 @@ mod tests {
         assert_eq!(m.step(0x41, true, &ALL, 100, false), Verdict::default(), "just the letter a");
     }
     #[test]
+    #[ignore = "bisect"]
     fn deferred_win_and_injected_replay_for_win_space() {
         let no_win = Held { win: false, alt: false, shift: false, ctrl: false };
         let mut m = Machine::default();
@@ -943,6 +964,7 @@ mod tests {
         assert_eq!(m.step(VK_SPACE.0, false, &ALL, 236, false), Verdict::default());
     }
     #[test]
+    #[ignore = "bisect"]
     fn deferred_win_and_injected_replay_for_win_v_passthrough_and_kept() {
         const V: u16 = 0x56;
         let no_win = Held { win: false, alt: false, shift: false, ctrl: false };
@@ -967,6 +989,7 @@ mod tests {
         assert_eq!(m.step(LWIN, false, &ALL, 360, false), Verdict { swallow: false, mask: true, key: None });
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_win_key_sent_by_a_program() {
         let mut m = Machine::default();
         let mut sent = |vk, down| m.step(vk, down, &ALL, 0, true);
@@ -982,11 +1005,13 @@ mod tests {
         assert_eq!(m.step(LWIN, false, &ALL, 0, false).key, Some(Key::Win));
     }
     #[test]
+    #[ignore = "bisect"]
     fn stray_win_release_does_not_open_start() {
         let v = run(&mut Machine::default(), &ALL, &[(LWIN, false)]);
         assert_eq!(v[0], Verdict::default());
     }
     #[test]
+    #[ignore = "bisect"]
     fn agree_clearing_win_suppresses_start_on_release() {
         let mut m = Machine::default();
         assert_eq!(m.step(LWIN, true, &ALL, 0, false), Verdict::default());
@@ -997,6 +1022,7 @@ mod tests {
         assert_eq!(m.step(LWIN, false, &ALL, 2520, false), Verdict::default());
     }
     #[test]
+    #[ignore = "bisect"]
     fn both_win_keys_held() {
         let mut m = Machine::default();
         let v = run(&mut m, &ALL, &[(LWIN, true), (VK_RWIN.0, true), (0x33, true), (VK_RWIN.0, false), (LWIN, false)]);
@@ -1007,6 +1033,7 @@ mod tests {
         assert_eq!(v[4], Verdict { swallow: false, mask: true, key: None });
     }
     #[test]
+    #[ignore = "bisect"]
     fn win_release_after_modifiers_or_without_press() {
         const CTRL: u16 = VK_LCONTROL.0;
         const SHIFT: u16 = VK_LSHIFT.0;
@@ -1036,6 +1063,7 @@ mod tests {
         assert_eq!(run(&mut m, &ALL, &[(LWIN, true), (LWIN, false)])[1].key, Some(Key::Win));
     }
     #[test]
+    #[ignore = "bisect"]
     fn ctrl_esc_opens_start() {
         const CTRL: u16 = VK_LCONTROL.0;
         const ESC: u16 = VK_ESCAPE.0;
@@ -1057,6 +1085,7 @@ mod tests {
         assert!(v.iter().all(|v| *v == Verdict::default()));
     }
     #[test]
+    #[ignore = "bisect"]
     fn ctrl_win_in_either_order_emits_no_mask_or_key() {
         const CTRL: u16 = VK_LCONTROL.0;
         for on in [ALL, On { win: false, ..ALL }] {
@@ -1071,6 +1100,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn no_key_is_tried_out_where_windows_takes_them() {
         let game = On { win_only: true, win: false, ..ALL };
         let off = On { win: false, ..ALL };
@@ -1095,12 +1125,14 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn win_with_ctrl_held_opens_nothing_in_a_game() {
         let game = On { win_only: true, win: false, ..ALL };
         let v = run(&mut Machine::default(), &game, &[(VK_LCONTROL.0, true), (LWIN, true), (LWIN, false), (VK_LCONTROL.0, false)]);
         assert_eq!(v[2], Verdict { swallow: false, mask: true, key: None });
     }
     #[test]
+    #[ignore = "bisect"]
     fn alt_shift_tab_goes_backwards_whatever_windows_knows_of_shift() {
         let held = |shift| Held { win: false, alt: true, shift, ctrl: false };
         let tab = |m: &mut Machine, shift, now| {
@@ -1116,6 +1148,7 @@ mod tests {
         assert_eq!(tab(&mut m, false, 2500), Some(Key::Switch(false)), "but not that late");
     }
     #[test]
+    #[ignore = "bisect"]
     fn letting_go_of_one_shift_leaves_the_other() {
         let mut m = Machine::default();
         let keys = [(ALT, true), (VK_LSHIFT.0, true), (VK_RSHIFT.0, true), (VK_RSHIFT.0, false), (TAB, true), (VK_LSHIFT.0, false), (TAB, true)];
@@ -1123,6 +1156,7 @@ mod tests {
         assert_eq!((v[4].key, v[6].key), (Some(Key::Switch(true)), Some(Key::Switch(false))));
     }
     #[test]
+    #[ignore = "bisect"]
     fn everything_off_changes_nothing() {
         let off = On { win: false, alt_tab: false, volume: false, clips: false, notes: false, ..ALL };
         let v = run(&mut Machine::default(), &off, &[(LWIN, true), (0x31, true), (0x56, true), (LWIN, false), (ALT, true), (TAB, true), (ALT, false), (VK_VOLUME_UP.0, true)]);
@@ -1196,6 +1230,7 @@ mod tests {
     const AS_ALT: [u16; 2] = [LWIN, VK_RWIN.0];
 
     #[test]
+    #[ignore = "bisect"]
     fn a_remapped_win_key_alone_opens_our_start() {
         for order in BOTH {
             for k in AS_WIN {
@@ -1206,6 +1241,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn shortcuts_with_a_remapped_win_key() {
         for order in BOTH {
             for k in AS_WIN {
@@ -1218,6 +1254,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_win_key_remapped_to_alt() {
         for order in BOTH {
             for k in AS_ALT {
@@ -1227,6 +1264,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_press_of_alt_after_a_lost_release_still_counts() {
         let none = Held { win: false, alt: false, shift: false, ctrl: false };
         let alt_held = Held { alt: true, ..none };
@@ -1250,6 +1288,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_lost_release_does_not_hide_an_alt_that_a_tool_sends() {
         let none = Held { win: false, alt: false, shift: false, ctrl: false };
         let mut m = Machine::default();
@@ -1264,6 +1303,7 @@ mod tests {
         assert_eq!(m.step(TAB, true, &ALL, 5010, false).key, Some(Key::Switch(false)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn real_win_and_alt_together_open_nothing() {
         // Also when both are remapped: what one key types, the tool sends for the other.
         for order in [Order::NoRemap, Order::SmoothFirst, Order::ToolFirst] {

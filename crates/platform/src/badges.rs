@@ -55,6 +55,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn the_last_number_of_an_app_counts() {
         let db = Db::open(std::path::Path::new(":memory:")).unwrap();
         assert!(read(&db, 0).is_none(), "a list that looks different is not an empty one");

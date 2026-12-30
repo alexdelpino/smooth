@@ -79,7 +79,6 @@ fn across(n: usize) -> usize {
     (3..=6usize).filter(|c| (2..*c).contains(&n.div_ceil(*c))).min_by_key(|c| (n.next_multiple_of(*c) - n, n.div_ceil(*c))).unwrap_or(6)
 }
 #[test]
-    #[ignore = "bisect"]
 fn icons_behind_the_arrow_take_no_more_room_than_they_need() {
     let shape = |n: usize| (across(n), n.div_ceil(across(n)));
     assert_eq!([0, 1, 5, 6, 7, 11, 16, 20, 40].map(shape), [(1, 0), (1, 1), (5, 1), (3, 2), (4, 2), (6, 2), (6, 3), (5, 4), (6, 7)]);
@@ -100,7 +99,6 @@ fn brightness(st: &State, ctx: Ctx) -> Option<&smooth_platform::power::Screen> {
 }
 
 #[test]
-    #[ignore = "bisect"]
 fn brightness_never_controls_a_different_screen() {
     let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
     let mut st = State::new(Default::default(), look);
@@ -116,7 +114,6 @@ fn brightness_never_controls_a_different_screen() {
 }
 
 #[test]
-    #[ignore = "bisect"]
 fn one_click_does_not_cut_the_connection() {
     let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
     let mut st = State::new(Default::default(), look);
@@ -936,7 +933,6 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "bisect"]
     fn every_paired_device_answers_a_click() {
         let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
         let mut st = State::new(Default::default(), look);
@@ -951,7 +947,6 @@ mod tests {
         assert!(matches!(device(&st, &phones), Some(Act::Device(_, true))));
     }
     #[test]
-    #[ignore = "bisect"]
     fn mixer_keeps_volume_in_place_and_background_apps_stay_out() {
         let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
         let mut st = State::new(Default::default(), look);
@@ -973,7 +968,6 @@ mod tests {
         assert_eq!(session_height(&st), 560.0);
     }
     #[test]
-    #[ignore = "bisect"]
     fn project_opens_the_windows_chooser_and_offers_display_settings() {
         use crate::ui::tests::{screen, state, Easel};
         let mut st = state();
@@ -986,7 +980,6 @@ mod tests {
         assert!(matches!(&spot.alt, Act::Url(url) if url == "ms-settings:display"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn every_tile_that_was_chosen_is_there_and_answers() {
         use crate::ui::tests::{screen, state, Easel};
         let easel = Easel::new();

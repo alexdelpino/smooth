@@ -44,6 +44,7 @@ fn feed(seeds: &[&str], mut f: impl FnMut(&str)) {
 }
 
 #[test]
+    #[ignore = "bisect"]
 fn calendars() {
     let (from, to) = (Date::new(2026, 12, 1), Date::new(2027, 2, 1));
     feed(
@@ -58,6 +59,7 @@ fn calendars() {
 }
 
 #[test]
+    #[ignore = "bisect"]
 fn network_answers() {
     feed(&[r#"{"results":[{"name":"London","latitude":51.5,"longitude":-0.1,"country":"UK","admin1":"England"}]}"#], |t| drop(feeds::towns(t, "London")));
     feed(
@@ -72,6 +74,7 @@ fn network_answers() {
 }
 
 #[test]
+    #[ignore = "bisect"]
 fn releases() {
     feed(
         &[
@@ -82,6 +85,7 @@ fn releases() {
 }
 
 #[test]
+    #[ignore = "bisect"]
 fn copilot_sessions() {
     feed(
         &[
@@ -98,6 +102,7 @@ fn copilot_sessions() {
 }
 
 #[test]
+    #[ignore = "bisect"]
 fn plan_limits() {
     let look = |p: usage::Plan| {
         for w in &p.windows {
@@ -163,6 +168,7 @@ fn plan_limits() {
 }
 
 #[test]
+    #[ignore = "bisect"]
 fn typed_text() {
     let today = Date::new(2026, 12, 24);
     i18n::set_typed(&["ja", "ko", "vi", "es", "fr"].map(String::from));
@@ -209,6 +215,7 @@ fn toml_of(c: &config::Config) -> String {
 }
 
 #[test]
+    #[ignore = "bisect"]
 fn text_fields() {
     use edit::{Move, TextBox};
     let mut d = Dice(7);

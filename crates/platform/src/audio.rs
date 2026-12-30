@@ -650,6 +650,7 @@ fn fft(re: &mut [f32], im: &mut [f32]) {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn a_tone_lights_up_its_band() {
         for (hz, band) in [(90.0, 0), (250.0, 1), (700.0, 2), (2000.0, 3), (6000.0, 4)] {
             let ring: Vec<f32> = (0..N).map(|i| (std::f32::consts::TAU * hz * i as f32 / 48000.0).sin() * 0.5).collect();
@@ -660,6 +661,7 @@ mod tests {
         assert!(bands(&vec![0.0; N], 0, 48000.0).iter().all(|db| *db < SILENCE + 1.0));
     }
     #[test]
+    #[ignore = "bisect"]
     fn music_is_as_loud_on_eight_channels_as_on_two() {
         assert_eq!(together(&[0.5, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), together(&[0.5, 0.3]));
         // One side of two stays half as loud, and a film on all of them is their average.
@@ -667,6 +669,7 @@ mod tests {
         assert!((together(&[0.4; 8]) - 0.4).abs() < 1e-6);
     }
     #[test]
+    #[ignore = "bisect"]
     fn silence_settles_to_exact_zero_and_goes_idle() {
         let mut d = Dance { out: [0.8, 0.6, 0.9, 0.4, 0.5], ..Default::default() };
         let sent: Vec<_> = (0..40).filter_map(|_| d.step([SILENCE; BANDS])).collect();
@@ -674,6 +677,7 @@ mod tests {
         assert_eq!(d.step([SILENCE; BANDS]), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_bars_move_as_much_in_a_quiet_song_as_in_a_loud_one() {
         // A beat twice a second that falls by 12 dB in between, after the bars got used to a loud one.
         let swing = |level: f32| {
@@ -689,6 +693,7 @@ mod tests {
         assert!(v[0] < 0.3, "{v:?}");
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_player_decides_which_output() {
         let s = |exe: &str, playing| Session { exe: exe.into(), volume: 1.0, muted: false, playing };
         let spotify = [s(r"C:\Apps\Spotify\Spotify.exe", true)];

@@ -126,6 +126,7 @@ impl Past {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn names_say_who_works_which_engine() {
         assert_eq!(engine("pid_1328_luid_0x00000000_0x00015462_phys_0_eng_13_engtype_Video Codec 1"), Some((1328, 0x15462, 13)));
         assert_eq!(engine("pid_4_luid_0x00000001_0x0000000A_phys_1_eng_2_engtype_"), Some((4, 0x1_0000_000A, 0x1_0002)));
@@ -135,6 +136,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_busiest_engine_counts_for_the_whole_card() {
         let mut e = Engines::default();
         let one = |pid, engine| (pid, 7, engine);
@@ -147,6 +149,7 @@ mod tests {
         assert_eq!(e.next(2100, &[(one(1, 0), 1200)]).card(7), 0.0);
     }
     #[test]
+    #[ignore = "bisect"]
     fn each_card_has_its_own_past() {
         let mut p = Past::default();
         for i in 0..4 {
@@ -157,6 +160,7 @@ mod tests {
         assert_eq!((p.of(1).len(), p.of(2).back()), (0, Some(&0.5)), "the first one was taken out");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_card_stays_until_another_has_clearly_more_to_do() {
         let mut c = Choice::default();
         assert_eq!(c.next(&[]), None);

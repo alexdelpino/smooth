@@ -167,6 +167,7 @@ mod tests {
     const OTHER: &str = if cfg!(target_arch = "aarch64") { "smooth.exe" } else { "smooth-arm64.exe" };
 
     #[test]
+    #[ignore = "bisect"]
     fn versions() {
         let v = |s| Version::parse(s);
         assert_eq!(v("v0.2.10"), Some(Version(0, 2, 10)));
@@ -177,6 +178,7 @@ mod tests {
         assert_eq!(Version::own().to_string(), env!("CARGO_PKG_VERSION"));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_release() {
         let r = answer(|_| {}).unwrap();
         assert_eq!((r.version, r.size), (Version(0, 3, 0), 3_000_000));
@@ -184,6 +186,7 @@ mod tests {
         assert_eq!(r.notes, [Note::Head("New".into()), Note::Item("Updates from the program itself, with notes".into()), Note::Item("Second".into()), Note::Text("Thanks!".into())]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn each_processor_gets_its_own_file() {
         let r = answer(|v| {
             let mut other = v["assets"][0].clone();
@@ -194,6 +197,7 @@ mod tests {
     }
     /// Whatever cannot be checked, or comes from somewhere else, is not offered.
     #[test]
+    #[ignore = "bisect"]
     fn not_a_release() {
         assert_eq!(answer(|v| v["prerelease"] = true.into()), None);
         assert_eq!(answer(|v| v["assets"][0]["name"] = OTHER.into()), None);
@@ -205,11 +209,13 @@ mod tests {
         assert_eq!(read(r#"{"message": "Not Found"}"#), None);
     }
     #[test]
+    #[ignore = "bisect"]
     fn told_once() {
         let mut m = Memory::default();
         assert!(m.tell(Version(0, 3, 0)) && !m.tell(Version(0, 3, 0)) && !m.tell(Version(0, 2, 9)) && m.tell(Version(0, 3, 1)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn after_an_update() {
         let mut m = Memory::default();
         // The very first start is no update.

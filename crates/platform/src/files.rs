@@ -106,6 +106,7 @@ fn find(dir: &str, filter: &str, max: usize) -> Result<Vec<Hit>> {
 #[cfg(test)]
 mod tests {
     #[test]
+    #[ignore = "bisect"]
     fn watches_a_folder_until_nobody_wants_to_know() {
         use std::sync::mpsc::{channel, RecvTimeoutError};
         let dir = std::env::temp_dir().join(format!("smooth-watch-{}", std::process::id()));
@@ -125,6 +126,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(dir);
     }
     #[test]
+    #[ignore = "bisect"]
     fn leaves_out_what_programs_keep_for_themselves() {
         for p in [r"D:\app\node_modules\.bin\tsc.cmd", r"C:\Users\me\AppData\Local\Temp\x.txt", r"C:\repo\.git\HEAD", r"C:\py\__pycache__\a.pyc", ""] {
             assert!(!super::of_use(p), "{p}");

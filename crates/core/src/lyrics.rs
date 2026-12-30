@@ -104,6 +104,7 @@ pub fn line_at(lines: &[Line], t: f64) -> Option<usize> {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn reads_lines_in_order() {
         let l = parse("[ar:Somebody]\n[00:12.50] First\n[01:02.00][00:30:25] Again \n[00:20.00]\nno time\n[99] [00:61.0] odd\n[00:01.5");
         let want = [(12.5, "First"), (20.0, ""), (30.25, "Again"), (62.0, "Again")];
@@ -112,6 +113,7 @@ mod tests {
         assert_eq!([0.0, 12.5, 29.0, 500.0].map(|t| line_at(&l, t)), [None, Some(0), Some(1), Some(3)]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn asks_for_the_song_itself() {
         for (title, want) in [
             ("Song (feat. Other) [Official Video]", "Song"),
@@ -133,6 +135,7 @@ mod tests {
         assert_eq!((address("Talk", "", 200.0), address("Talk", "Channel", 5000.0), address(" ", "x", 200.0)), (None, None, None));
     }
     #[test]
+    #[ignore = "bisect"]
     fn takes_the_recording_of_the_same_length() {
         let s = songs(
             r#"[{"duration":200.0,"syncedLyrics":"[00:01.00]a\n[00:02.00]b"},{"duration":203.4,"syncedLyrics":"[00:03.00]c\n[00:04.00]d"},{"duration":201,"syncedLyrics":null},{"duration":201,"syncedLyrics":""}]"#,

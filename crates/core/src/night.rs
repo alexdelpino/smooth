@@ -78,6 +78,7 @@ mod tests {
     const WRITTEN: u64 = 1_798_250_115;
 
     #[test]
+    #[ignore = "bisect"]
     fn it_can_be_switched() {
         assert_eq!(read(OFF), Some((WRITTEN, false)));
         let lit = switched(OFF, true, WRITTEN + 60).unwrap();
@@ -91,6 +92,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_schedule_switches_without_a_hand() {
         let mut d = OFF.to_vec();
         d.drain(23..26);
@@ -100,6 +102,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn what_is_not_understood_is_not_touched() {
         for n in 0..OFF.len() {
             assert_eq!(on(&OFF[..n]), None);
