@@ -75,7 +75,7 @@ pub fn panel_owner(w: &What) -> Option<Island> {
         What::Quick(Quick::Hidden) => Some(Island::Tray),
         What::Quick(_) => Some(Island::Status),
         What::Weather => Some(Island::Weather),
-        What::Calendar => Some(Island::Clock),
+        What::Calendar => Some(Island::Status),
         _ => layout::widget_owner(w),
     }
 }

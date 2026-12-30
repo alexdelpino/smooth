@@ -315,7 +315,7 @@ pub fn island_name(i: Island) -> &'static str {
     match i {
         Island::Weather => tr("Weather"),
         Island::Clock => tr("Clock"),
-        Island::Status => tr("Quick settings"),
+        Island::Status => tr("Clock and status"),
         Island::Tray => tr("Tray icons"),
         Island::Desktops => tr("Virtual desktops"),
         Island::Pill => tr("Pill"),

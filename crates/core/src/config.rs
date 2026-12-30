@@ -234,7 +234,6 @@ pub enum Island {
 impl Island {
     pub const ALL: &'static [Island] = &[
         Island::Weather,
-        Island::Clock,
         Island::Status,
         Island::Pill,
         Island::Apps,
@@ -257,7 +256,7 @@ impl Island {
     }
     /// The pill, the apps and the clock are the bar itself; the rest can be switched off.
     pub fn fixed(self) -> bool {
-        matches!(self, Island::Pill | Island::Apps | Island::Status | Island::Weather | Island::Clock | Island::Tray)
+        matches!(self, Island::Pill | Island::Apps | Island::Status)
     }
 }
 
@@ -756,7 +755,12 @@ impl Bar {
         for z in [Zone::Left, Zone::Right, Zone::Middle] {
             self.row_mut(z).retain(|i| seen.insert(*i));
         }
-        for (must, at) in [(Island::Pill, self.order.len() / 2), (Island::Status, 0), (Island::Apps, usize::MAX), (Island::Weather, 0), (Island::Clock, usize::MAX)] {
+        // The clock lives in the status island, as upstream has it; a config
+        // from the split layout loses the separate Clock island here.
+        for z in [Zone::Left, Zone::Right, Zone::Middle] {
+            self.row_mut(z).retain(|i| *i != Island::Clock);
+        }
+        for (must, at) in [(Island::Pill, self.order.len() / 2), (Island::Status, 0), (Island::Apps, usize::MAX)] {
             if !seen.contains(&must) {
                 self.order.insert(at.min(self.order.len()), must);
                 seen.insert(must);
@@ -772,16 +776,12 @@ impl Bar {
                     self.left.push(i);
                 }
             }
-            for i in [Island::Tray, Island::Status, Island::Clock] {
+            for i in [Island::Tray, Island::Status] {
                 if self.order.contains(&i) {
                     self.order.retain(|x| *x != i);
                     self.right.push(i);
                 }
             }
-        }
-        if self.zone(Island::Tray).is_none() {
-            let at = self.right.iter().position(|i| *i == Island::Status).unwrap_or(self.right.len());
-            self.right.insert(at, Island::Tray);
         }
         for s in self.screens.values_mut() {
             // The pill is what comes out when the rest of the bar is hidden.
@@ -1164,7 +1164,7 @@ impl Default for Bar {
             edge: Edge::Bottom,
             order: vec![Disk, Memory, Cpu, Apps, Ai],
             left: vec![Weather, Pill],
-            right: vec![Tray, Status, Clock],
+            right: vec![Tray, Status],
             locked: false,
             all_screens: true,
             screens: BTreeMap::new(),
@@ -1739,7 +1739,7 @@ mod tests {
     #[test]
     fn tray_pins_keep_their_order_and_their_place_on_the_bar() {
         let mut c = Config::parse("[bar]\norder = [\"status\", \"pill\", \"apps\"]");
-        assert!(c.bar.tray_pins.is_empty() && c.bar.zone(Island::Tray) == Some(Zone::Right), "the chevron is always there");
+        assert!(c.bar.tray_pins.is_empty() && c.bar.zone(Island::Tray).is_none(), "no tray island until something is pinned");
         c.bar.toggle_tray_pin("app:chat:1");
         c.bar.toggle_tray_pin("guid:2222");
         assert_eq!(c.bar.tray_pins, ["app:chat:1", "guid:2222"]);

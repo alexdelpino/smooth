@@ -834,13 +834,9 @@ fn island(f: &mut Flow, st: &State, ctx: Ctx, i: Island) {
             // All of a date in numbers is too long for an upright bar. The
             // separate Clock island already says the date and time, so the
             // status island must not repeat the date beside quick settings.
-            let date = if st.cfg.bar.zone(Island::Clock).is_some() {
-                String::new()
-            } else {
-                st.bar_date(if f.down && st.cfg.status.date != DateShows::Off { DateShows::Day } else { st.cfg.status.date })
-            };
+            let date = st.bar_date(if f.down && st.cfg.status.date != DateShows::Off { DateShows::Day } else { st.cfg.status.date });
             // With everything hidden there would be no island left to click on.
-            let clock = (st.cfg.status.shows(Symbol::Clock) && st.cfg.bar.zone(Island::Clock).is_none()) || date.is_empty() && f.x == 6.0;
+            let clock = st.cfg.status.shows(Symbol::Clock) || date.is_empty() && f.x == 6.0;
             if !clock && date.is_empty() {
                 f.gap(6.0);
                 return;

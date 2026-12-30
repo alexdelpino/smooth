@@ -2697,7 +2697,7 @@ impl App {
         let island = match &what {
             What::Widget(i) => *i,
             What::Weather => Island::Weather,
-            What::Calendar => Island::Clock,
+            What::Calendar => Island::Status,
             What::Quick(Quick::Hidden) => Island::Tray,
             What::Quick(_) => Island::Status,
             What::Start if floats(&self.st, &what) => Island::Apps,

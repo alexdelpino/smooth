@@ -490,9 +490,10 @@ mod tests {
         assert_eq!(at(Island::Weather).x, MARGIN);
         assert!(at(Island::Pill).x > at(Island::Weather).right());
         assert!((at(Island::Apps).cx() - 1280.0).abs() <= 1.0, "{:?}", at(Island::Apps));
-        assert!(at(Island::Status).x > at(Island::Apps).right());
-        assert_eq!(at(Island::Clock).right(), 2560.0 - MARGIN);
-        assert!(at(Island::Status).right() < at(Island::Clock).x);
+        assert!(at(Island::Tray).x > at(Island::Apps).right());
+        // One island for quick settings, date and time, at the right edge.
+        assert_eq!(at(Island::Status).right(), 2560.0 - MARGIN);
+        assert!(at(Island::Tray).right() < at(Island::Status).x);
     }
 
     #[test]
