@@ -1,0 +1,86 @@
+name: fork-update
+# Alex's fork as a mod: upstream releases are merged automatically when the
+# merge is clean, then a fork release is built and published. Running copies
+# (Alex, Pol) see it in Settings > About and update with one click, using
+# upstream's own updater (download, sha256 check, trial, rollback).
+# If the merge conflicts, an issue is opened and nothing is published.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [feat/wheel-volume-per-app]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  upstream:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.merge.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/wheel-volume-per-app
+          fetch-depth: 0
+      - id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api repos/fursonek/smooth/releases/latest --jq .tag_name)
+          base=$(cat .github/fork/upstream.txt)
+          echo "upstream latest=$latest fork base=$base"
+          if [ "$latest" = "$base" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "fork-update"
+          git config user.email "fork-update@users.noreply.github.com"
+          git fetch https://github.com/fursonek/smooth.git "refs/tags/$latest:refs/tags/$latest"
+          if ! git merge --no-edit "$latest"; then
+            git merge --abort || true
+            gh issue create --title "Nova versió upstream $latest: merge amb conflictes" \
+              --body "Upstream Smooth $latest ha sortit i el merge automàtic al fork té conflictes. Cal fusionar-lo a mà (Dustin) i després la release del fork es publica sola." || true
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          gh api repos/fursonek/smooth/releases/latest --jq .body > /tmp/notes.md
+          fork_version=$(python3 .github/fork/bump.py "$latest" /tmp/notes.md)
+          git add Cargo.toml Cargo.lock CHANGELOG.md .github/fork/upstream.txt
+          git commit -m "Fork $fork_version on upstream $latest"
+          git push origin HEAD:feat/wheel-volume-per-app
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: upstream
+    if: always() && (github.event_name == 'push' || needs.upstream.outputs.changed == 'true')
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/wheel-volume-per-app
+      - name: Version and notes
+        run: |
+          v=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          echo "V=$v" >> "$GITHUB_ENV"
+          awk -v v="$v" '/^## /{on = ($2 == v)} on && !/^## /' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || echo "Fork build $v" > notes.md
+      - run: rustup update stable --no-self-update && rustup default stable
+      - run: cargo test --workspace --locked
+      - run: cargo build --release --locked -p smooth-shell
+      - name: It says what it should
+        run: test "$(target/release/smooth.exe --version | tr -d '\r')" = "Smooth $V"
+      - name: Publish fork release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cp target/release/smooth.exe out/ && cd out && sha256sum smooth.exe > SHA256SUMS.txt && cd ..
+          if gh release view "v$V" > /dev/null 2>&1; then
+            gh release upload "v$V" out/smooth.exe out/SHA256SUMS.txt --clobber
+          else
+            gh release create "v$V" out/smooth.exe out/SHA256SUMS.txt --target feat/wheel-volume-per-app --title "Smooth $V (fork)" --notes-file notes.md
+          fi
