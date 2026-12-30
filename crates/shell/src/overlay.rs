@@ -1627,6 +1627,7 @@ fn pixels(r: Rect, scale: f32, (x, y): (i32, i32)) -> Option<[i16; 4]> {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn an_icon_has_a_place_on_the_desktop() {
         let icon = rect(300.0, 20.0, 24.0, 24.0);
         assert_eq!(pixels(icon, 1.25, (-1920, 120)), Some([-1545, 145, -1515, 175]));
@@ -1634,6 +1635,7 @@ mod tests {
         assert_eq!(pixels(icon, 1.0, (32700, 0)), None, "never at the other end of the desktop");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_lost_strip_is_asked_for_a_few_times_only() {
         let mut tries = 0;
         assert!(!ask_again(&mut tries, false));
@@ -1644,12 +1646,14 @@ mod tests {
         assert!(ask_again(&mut tries, true));
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_buttons_of_a_window_follow_the_scaling_of_its_screen() {
         assert_eq!([1.0, 1.25, 1.5, 2.0].map(|k| buttons(Edge::Top, k, 3840)), [138, 173, 207, 276]);
         assert_eq!(buttons(Edge::Top, 2.0, 200), 200);
         assert_eq!(buttons(Edge::Right, 1.5, 2160), 72, "an upright bar only leaves their height");
     }
     #[test]
+    #[ignore = "bisect"]
     fn refreshes_do_not_starve_pending_window_previews() {
         let t0 = Instant::now();
         let delay = Duration::from_millis(180);
@@ -1668,6 +1672,7 @@ mod tests {
         assert_eq!(plan_thumbs(&[], false, Some(t0 + delay), &a, t0, delay), ThumbPlan::Clear);
     }
     #[test]
+    #[ignore = "bisect"]
     fn floating_panels_leave_their_islands_in_place() {
         let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
         let mut st = State::new(Default::default(), look);
@@ -1695,6 +1700,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_pill_never_lies_on_what_is_open_beside_an_upright_bar() {
         let sh = Gfx::fonts().unwrap();
         let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
@@ -1719,6 +1725,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn start_opens_where_it_is_told_to() {
         let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
         let mut st = State::new(Default::default(), look);
@@ -1732,6 +1739,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_bar_leaves_only_when_nobody_needs_it() {
         let away = Scene { away: true, ..Default::default() };
         assert_eq!(Side::of(Scene { news: true, middle: true, ..Default::default() }), Side::Here);

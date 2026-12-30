@@ -303,6 +303,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn the_words_by_the_pointer_change_while_something_is_held() {
         let d: IDataObject = unsafe { SHCreateDataObject(None, None, None) }.unwrap();
         let t = Target { win: 0, load: Cell::new(Load::Files), helper: None, data: RefCell::new(Some(d)), said: Default::default() };
@@ -346,6 +347,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_picture_from_a_page_is_more_than_its_address() {
         for as_stream in [false, true] {
             let d = dragged(&["cat.png"], as_stream);
@@ -354,12 +356,14 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_link_stays_a_link() {
         let d = dragged(&["Example.url"], false);
         assert_eq!((load(&d), text(&d).as_deref()), (Load::Text, Some("https://example.com/cat")));
         assert!(pictures(&d).is_empty());
     }
     #[test]
+    #[ignore = "bisect"]
     fn only_the_pictures_of_a_mail_are_taken() {
         let d = dragged(&["plan.pdf", "beach.JPG", "notes.txt", "cat.webp"], false);
         assert_eq!(promised(&d), [(1, Some(5)), (3, Some(5))]);

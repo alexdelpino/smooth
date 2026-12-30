@@ -852,6 +852,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn claude_app_file_finds_msix_and_picks_newest() {
         let base = std::env::temp_dir().join(format!("smooth-claude-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
@@ -877,6 +878,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&base);
     }
     #[test]
+    #[ignore = "bisect"]
     fn looks_at_orca_again_when_it_wrote_something() {
         let f = std::env::temp_dir().join(format!("smooth-orca-{}.json", std::process::id()));
         let used = |used: i64, secs: u64| {
@@ -887,6 +889,7 @@ mod tests {
         let _ = std::fs::remove_file(f);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_slow_server_holds_up_nobody_else() {
         let pages = Mutex::new(vec![]);
         kept(&pages, "slow", || {

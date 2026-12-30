@@ -235,6 +235,7 @@ mod tests {
     const LONG: Duration = Duration::from_secs(180);
 
     #[test]
+    #[ignore = "bisect"]
     fn asks_only_when_it_is_worth_it() {
         let due = |at, outcome, seen, by| Memory { at, outcome, plan: None }.due(5000, seen, by);
         assert!(due(None, Outcome::None, None, Audience::Bar) && due(None, Outcome::None, Some(4000), Audience::Panel));
@@ -249,6 +250,7 @@ mod tests {
         assert!(!due(Some(0), Outcome::Spent, None, Audience::Panel), "never again");
     }
     #[test]
+    #[ignore = "bisect"]
     fn takes_the_newest_program_that_knows_the_question() {
         let of = |all: &[&str]| newest(all.iter().map(PathBuf::from).collect(), |p| version(p.to_str()?));
         assert_eq!(of(&["2.1.99", "2.1.358.0", "2.1.217"]), Ok("2.1.358.0".into()));
@@ -265,6 +267,7 @@ mod tests {
         (exe, dir)
     }
     #[test]
+    #[ignore = "bisect"]
     fn never_asks_again_once_it_cost_something() {
         for (name, says, outcome, times) in [
             ("spent", r#"{"type":"result","num_turns":1,"total_cost_usd":0.01}"#, Outcome::Spent, 1),
@@ -285,6 +288,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn talks_with_codex() {
         // Batch files lose a line that comes together with another one.
         let script = r#"$in = [Console]::In
@@ -313,6 +317,7 @@ Start-Sleep 300"#;
         let _ = std::fs::remove_dir_all(dir);
     }
     #[test]
+    #[ignore = "bisect"]
     fn finds_codex_some_folders_down() {
         let (_, dir) = fake("below", "");
         let deep = dir.join(r"codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\codex");

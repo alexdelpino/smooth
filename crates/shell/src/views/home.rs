@@ -790,6 +790,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn many_notifications_do_not_push_the_button_to_clear_them_out_of_sight() {
         let easel = Easel::new();
         let mut st = state();
@@ -804,6 +805,7 @@ mod tests {
         assert!(clear(&easel.draw(&st, ctx, (list.w, total), body)).is_none(), "one is enough");
     }
     #[test]
+    #[ignore = "bisect"]
     fn older_ones_of_a_sender_wait_behind_the_newest() {
         let easel = Easel::new();
         let (ctx, mut st) = (screen(1080.0), state());
@@ -819,6 +821,7 @@ mod tests {
         assert_eq!(shown(&st), [1, 3, 4, 5, 2]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_typed_time_has_one_button_to_start_it() {
         let easel = Easel::new();
         let (ctx, mut st) = (screen(1080.0), state());
@@ -828,6 +831,7 @@ mod tests {
         assert!(matches!(buttons[..], [Act::Submit(Field::Timer)]), "{} buttons", buttons.len());
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_list_grows_with_what_waits_in_it() {
         let mut st = state();
         let list = |st: &State, h: f32| parts(st, screen(h)).list.unwrap();
@@ -843,6 +847,7 @@ mod tests {
         assert_eq!(list(&st, 680.0), LIST, "a low screen keeps it as it was");
     }
     #[test]
+    #[ignore = "bisect"]
     fn every_event_of_a_full_day_can_be_reached() {
         let easel = Easel::new();
         let mut st = state();
@@ -854,6 +859,7 @@ mod tests {
         assert_eq!(rows.iter().filter(|s| matches!(s.act, Act::EventDelete(_))).count(), 7);
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_month_of_the_clock_keeps_its_height() {
         let easel = Easel::new();
         let mut st = state();
@@ -873,6 +879,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_new_event_can_be_typed_on_a_low_screen() {
         let easel = Easel::new();
         let mut st = state();

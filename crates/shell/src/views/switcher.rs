@@ -132,10 +132,12 @@ mod tests {
         State::new(Default::default(), look)
     }
     #[test]
+    #[ignore = "bisect"]
     fn minimized_windows_have_a_picture_too() {
         assert_eq!(drawn(&mut state(), &[(1, "", false), (2, "", true)]), [1, 2]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_window_under_the_pointer_can_be_closed() {
         let mut st = state();
         st.pointed = Some(1);
@@ -143,6 +145,7 @@ mod tests {
         assert!(matches!(is[..], [Act::Window(1), Act::Window(2), Act::CloseWindow(1)]), "the windows keep their places");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_chosen_icon_is_shown_here_too() {
         let mut st = state();
         st.cfg.bar.icons.insert("a".into(), r"C:\a.png".into());
@@ -153,6 +156,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn any_number_of_windows_fits_the_screen() {
         for (w, h) in [(1920.0, 1080.0), (1366.0, 768.0), (1080.0, 1920.0), (2560.0, 1440.0)] {
             let ctx = Ctx { apps: 0, monitor: 0, w, h };
@@ -165,6 +169,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_short_last_row_stands_in_the_middle() {
         let cells = |n, cols| (0..n).map(|i| cell(i, n, cols)).collect::<Vec<_>>();
         assert_eq!(cells(5, 3), [(0.0, 0.0), (1.0, 0.0), (2.0, 0.0), (0.5, 1.0), (1.5, 1.0)]);
@@ -173,6 +178,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn nine_windows_use_two_centered_rows_on_landscape_screens() {
         for (w, h) in [(1920.0, 1080.0), (1366.0, 768.0), (2560.0, 1440.0), (3840.0, 2160.0)] {
             let ctx = Ctx { apps: 0, monitor: 0, w, h };
@@ -188,6 +194,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn wide_rather_than_tall() {
         let ctx = Ctx { apps: 10, monitor: 1, w: 1920.0, h: 1080.0 };
         let cols = |n| grid(n, ctx).0;

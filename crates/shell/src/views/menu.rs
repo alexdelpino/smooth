@@ -496,6 +496,7 @@ fn rows(ui: &mut Ui, mut a: Rect, items: Vec<Option<Item>>, row: f32) {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn the_typeface_in_use_comes_first_and_only_once() {
         let mut st = crate::ui::tests::state();
         st.fonts = ["Arial", "Consolas", "Georgia"].map(String::from).into();

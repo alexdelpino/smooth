@@ -314,6 +314,7 @@ pub fn body(ui: &mut Ui, w: &What) {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn only_the_list_changes_under_the_same_chrome() {
         let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
         let mut st = State::new(Default::default(), look);

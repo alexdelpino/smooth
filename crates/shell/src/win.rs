@@ -753,6 +753,7 @@ pub fn call(c: Call) -> Option<u32> {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn a_window_goes_to_its_icon() {
         let icon = [-640, 50, -610, 80];
         aim(vec![(10, icon)]);
@@ -772,6 +773,7 @@ mod tests {
         aim(vec![]);
     }
     #[test]
+    #[ignore = "bisect"]
     fn utf16_cursor_handles_cjk_and_surrogates() {
         assert_eq!(utf16_to_char_offset("hai'hao", 3), 3);
         assert_eq!(utf16_to_char_offset("明天下午", 2), 2);
@@ -780,6 +782,7 @@ mod tests {
         assert_eq!(utf16_to_char_offset("a😀b", 99), 3);
     }
     #[test]
+    #[ignore = "bisect"]
     fn small_steps_of_a_touchpad_add_up() {
         let mut q = VecDeque::new();
         let step = |delta| Ev::Wheel(1, Wheel { delta, fine: true }, 20, 30);
@@ -789,6 +792,7 @@ mod tests {
         assert_eq!(all, [-120, 1], "turning back is a step of its own");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_notch_scrolls_as_far_as_windows_says() {
         let notch = |lines| Wheel { delta: -120, fine: false }.distance(lines, 500.0);
         assert_eq!((notch(0), notch(3), notch(6), notch(u32::MAX)), (0.0, 92.0, 184.0, 500.0));

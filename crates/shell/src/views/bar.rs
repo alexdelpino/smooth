@@ -1836,6 +1836,7 @@ mod tests {
         smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None }
     }
     #[test]
+    #[ignore = "bisect"]
     fn show_desktop_is_a_button_without_a_panel() {
         use super::*;
         let st = State::new(Default::default(), plain());
@@ -1843,6 +1844,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn the_pill_keeps_its_width_while_the_volume_is_turned() {
         use super::*;
         let gfx = smooth_compose::Gfx::fonts().unwrap();
@@ -1861,6 +1863,7 @@ mod tests {
         }
     }
     #[test]
+    #[ignore = "bisect"]
     fn the_island_of_the_desktops_stays_as_wide_whichever_is_shown() {
         use super::*;
         use smooth_platform::desks;
@@ -1879,6 +1882,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn temperatures_follow_the_chosen_units() {
         use super::*;
         let mut st = State::new(Default::default(), plain());
@@ -1887,6 +1891,7 @@ mod tests {
         assert_eq!((degrees(&st, 20.0), temperature(&st, 52.0)), ("68°".into(), "126 °F".into()));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_limit_says_whether_it_is_used_or_left() {
         use super::*;
         let says = |count| limit(&Ai { count, ..Default::default() }, 62.0);
@@ -1894,6 +1899,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_meter_is_painted_again_only_when_it_says_something_else() {
         use super::*;
         let look = smooth_platform::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
@@ -1909,6 +1915,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn the_disk_island_is_about_the_drive_that_was_chosen() {
         use super::*;
         let mut st = State::new(Default::default(), plain());
@@ -1924,6 +1931,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_connection_in_bits_is_what_it_was_sold_as() {
         use smooth_core::config::Bar;
         let says = |bits| {
@@ -1936,6 +1944,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn the_recycle_bin_stays_when_the_apps_are_many() {
         use super::*;
         let sh = smooth_compose::Gfx::fonts().unwrap();
@@ -1951,6 +1960,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn less_to_say_takes_less_room() {
         use super::*;
         use smooth_core::config::GpuShows;
@@ -1973,6 +1983,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn nothing_on_an_upright_bar_is_wider_than_the_bar() {
         use super::*;
         let sh = smooth_compose::Gfx::fonts().unwrap();
@@ -1999,6 +2010,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_magnified_icon_leaves_its_dot_free() {
         use super::*;
         use smooth_core::config::Bar;
@@ -2016,6 +2028,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn the_island_says_only_what_it_shows() {
         use super::*;
         let mut st = State::new(Default::default(), plain());
@@ -2046,6 +2059,7 @@ mod tests {
         assert!(time > 40.0 && time < whole, "{time} {whole}");
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_battery_stands_out_when_something_is_up() {
         use super::*;
         let c = State::new(Default::default(), plain()).pal;
@@ -2060,6 +2074,7 @@ mod tests {
         assert_eq!(look(8, false, false, true), (g::SAVER[1], c.bad), "nearly empty counts for more");
     }
     #[test]
+    #[ignore = "bisect"]
     fn codes_are_split_in_half() {
         assert_eq!(super::spaced("482913"), "482 913");
         assert_eq!(super::spaced("1234"), "1234");

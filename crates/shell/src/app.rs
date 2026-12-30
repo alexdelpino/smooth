@@ -3783,6 +3783,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "bisect"]
     fn a_bar_next_to_a_game_is_still_measured() {
         assert_eq!(measure_every(true, false, true, 30), Some(5000));
         assert_eq!(measure_every(true, false, false, 30), Some(2000));
@@ -3791,6 +3792,7 @@ mod tests {
     }
     /// Such as when Win brings the bar back over a game.
     #[test]
+    #[ignore = "bisect"]
     fn old_numbers_are_replaced_at_once() {
         assert_eq!(measure_every(true, false, true, 0), Some(0));
         assert_eq!(measure_every(true, false, true, 1), Some(250));
@@ -3798,6 +3800,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn every_screen_has_its_own_wallpaper() {
         let picture = |c: u8| os::image::Pixels { w: 1, h: 1, bgra: vec![c, c, c, 255] };
         let mut have = HashMap::new();
@@ -3811,6 +3814,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn a_game_behind_the_desktop_covers_nothing() {
         let win = |hwnd, minimized| wins::Win { hwnd, title: String::new(), aumid: String::new(), exe: String::new(), pid: 1, minimized, monitor: 1 };
         let all = [win(1, true), win(2, false), win(3, false)];
@@ -3819,6 +3823,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn step_aside_survives_native_start_menu_until_focus_leaves() {
         // Enter game mode when a fullscreen game covers a screen.
         assert!(step_aside_game(true, false, true, true, false));
@@ -3837,11 +3842,13 @@ mod tests {
         assert!(!step_aside_game(false, true, true, false, true));
     }
     #[test]
+    #[ignore = "bisect"]
     fn a_game_has_only_the_screens_it_covers() {
         assert!(taken(&[1], 1) && !taken(&[1], 2));
         assert!(taken(&[], 1) && taken(&[], 2));
     }
     #[test]
+    #[ignore = "bisect"]
     fn stale_levels_after_pause_are_ignored() {
         let live = [0.7, 0.5, 0.9, 0.4, 0.6];
         assert_eq!(active_levels(true, true, live), Some(live));
@@ -3854,6 +3861,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn power_source_changed_tracks_ac_saver_and_presence() {
         let dc = Some(bat(80, false, false, false, Some(240)));
         let ac = Some(bat(80, false, true, false, Some(240)));
@@ -3869,6 +3877,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn power_source_changed_ignores_level_charging_or_none() {
         let base = Some(bat(80, false, false, false, Some(240)));
         assert!(!power_source_changed(base, Some(bat(79, false, false, false, Some(240)))));

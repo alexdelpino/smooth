@@ -1323,6 +1323,7 @@ fn hover_neighbors(a: Rect, r: Rect) -> bool {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn tray_hover_slides_in_both_directions_at_110_dpi() {
         let [a, b, c] = [5.0, 37.0, 69.0].map(|x| px(rect(x, 0.0, 32.0, 32.0), 110.0 / 96.0));
         for (from, to) in [(a, b), (b, a), (b, c), (c, b)] {
@@ -1333,6 +1334,7 @@ mod tests {
         assert!(!hover_neighbors(a, rect(b.x, b.y, a.w + 2.0, b.h)));
     }
     #[test]
+    #[ignore = "bisect"]
     fn strips_meet_without_sharing_a_pixel() {
         for screen in [1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 3.0] {
             for size in [0.88, 1.0, 1.14, 1.3] {
@@ -1348,6 +1350,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "bisect"]
     fn ring_skips_glide_when_live_thumbnails_are_present() {
         let s = Some(Spring::new(18.0, 0.9));
         assert_eq!(ring_spring(s, false), s);

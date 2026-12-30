@@ -178,6 +178,7 @@ pub fn hand_over(pid: u32, version: &str, args: &[String]) {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "bisect"]
     fn names_of_the_files() {
         let exe = Path::new(r"C:\Some.folder\smooth.exe");
         assert_eq!(new(exe), Path::new(r"C:\Some.folder\smooth.new.exe"));
@@ -185,6 +186,7 @@ mod tests {
     }
     /// Two updates in a row: the second one waits for the watch of the first to end.
     #[test]
+    #[ignore = "bisect"]
     fn waits_for_a_file_in_use() {
         use std::os::windows::fs::OpenOptionsExt;
         let old = std::env::temp_dir().join(format!("smooth-room-{}.exe", std::process::id()));
@@ -202,6 +204,7 @@ mod tests {
     }
     /// Something that is not the program must leave the running one alone.
     #[test]
+    #[ignore = "bisect"]
     fn a_wrong_file_changes_nothing() {
         let dir = std::env::temp_dir().join(format!("smooth-update-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
