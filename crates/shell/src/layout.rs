@@ -553,6 +553,7 @@ mod tests {
                     match edge {
                         Edge::Bottom => assert_eq!(r.bottom(), h - MARGIN - bar::pill_height(&st, ctx.monitor) - 10.0),
                         Edge::Top => assert_eq!(r.y, MARGIN + bar::pill_height(&st, ctx.monitor) + 10.0),
+                        Edge::Left | Edge::Right => unreachable!(),
                     }
                 }
             }
