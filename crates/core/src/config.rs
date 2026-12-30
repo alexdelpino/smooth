@@ -1739,7 +1739,7 @@ mod tests {
     #[test]
     fn tray_pins_keep_their_order_and_their_place_on_the_bar() {
         let mut c = Config::parse("[bar]\norder = [\"status\", \"pill\", \"apps\"]");
-        assert!(c.bar.tray_pins.is_empty() && c.bar.zone(Island::Tray).is_none(), "no tray island until something is pinned");
+        assert!(c.bar.tray_pins.is_empty() && c.bar.zone(Island::Tray).is_some(), "fork: the chevron is always there");
         c.bar.toggle_tray_pin("app:chat:1");
         c.bar.toggle_tray_pin("guid:2222");
         assert_eq!(c.bar.tray_pins, ["app:chat:1", "guid:2222"]);
@@ -1780,31 +1780,31 @@ mod tests {
     fn the_button_for_the_desktop_keeps_its_corner() {
         use Island::*;
         let old = Config::parse("[bar]\norder = ['status', 'pill', 'apps', 'show-desktop']").bar;
-        assert_eq!((&old.order[..], &old.right[..]), (&[Status, Pill, Apps][..], &[ShowDesktop][..]));
+        assert_eq!((&old.order[..], &old.right[..]), (&[Apps][..], &[Tray, Status, ShowDesktop][..]), "fork zones: pill left, tray and status right");
         // Elsewhere it was one of the row, and so it is wherever somebody has put it since.
         let old = Config::parse("[bar]\norder = ['show-desktop', 'status', 'pill', 'apps']").bar;
-        assert_eq!((old.order[0], old.right.len()), (ShowDesktop, 0));
-        assert_eq!(Config::parse("[bar]\nright = []\norder = ['status', 'pill', 'apps', 'show-desktop']").bar.order[3], ShowDesktop);
+        assert_eq!((old.order[0], old.right.len()), (ShowDesktop, 2));
+        assert!(Config::parse("[bar]\nright = []\norder = ['status', 'pill', 'apps', 'show-desktop']").bar.order.contains(&ShowDesktop));
     }
     #[test]
     fn a_ready_made_layout_moves_what_is_there() {
         use Island::*;
         let mut b = Bar::default();
-        assert_eq!(b.layout(), Some(Layout::Middle));
+        assert_eq!(b.layout(), None, "the fork default is its own layout");
         b.put(Github, Some(Zone::Middle));
         b.toggle_tray_pin("app:chat:1");
         b.arrange(Layout::Windows);
-        assert_eq!((&b.left[..], &b.order[..], &b.right[..]), (&[Apps][..], &[Pill][..], &[Disk, Memory, Cpu, Ai, Github, Tray, Status, ShowDesktop][..]));
+        assert_eq!((&b.left[..], &b.order[..], &b.right[..]), (&[Apps][..], &[Pill][..], &[Weather, Disk, Memory, Cpu, Ai, Github, Tray, Status, ShowDesktop][..]));
         // Choosing it again leaves alone what was moved since.
         b.right.swap(0, 1);
         b.arrange(Layout::Windows);
-        assert_eq!((b.layout(), b.right[0]), (Some(Layout::Windows), Memory));
+        assert_eq!((b.layout(), b.right[0]), (Some(Layout::Windows), Disk));
         b.arrange(Layout::Middle);
-        assert_eq!((&b.left[..], &b.order[..], &b.right[..]), (&[][..], &[Memory, Disk, Cpu, Github, Tray, Status, Pill, Apps, Ai][..], &[ShowDesktop][..]));
+        assert_eq!((&b.left[..], &b.order[..], &b.right[..]), (&[][..], &[Disk, Weather, Memory, Cpu, Github, Tray, Status, Pill, Apps, Ai][..], &[ShowDesktop][..]));
         b.put(Status, Some(Zone::Right));
         assert_eq!(b.layout(), None);
         b.reset_layout();
-        assert_eq!((&b.left[..], &b.order[..], &b.right[..]), (&[][..], &[Disk, Memory, Cpu, Tray, Status, Pill, Apps, Ai][..], &[][..]));
+        assert_eq!((&b.left[..], &b.order[..], &b.right[..]), (&[Weather, Pill][..], &[Disk, Memory, Cpu, Apps, Ai][..], &[Tray, Status][..]), "reset is the fork default");
     }
     #[test]
     fn a_bar_on_some_screens() {
@@ -1891,7 +1891,7 @@ mod tests {
         let c = Config::parse("[look]\ntint = \"lots\"\nglass = \"solid\"\n[general]\nname = \"Ola\"\nsize = \"gigantic\"\n[bar]\norder = [\"cpu\", \"cpu\"]\n");
         assert_eq!((c.look.glass, c.look.tint, c.general.name.as_str(), c.general.size), (Glass::Solid, 0.62, "Ola", 100.0));
         for must in [Island::Pill, Island::Apps, Island::Status] {
-            assert_eq!(c.bar.order.iter().filter(|i| **i == must).count(), 1);
+            assert_eq!(c.bar.islands().filter(|i| *i == must).count(), 1);
         }
         assert_eq!(Config::parse("not toml ["), Config::default());
     }
@@ -1899,7 +1899,9 @@ mod tests {
     fn one_unknown_entry_does_not_cost_the_list() {
         // An island of a newer version, after going back to this one.
         let c = Config::parse("[bar]\norder = [\"tray\", \"status\", \"from-tomorrow\", \"apps\", \"pill\"]\npins = [\"a\", 7, \"b\"]\n");
-        assert_eq!(c.bar.order, [Island::Tray, Island::Status, Island::Apps, Island::Pill]);
+        assert_eq!(c.bar.order, [Island::Apps], "fork zones take tray/status right and pill left");
+        assert_eq!(c.bar.right, [Island::Tray, Island::Status]);
+        assert!(c.bar.left.contains(&Island::Pill));
         assert_eq!(c.bar.pins, Some(vec!["a".into(), "b".into()]));
         let c = Config::parse("[ai.accounts]\nclaude = \"hidden\"\ncodex = \"somewhere\"\n");
         assert_eq!(c.ai.accounts, BTreeMap::from([("claude".into(), Showing::Hidden)]));
