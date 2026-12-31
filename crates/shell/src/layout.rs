@@ -353,7 +353,8 @@ mod tests {
         assert!(!shown(&st, None));
         assert!(!shown(&st, Some((Island::Status, (384.0, 500.0)))));
         assert!(shown(&st, Some((Island::Pill, (456.0, 700.0)))));
-        st.volume_until = Some(std::time::Instant::now() + std::time::Duration::from_secs(60));
+        // Fork: volume shows top-centre, so brightness is what brings the pill back.
+        st.light = Some((0.5, std::time::Instant::now() + std::time::Duration::from_secs(60)));
         assert!(shown(&st, None));
     }
     #[test]

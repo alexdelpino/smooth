@@ -1702,7 +1702,8 @@ mod tests {
             let mut st = State::new(Default::default(), look);
             let mut ctx = Ctx { apps: 0, monitor: 0, w, h };
             st.cfg.bar.edge = edge;
-            st.volume_until = Some(Instant::now() + Duration::from_secs(60));
+            // Fork: volume shows top-centre; brightness is what the pill tells here.
+            st.light = Some((0.5, Instant::now() + Duration::from_secs(60)));
             let place = |all: &[(Island, Rect)], i: Island| all.iter().find(|p| p.0 == i).map(|p| p.1).unwrap();
             let free = arrange(&st, &sh, &mut ctx, None, None);
             assert!(st.pill_lies(0) && place(&free, Island::Pill).w > views::bar::PILL_H, "it has room");

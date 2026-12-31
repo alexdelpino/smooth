@@ -1810,7 +1810,10 @@ pub mod tests {
         assert_eq!((st.pill(0), st.pill_away(0)), (Pill::Media, false));
         st.track = None;
         assert!(st.pill_away(0));
+        // Volume shows top-centre and does not bring the pill back; brightness does.
         st.volume_until = Some(Instant::now() + Duration::from_secs(60));
+        assert!(st.pill_away(0));
+        st.light = Some((0.5, Instant::now() + Duration::from_secs(60)));
         assert!(!st.pill_away(0));
     }
     #[test]
