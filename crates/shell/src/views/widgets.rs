@@ -794,7 +794,6 @@ mod tests {
     use smooth_core::feeds::{Day, Sky, Weather};
 
     #[test]
-    #[ignore = "bisect"]
     fn limits_fit_the_last_warning_and_scroll_only_at_the_screen_edge() {
         let mut st = example();
         let ctx = Ctx { apps: 10, monitor: 1, w: 1920.0, h: 1080.0 };
@@ -814,7 +813,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn accounts_of_one_service_share_a_card() {
         let mut st = example();
         st.cfg.ai.grouped = true;
@@ -825,7 +823,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn the_weather_fits_and_each_day_can_be_chosen() {
         let easel = Easel::new();
         let mut st = example();
@@ -843,7 +840,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn previews_of_windows_leave_the_icons_of_an_upright_bar_free() {
         use smooth_core::config::Edge;
         let mut st = example();
@@ -877,7 +873,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn shared_executable_does_not_target_another_profile() {
         let mut st = example();
         st.owner.insert(2, "Work".into());
@@ -890,14 +885,12 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn whole_numbers_have_no_zero_behind_them() {
         assert_eq!([80 << 20, 900 << 20, 3 << 29, 16 << 30].map(bytes), ["80 MB", "900 MB", "1.5 GB", "16 GB"]);
         assert_eq!([0.0, 0.004, 0.06, 0.0999, 0.12].map(share), ["0%", "0.4%", "6%", "10%", "12%"]);
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn preview_targets_the_owner_even_when_paused() {
         let mut st = example();
         assert_eq!(preview_player(&st, "Player").unwrap().key, 2);
@@ -911,7 +904,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn preview_has_no_controls_for_ambiguous_disabled_or_read_only_sessions() {
         let mut st = example();
         st.players[0].app = "Player.exe".into();
@@ -927,7 +919,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn preview_reserves_one_row_per_app_and_respects_screen_height() {
         let mut st = example();
         let mut ctx = Ctx { w: 1366.0, h: 768.0, monitor: 1, apps: 1 };
@@ -941,7 +932,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn minimized_windows_have_a_picture_too_unless_they_play() {
         use windows::Win32::System::WinRT::*;
         // The compositor wants one on its thread.

@@ -506,7 +506,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn start_in_the_middle_keeps_its_field_in_place_and_off_the_bar() {
         let mut cfg = Config::default();
         cfg.search.start_at = StartAt::Middle;
@@ -527,7 +526,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_letter_leads_to_where_its_apps_are() {
         let mut st = state(Config::default());
         st.apps = ["Alpha", "Beta", "Bravo", "Calc", "Delta", "Echo", "Fax", "Golf"].map(|n| smooth_platform::apps::App { id: n.into(), name: n.into(), ..Default::default() }).into();
@@ -543,7 +541,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn folder_previews_centre_each_row_inside_the_tile() {
         let r = rect(31.5, 72.0, ICON_SIZE, ICON_SIZE);
         for count in 1..=4 {

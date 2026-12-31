@@ -34,14 +34,12 @@ mod tests {
         v.iter().map(|(n, m)| (n.to_string(), *m)).collect()
     }
     #[test]
-    #[ignore = "bisect"]
     fn quiet_only_when_none_is_left() {
         assert_eq!(out(&[]), None);
         assert_eq!(out(&all(&[("a", true), ("b", false)])), Some(false));
         assert_eq!(out(&all(&[("a", true), ("b", true)])), Some(true));
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_was_out_before_stays_so() {
         let mut h = Hush::default();
         assert_eq!(h.set(&all(&[("a", false), ("b", true)]), true), ["a"]);

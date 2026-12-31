@@ -40,11 +40,24 @@ pub fn autostart() -> bool {
     let off = util::reg_bytes(HKEY_CURRENT_USER, APPROVED, APP).is_some_and(|b| b.first().is_some_and(|b| b & 1 != 0));
     !off && util::reg_text(HKEY_CURRENT_USER, RUN, APP).is_some_and(|e| starts(&e))
 }
-/// The copy that was to start with Windows is gone or lies elsewhere now: then it is this one. Another copy that is
-/// still there was chosen, and stays.
+/// Fork: this copy is the one that starts with Windows, always. Upstream's
+/// mend only repointed a missing file, so an installed upstream copy kept
+/// winning at sign-in and the mod (wheel volume) vanished every boot.
+/// Running the fork once claims the entry back; a Task Manager "disabled"
+/// switch is still respected, and no entry is created where none was wanted.
 pub fn mend_autostart() {
-    if util::reg_text(HKEY_CURRENT_USER, RUN, APP).is_some_and(|e| !starts(&e)) {
-        let _ = util::reg_set_text(HKEY_CURRENT_USER, RUN, APP, &format!("\"{}\"", exe().display()));
+    let off = util::reg_bytes(HKEY_CURRENT_USER, APPROVED, APP).is_some_and(|b| b.first().is_some_and(|b| b & 1 != 0));
+    if off {
+        return;
+    }
+    let mine = format!("\"{}\"", exe().display());
+    if util::reg_text(HKEY_CURRENT_USER, RUN, APP).is_some_and(|e| e != mine) {
+        let _ = util::reg_set_text(HKEY_CURRENT_USER, RUN, APP, &mine);
+    }
+    // A hand-made Startup shortcut must not resurrect another copy either.
+    let link = folder("APPDATA", r"Microsoft\Windows\Start Menu\Programs\Startup\Smooth.lnk");
+    if link.is_file() {
+        let _ = apps::write_link(&link, &exe().to_string_lossy(), "", tr("A shell for Windows 11"));
     }
 }
 pub fn set_autostart(on: bool) -> Done {
@@ -332,7 +345,6 @@ mod tests {
     use std::path::Path;
 
     #[test]
-    #[ignore = "bisect"]
     fn notices_that_the_copy_to_start_is_gone() {
         let here = std::env::current_exe().unwrap().display().to_string();
         assert!(starts(&format!("\"{here}\"")) && starts(&here) && starts(&format!("\"{here}\" --later")));
@@ -341,7 +353,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn knows_which_copy_a_status_line_runs() {
         assert_eq!(copy("C:/Apps/smooth.exe --claude-statusline"), Some(Path::new("C:/Apps/smooth.exe")));
         assert_eq!(copy("\"C:/My Apps/smooth.exe\" --claude-statusline"), Some(Path::new("C:/My Apps/smooth.exe")));

@@ -271,7 +271,6 @@ mod tests {
         st
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_obvious_answer_comes_first() {
         let st = state();
         let first = |q: &str| results(&st, q)[0].title.clone();
@@ -287,7 +286,6 @@ mod tests {
         assert!(results(&st, "  ").is_empty());
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_app_hidden_from_the_bar_can_be_pinned_there_again() {
         let mut st = state();
         st.cfg.bar.pins = Some(vec!["notion".into()]);
@@ -298,7 +296,6 @@ mod tests {
         assert_eq!(with_app(&st, "notion")[1][0].1, "Unpin from Start", "there it still is");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_slip_finds_an_app_but_ends_no_session() {
         let st = state();
         assert_eq!(results(&st, "claculator")[0].title, "Calculator");
@@ -308,7 +305,6 @@ mod tests {
         assert!(matches!(results(&st, "restart")[0].act, Act::Session(Session::Restart)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_wrong_layout_finds_the_same() {
         let mut st = state();
         (st.apps[0].name, st.apps[1].name) = ("Discord".into(), "Блокнот".into());
@@ -320,7 +316,6 @@ mod tests {
         assert_eq!(results(&st, "вшысщкв")[0].title, "вшысщкв");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_hit_uses_the_matched_app_for_its_name_and_actions() {
         let st = state();
         let app = App { id: "notes".into(), name: "Notes".into(), target: r"C:\Notes\notes.exe".into(), remove: Remove::Entry(Default::default()), ..Default::default() };
@@ -330,7 +325,6 @@ mod tests {
         assert!(h.more.iter().any(|m| matches!(&m.2, Act::Open(What::Menu(Menu::Uninstall(id))) if id == &app.id)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_was_chosen_before_comes_first() {
         let mut st = state();
         let first = |st: &State, q: &str| results(st, q)[0].title.clone();
@@ -341,7 +335,6 @@ mod tests {
         assert!(results(&st, "zzzz").iter().all(|h| habit(h).is_none()), "the web is not remembered");
     }
     #[test]
-    #[ignore = "bisect"]
     fn settings_answer_to_what_people_call_them() {
         let st = state();
         for (q, name) in [
@@ -359,7 +352,6 @@ mod tests {
         assert!(!results(&st, "rkm").iter().any(|h| h.title == "Colours"), "letters here and there are not enough");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_page_is_found_with_windows_in_front() {
         let st = state();
         let first = |q: &str| results(&st, q)[0].title.clone();
@@ -375,7 +367,6 @@ mod tests {
         assert!(!results(&st, "windows notepad").iter().any(|h| h.title == "Notepad"), "only what belongs to Windows");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_program_is_found_by_its_file() {
         let mut st = state();
         for (id, name, target) in [("git", "Git CMD", r"C:\Git\git-cmd.exe"), ("cmd", "Eingabeaufforderung", r"C:\Windows\System32\cmd.exe"), ("chat", "Chat", r"C:\Chat\Update.exe")] {
@@ -387,7 +378,6 @@ mod tests {
         assert!(!results(&st, "update").iter().any(|h| h.title == "Chat"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn tools_of_windows_are_found_once() {
         let mut st = state();
         let hits = |st: &State| results(st, "device man").into_iter().filter(|h| h.title.starts_with("Device")).collect::<Vec<_>>();
@@ -399,7 +389,6 @@ mod tests {
         assert!(matches!(&hits(&st)[..], [Hit { act: Act::Launch(_), .. }]));
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_win_x_offers_is_found_by_its_name() {
         let st = state();
         for name in [
@@ -420,7 +409,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn hibernate_is_found_only_while_windows_has_it() {
         let mut st = state();
         let found = |st: &State| results(st, "hiber").iter().any(|h| matches!(h.act, Act::Session(Session::Hibernate)));
@@ -429,7 +417,6 @@ mod tests {
         assert!(found(&st));
     }
     #[test]
-    #[ignore = "bisect"]
     fn pinning_from_the_results_can_be_taken_back() {
         let mut st = state();
         st.results = results(&st, "notep");
@@ -450,7 +437,6 @@ mod tests {
         assert!(st.results.iter().filter(|h| !matches!(h.act, Act::Launch(_))).all(|h| h.more.is_empty()));
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_app_can_be_found_and_removed() {
         let mut st = state();
         let what = |st: &State, id: &str| with_app(st, id).concat().iter().map(|m| m.1).collect::<Vec<_>>();
@@ -466,7 +452,6 @@ mod tests {
     }
     /// Reads the sources, so that no text of the interface is forgotten.
     #[test]
-    #[ignore = "bisect"]
     fn everything_has_a_translation() {
         fn walk(dir: &std::path::Path, out: &mut Vec<String>) {
             for f in std::fs::read_dir(dir).unwrap().flatten() {
@@ -486,12 +471,10 @@ mod tests {
         assert!(missing.is_empty(), "{missing:?}");
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_web_is_always_an_option() {
         assert!(results(&state(), "zzzz").iter().any(|h| matches!(&h.act, Act::Url(u) if u.contains("zzzz"))));
     }
     #[test]
-    #[ignore = "bisect"]
     fn refresh_drops_uninstalled_apps_and_keeps_files() {
         let mut st = state();
         let mut prev = results(&st, "notep");

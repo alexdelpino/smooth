@@ -116,7 +116,6 @@ mod tests {
             .replace(",\n", ",")
     }
     #[test]
-    #[ignore = "bisect"]
     fn reads_what_claude_code_reports() {
         let Report::Limits(p) = claude_report(&told(), 9) else { panic!() };
         assert_eq!((p.id.as_str(), p.maker.as_str(), p.seen), ("claude", "Claude", 9));
@@ -127,7 +126,6 @@ mod tests {
         assert_eq!(merge(vec![line, p.clone()]), [p]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_report_without_limits_is_nothing() {
         for t in ["", "error: unknown option", r#"{"type":"result","num_turns":0,"total_cost_usd":0}"#, r#"{"usage_report":{"rate_limits":null}}"#, r#"{"usage_report":{"rate_limits":{"limits":[]}}}"#]
         {
@@ -135,7 +133,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn notices_when_asking_was_not_free() {
         for (was, is) in [("\"num_turns\":0", "\"num_turns\":1"), ("0,\"result\"", "0.02,\"result\""), ("\"output_tokens\":0", "\"output_tokens\":3")] {
             assert!(told().contains(was));
@@ -145,7 +142,6 @@ mod tests {
         assert_eq!(claude_report("{\"type\":\"assistant\",\"message\":{\"usage\":{\"output_tokens\":3}}}\n{\"type\":\"res", 0), Report::Spent);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_seat_without_limits_over_time_has_money_for_the_month() {
         let of = |extra: &str| claude_report(&format!(r#"{{"usage_report":{{"rate_limits":{{"limits":[],"extra_usage":{extra}}}}}}}"#), 0);
         let on = r#"{"is_enabled":true,"monthly_limit":100000,"used_credits":25000,"utilization":25.0,"currency":"USD"}"#;
@@ -158,7 +154,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn reads_what_codex_answers() {
         let of = |t: &str| codex_report(&serde_json::from_str(t).unwrap(), 9);
         let limits =
@@ -173,7 +168,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn codex_can_have_a_limit_on_spending() {
         let of = |l: &str| codex_report(&serde_json::from_str(&format!(r#"{{"rateLimits":{{"primary":null,"individualLimit":{l}}}}}"#)).unwrap(), 0);
         let Report::Limits(p) = of(r#"{"unit":"usd","used":"12.50","limit":"50","remainingPercent":75,"resetsAt":900}"#) else { panic!() };

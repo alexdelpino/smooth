@@ -1523,7 +1523,6 @@ impl Config {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn a_reset_touches_only_what_it_names() {
         let mut c = Config::default();
         c.bar.pins = Some(vec!["a".into()]);
@@ -1535,13 +1534,11 @@ mod tests {
         assert_eq!((c.bar.zone(Island::Tray), c.reset(&["bar.order"]).bar.zone(Island::Tray)), (Some(Zone::Right), Some(Zone::Right)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn timers_of_ones_own_stay_sensible() {
         let c = Config::parse("[home]\nbreak_minutes = 999\ntimers = [0, 45]\n");
         assert_eq!((c.home.break_minutes, c.home.timers, c.home.focus_minutes), (60, [1, 45], 25));
     }
     #[test]
-    #[ignore = "bisect"]
     fn tiles_from_another_version_do_not_take_the_others_along() {
         use Tile::*;
         let c = Config::parse("[quick]\ntiles = [\"sound\", \"teleport\", \"night-light\", 7, \"sound\"]");
@@ -1551,7 +1548,6 @@ mod tests {
         assert_eq!(Config::parse(&toml::to_string_pretty(&c).unwrap()), c);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_tile_changes_places_only_with_its_like() {
         use Tile::*;
         let mut q = QuickCfg { tiles: vec![Network, Quiet, Sound, Focus], ..Default::default() };
@@ -1569,7 +1565,6 @@ mod tests {
         assert_eq!(q.tiles, [Sound, Network, Quiet, Cast]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_drive_that_is_gone_can_come_back() {
         let shown = |bar: &str, all: &'static str| {
             let bar = Config::parse(&format!("[bar]\ndrive = '{bar}'")).bar;
@@ -1579,7 +1574,6 @@ mod tests {
         assert_eq!([shown("X", "ACD"), shown("Data", "CD"), shown("D", ""), shown("", "")], ["A", "C", "", ""]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_program_stands_in_for_one_of_windows() {
         let all = [Tool::TaskManager, Tool::Files, Tool::Settings];
         assert!(all.iter().all(|t| Config::default().tools.chosen(*t).is_none()));
@@ -1590,7 +1584,6 @@ mod tests {
         assert_eq!(Config::parse(&toml::to_string_pretty(&c).unwrap()), c);
     }
     #[test]
-    #[ignore = "bisect"]
     fn knows_what_a_program_can_stand_in_for() {
         let of = |t, folder| Tool::of(t, folder).unzip();
         assert_eq!(of("ms-settings:display", false), (Some(Tool::Settings), Some("ms-settings:display".into())));
@@ -1603,7 +1596,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn one_thing_is_changed_and_the_rest_stays() {
         let c = Config::default().with("status.date = \"full\"").unwrap();
         assert_eq!(c.status, Status { date: DateShows::Full, ..Default::default() });
@@ -1611,7 +1603,6 @@ mod tests {
         assert!(Config::default().with("nothing.date = 1").is_none() && Config::default().with("full").is_none());
     }
     #[test]
-    #[ignore = "bisect"]
     fn symbols_stay_until_they_are_hidden() {
         let mut c = Config::parse("[status]\nseconds = true");
         assert!(Symbol::ALL.iter().all(|s| c.status.shows(*s)));
@@ -1623,7 +1614,6 @@ mod tests {
         assert_eq!(Config::parse("[status]\nhidden = [\"toaster\"]\nseconds = true").status, Status { seconds: true, ..Default::default() });
     }
     #[test]
-    #[ignore = "bisect"]
     fn middle_click_keeps_the_old_default_and_remembers_the_choice() {
         let mut c = Config::parse("[bar]\nmagnify = false");
         assert!(!c.bar.middle_click_closes);
@@ -1634,7 +1624,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn the_wheel_over_an_app_turns_its_volume_unless_told_otherwise() {
         // A config from upstream says `wheel = "nothing"`; this fork never read
         // that key, so it must not switch the wheel off now.
@@ -1649,7 +1638,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn a_file_that_is_not_whole_changes_nothing() {
         for t in ["", " \n", "[bar", "[bar]\nhide = "] {
             assert_eq!(Config::changed(t), None, "{t:?}");
@@ -1660,21 +1648,18 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn a_week_begins_as_before() {
         let week = |t: &str| Config::parse(t).general.week;
         assert_eq!([week(""), week("[general]\nweek_starts_monday = true"), week("[general]\nweek_starts_monday = false")], [Week::Auto, Week::Monday, Week::Sunday]);
         assert_eq!(week("[general]\nweek_starts_monday = true\nweek = \"saturday\""), Week::Saturday, "what was chosen since counts");
     }
     #[test]
-    #[ignore = "bisect"]
     fn not_every_calendar_can_be_the_main_one() {
         let of = |main: &str| Config::parse(&format!("[general]\ncalendar = \"{main}\"\nsecond_calendar = \"chinese\"")).general;
         let read = ["persian", "chinese", "off", "maya"].map(|c| (of(c).calendar, of(c).second_calendar));
         assert_eq!(read, [Calendar::Persian, Calendar::Gregorian, Calendar::Gregorian, Calendar::Gregorian].map(|c| (c, Calendar::Chinese)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_file_of_another_program_holds_no_settings() {
         for t in ["", "[package]\nname = \"smooth\"", "bar = 3", "[bar"] {
             assert_eq!(Config::given(t), None, "{t:?}");
@@ -1683,7 +1668,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn round_trip() {
         let mut c = Config::default();
         c.bar.icons.insert("app".into(), "C:\\x.png".into());
@@ -1701,7 +1685,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn the_pill_greets_unless_told_otherwise() {
         assert_eq!(Config::parse("[pill]\nat_rest = \"fireworks\"").pill.at_rest, AtRest::Greeting);
         let mut c = Config::default();
@@ -1709,7 +1692,6 @@ mod tests {
         assert_eq!(Config::parse(&toml::to_string_pretty(&c).unwrap()), c);
     }
     #[test]
-    #[ignore = "bisect"]
     fn tray_icons_stay_where_they_are_dropped() {
         let mut b = Config::parse("[bar]\norder = [\"status\", \"pill\", \"apps\"]").bar;
         let before = |k: &str| TrayDrop::Pin(Some(k.into()));
@@ -1728,7 +1710,6 @@ mod tests {
         assert_eq!(b.tray_pins, ["b", "c"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_tray_icon_is_pinned_or_hidden() {
         let mut b = Config::default().bar;
         b.toggle_tray_pin("a");
@@ -1739,7 +1720,6 @@ mod tests {
         assert!(b.tray_pins == ["b", "a"] && b.tray_hidden.is_empty(), "whoever pins it wants to see it");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_tray_icon_is_known_again_after_a_restart() {
         assert_eq!(tray_key("app:chat", 1), "app:chat:1");
         assert_eq!(tray_key("app:chat", 0xFFFF), "app:chat:65535");
@@ -1757,7 +1737,6 @@ mod tests {
         assert_eq!(Config::parse(&toml::to_string_pretty(&c).unwrap()), c);
     }
     #[test]
-    #[ignore = "bisect"]
     fn tray_pins_keep_their_order_and_their_place_on_the_bar() {
         let mut c = Config::parse("[bar]\norder = [\"status\", \"pill\", \"apps\"]");
         assert!(c.bar.tray_pins.is_empty() && c.bar.zone(Island::Tray).is_some(), "fork: the chevron is always there");
@@ -1774,7 +1753,6 @@ mod tests {
         assert_eq!(c.bar.islands().filter(|i| *i == Island::Tray).count(), 1);
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_island_is_in_one_row_only() {
         use Island::*;
         let mut c = Config::parse("[bar]\nleft = ['disk', 'disk', 'tray']\nright = ['tray', 'status']\norder = ['disk', 'pill', 'status', 'apps', 'cpu']").bar;
@@ -1799,7 +1777,6 @@ mod tests {
         assert_eq!(Config::parse(&toml::to_string_pretty(&all).unwrap()), all);
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_button_for_the_desktop_keeps_its_corner() {
         use Island::*;
         let old = Config::parse("[bar]\norder = ['status', 'pill', 'apps', 'show-desktop']").bar;
@@ -1810,7 +1787,6 @@ mod tests {
         assert!(Config::parse("[bar]\nright = []\norder = ['status', 'pill', 'apps', 'show-desktop']").bar.order.contains(&ShowDesktop));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_ready_made_layout_moves_what_is_there() {
         use Island::*;
         let mut b = Bar::default();
@@ -1831,7 +1807,6 @@ mod tests {
         assert_eq!((&b.left[..], &b.order[..], &b.right[..]), (&[Weather, Pill][..], &[Disk, Memory, Cpu, Apps, Ai][..], &[Tray, Status][..]), "reset is the fork default");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_bar_on_some_screens() {
         let all = ["main", "left", "strip"];
         let mut b = Config::parse("[bar]\nmagnify = false").bar;
@@ -1850,7 +1825,6 @@ mod tests {
         assert!(b.bars(&[]).is_empty());
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_screen_differs_only_where_it_was_told_to() {
         let mut c = Config::parse("[bar]\nhide = 'covered'");
         c.bar.on_screen("tv", |s| s.hide = Some(Hide::Always));
@@ -1869,7 +1843,6 @@ mod tests {
         assert!(Config::parse("[bar]\nedge = 'top'\n[bar.screens.tv]\nhide = 'later'").bar.edge == Edge::Top);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_size_with_a_name_is_understood() {
         for (raw, is) in
             [("'small'", 88.0), ("'normal'", 100.0), ("'large'", 114.0), ("'larger'", 130.0), ("'huge'", 100.0), ("85", 85.0), ("92.4", 92.0), ("7", 70.0), ("900", 150.0), ("true", 100.0)]
@@ -1879,14 +1852,12 @@ mod tests {
         assert_eq!([0.0, 0.374, 0.38, 1.0].map(General::size_at), [70.0, 100.0, 100.0, 150.0]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_distance_stays_sane() {
         for (raw, is) in [("20", 20.0), ("-4.0", 0.0), ("90.0", 24.0), ("7.6", 8.0), ("nan", 8.0), ("'lots'", 8.0)] {
             assert_eq!(Config::parse(&format!("[bar]\ndistance = {raw}")).bar.distance, is, "distance = {raw}");
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_tray_starts_next_to_the_clock() {
         use Island::*;
         let mut b = Config::parse("[bar]\nright = ['cpu', 'status', 'show-desktop']").bar;
@@ -1897,7 +1868,6 @@ mod tests {
         assert_eq!(b.zone(Tray), Some(Zone::Left), "moved away later, it stays there");
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_language_of_the_keyboard_is_named_when_there_is_a_choice() {
         let status = |s: &str| Config::parse(s).status;
         let (pl, en, zh) = (0x0415_0415, 0x0409_0409, 0x0804_0804);
@@ -1908,7 +1878,6 @@ mod tests {
         assert!(!never.names_keyboard(&[pl, en]) && never.keyboard_pill);
     }
     #[test]
-    #[ignore = "bisect"]
     fn languages_round_trip() {
         for lang in ["auto", "en", "pl", "ru"] {
             let c = Config::parse(&format!("[general]\nlanguage = \"{lang}\"\n"));
@@ -1918,7 +1887,6 @@ mod tests {
         assert_eq!(Config::parse("[general]\nlanguage = \"unknown\"\n").general.language, "auto");
     }
     #[test]
-    #[ignore = "bisect"]
     fn one_bad_value_costs_one_value() {
         let c = Config::parse("[look]\ntint = \"lots\"\nglass = \"solid\"\n[general]\nname = \"Ola\"\nsize = \"gigantic\"\n[bar]\norder = [\"cpu\", \"cpu\"]\n");
         assert_eq!((c.look.glass, c.look.tint, c.general.name.as_str(), c.general.size), (Glass::Solid, 0.62, "Ola", 100.0));
@@ -1928,7 +1896,6 @@ mod tests {
         assert_eq!(Config::parse("not toml ["), Config::default());
     }
     #[test]
-    #[ignore = "bisect"]
     fn one_unknown_entry_does_not_cost_the_list() {
         // An island of a newer version, after going back to this one.
         let c = Config::parse("[bar]\norder = [\"tray\", \"status\", \"from-tomorrow\", \"apps\", \"pill\"]\npins = [\"a\", 7, \"b\"]\n");
@@ -1943,19 +1910,16 @@ mod tests {
         assert_eq!(Config::parse("[weather.town]\nname = \"Rome\"\nregion = \"\"\nlat = \"x\"\nlon = 1.0\n").weather.town, None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn no_program_is_asked_unless_somebody_wants_it() {
         let ai = |s: &str| Config::parse(s).ai;
         assert!(!ai("[ai]\ncodex = false\n").ask_claude && !ai("").ask_codex && !ai("").orca && ai("[ai]\nask_codex = true\n").ask_codex);
     }
     #[test]
-    #[ignore = "bisect"]
     fn limits_count_down_unless_told_otherwise() {
         let ai = |s: &str| Config::parse(s).ai;
         assert_eq!((ai("").shown(0.25), ai("[ai]\ncount = \"used\"\n").shown(0.25)), (0.75, 0.25));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_broken_file_is_kept() {
         let p = std::env::temp_dir().join(format!("smooth-{}.toml", std::process::id()));
         std::fs::write(&p, "[look\ntint = 0.5").unwrap();
@@ -1965,7 +1929,6 @@ mod tests {
         let _ = (std::fs::remove_file(p), std::fs::remove_file(copy));
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_web_is_searched_with_what_was_chosen() {
         assert_eq!(SearchCfg::default().web("a b"), ("Google", "https://www.google.com/search?q=a%20b".into()));
         let own = |address: &str| SearchCfg { engine: Engine::Own, own: address.into(), ..Default::default() };
@@ -1977,7 +1940,6 @@ mod tests {
         assert_eq!(Engine::KNOWN.len() + 1, Engine::ALL.len());
     }
     #[test]
-    #[ignore = "bisect"]
     fn values_are_clamped() {
         let c = Config::parse("[look]\ntint = 9.0\naccent = \"red\"\n[alerts]\nseconds = 0\n");
         assert_eq!((c.look.tint, c.look.accent.as_str(), c.alerts.seconds), (0.95, "", 2));

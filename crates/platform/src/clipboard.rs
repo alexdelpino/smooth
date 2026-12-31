@@ -286,7 +286,6 @@ fn write_as(owner: isize, c: &Clip, secret: bool) -> bool {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn pages_with_passwords_are_told_apart() {
         assert!(from_passwords(b"https://passwords.google.com/entry/1?x=2\0"));
         for other in ["https://www.google.com/search?q=passwords.google.com", "https://passwords.google.com.example.com/", "https://example.com/https://passwords.google.com/", ""] {
@@ -294,7 +293,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn transparent_pictures_lie_on_white() {
         // Clear, half red (premultiplied), solid blue, above a row of black.
         let top = [[0, 0, 0, 0], [0, 0, 128, 128], [255, 0, 0, 255]];
@@ -305,7 +303,6 @@ mod tests {
         assert_eq!(back.bgra, want.into_iter().chain([[0, 0, 0, 255]; 3]).flatten().collect::<Vec<u8>>());
     }
     #[test]
-    #[ignore = "bisect"]
     fn many_files_are_kept_whole_or_not_at_all() {
         let kept = |n: u32| {
             let paths: Vec<String> = (0..n).map(|i| format!(r"C:\Trip\{i}.jpg")).collect();

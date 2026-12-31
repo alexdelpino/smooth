@@ -35,7 +35,6 @@ impl<K: Hash + Eq> Blinks<K> {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn going_blank_twice_is_blinking_and_is_told_once() {
         let (mut b, start) = (Blinks::default(), Instant::now());
         let at = |ms| start + Duration::from_millis(ms);

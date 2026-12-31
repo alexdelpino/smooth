@@ -123,7 +123,6 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "bisect"]
     fn windows_knows_other_calendars() {
         let on = |of, y, m, d| day(of, Date::new(y, m, d)).map(|d| (*d).clone()).unwrap_or_default();
         let of = on(Calendar::Persian, 2026, 5, 14);

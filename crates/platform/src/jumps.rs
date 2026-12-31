@@ -131,7 +131,6 @@ fn parse(b: &[u8]) -> Vec<Group> {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn reads_groups_of_shortcuts() {
         unsafe {
             let _ = CoInitializeEx(None, COINIT_MULTITHREADED);

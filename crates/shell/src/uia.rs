@@ -472,7 +472,6 @@ impl IValueProvider_Impl for Item_Impl {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn numbers_lead_back_to_places() {
         let slots = [Slot::Menu, Slot::Sheet, Slot::Pop, Slot::Note, Slot::Volume, Slot::Toast].into_iter().chain(Island::ALL.iter().map(|i| Slot::Bar(*i)));
         for s in slots {

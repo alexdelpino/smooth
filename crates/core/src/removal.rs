@@ -203,7 +203,6 @@ mod tests {
         Entries::new(l.to_vec()).find(name, file).map(|e| &*e.name.clone().leak())
     }
     #[test]
-    #[ignore = "bisect"]
     fn by_name_icon_and_place() {
         let l = [
             e("7-Zip 24.08 (x64)", "", r"C:\Program Files\7-Zip\7zFM.exe", r#""C:\Program Files\7-Zip\Uninstall.exe""#),
@@ -222,7 +221,6 @@ mod tests {
         assert_eq!(found(&l, "Paint", ""), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_word_version_in_every_language() {
         for l in crate::i18n::locales() {
             let word = l.text("Version");
@@ -231,7 +229,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_neighbour_is_left_alone() {
         let l = [
             e("Loop Hero", r"C:\Program Files (x86)\Steam\steamapps\common\Loop Hero", "", r#""C:\Program Files (x86)\Steam\steam.exe" steam://uninstall/1282730"#),
@@ -251,7 +248,6 @@ mod tests {
         assert_eq!(found(&l, "Edit", r"D:\Stuff\Editor2\e.exe"), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_web_app_is_not_its_browser() {
         let l = [
             e("Browser", r"C:\Program Files\B\Application", r"C:\Program Files\B\Application\b.exe,0", r#""C:\Program Files\B\Application\1.2\setup.exe" --uninstall"#),
@@ -263,7 +259,6 @@ mod tests {
         assert_eq!(found(&l, "Browser", r"C:\Program Files\B\Application\b.exe"), Some("Browser"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn command_lines() {
         let real = |p: &str| p == r"C:\Program Files\My App\uninst.exe" || p == r"C:\Program";
         let s = |l: &str| split(l, real);
@@ -289,7 +284,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_question_names_what_goes() {
         assert_eq!(title("Dock", &e("Dock version 3.1", "", "", "")), "Dock");
         assert_eq!(title("7-Zip Help", &e("7-Zip 24.08", "", "", "")), "7-Zip 24.08");

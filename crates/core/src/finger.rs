@@ -135,7 +135,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn a_trembling_finger_still_taps() {
         let t = Instant::now();
         let mut f = Finger::down(Under::Slider, (100.0, 100.0), t);
@@ -145,7 +144,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn sideways_drags_and_stays_a_drag() {
         for under in [Under::Slider, Under::Bar] {
             let t = Instant::now();
@@ -157,7 +155,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn an_upright_bar_is_dragged_up_and_down() {
         let t = Instant::now();
         let mut f = Finger::down(Under::Column, (0.0, 0.0), t);
@@ -168,7 +165,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn up_and_down_on_a_slider_scrolls_the_page() {
         let t = Instant::now();
         let mut f = Finger::down(Under::Slider, (0.0, 100.0), t);
@@ -179,7 +175,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn a_list_goes_on_only_when_pushed() {
         let t = Instant::now();
         let mut f = Finger::down(Under::Page, (0.0, 500.0), t);
@@ -193,7 +188,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn stopping_a_list_presses_nothing_in_it() {
         let t = Instant::now();
         let mut f = Finger::down(Under::Moving, (0.0, 100.0), t);
@@ -203,7 +197,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn nothing_is_lost_when_reports_come_together() {
         let t = Instant::now();
         let mut f = Finger::down(Under::Page, (0.0, 100.0), t);
@@ -213,7 +206,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn neither_a_swipe_over_the_bar_nor_a_finger_that_opened_a_menu_does_anything() {
         let t = Instant::now();
         let mut f = Finger::down(Under::Bar, (0.0, 0.0), t);

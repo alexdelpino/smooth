@@ -213,7 +213,6 @@ impl TextBox {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn typing_and_deleting_polish() {
         let mut t = TextBox::default();
         for s in ["ż", "ó", "ł", "w", "\n"] {
@@ -226,7 +225,6 @@ mod tests {
         assert_eq!((t.text.as_str(), t.caret), ("ół", 0));
     }
     #[test]
-    #[ignore = "bisect"]
     fn selections() {
         let mut t = TextBox::new("one two three");
         t.go(Move::WordLeft, true);
@@ -244,7 +242,6 @@ mod tests {
         assert_eq!(t.text, "one a b3");
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_emoji_is_one_sign() {
         for sign in ["❤️", "👍🏽", "👨‍👩‍👧", "🏳️‍🌈", "🇧🇩", "1️⃣", "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "😀"] {
             let n = sign.chars().count();
@@ -264,7 +261,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn signs_next_to_each_other_stay_apart() {
         for (text, left) in [("🇧🇩🇵🇱", "🇧🇩"), ("🇧🇩🇵🇱🇩🇪", "🇧🇩🇵🇱"), ("👍🏽👍🏽", "👍🏽"), ("👍❤️", "👍"), ("11", "1"), ("a🇧🇩", "a")]
         {
@@ -278,7 +274,6 @@ mod tests {
         assert_eq!(t.text, "क्\u{200d}");
     }
     #[test]
-    #[ignore = "bisect"]
     fn accents_behind_their_letter() {
         let mut t = TextBox::new("cafe\u{301}s");
         t.go(Move::Left, false);
@@ -300,7 +295,6 @@ mod tests {
         assert_eq!(t.text, "میروم");
     }
     #[test]
-    #[ignore = "bisect"]
     fn ime_composition_and_commit() {
         let mut t = TextBox::new("明天看牙");
         t.place(2, false);
@@ -319,7 +313,6 @@ mod tests {
         assert_eq!(t.preedit_range(), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn ime_replaces_selection_only_on_commit() {
         let mut t = TextBox::new("hello world");
         t.go(Move::WordLeft, true);

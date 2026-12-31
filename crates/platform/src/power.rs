@@ -449,7 +449,6 @@ mod tests {
         crate::util::Monitor { id, name: name.into(), x: 0, y: 0, w: 1920, h: 1200, scale: 1.0, primary }
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_laptop_panel_need_not_be_the_main_screen() {
         let desk = [screen(1, "D2", true), screen(2, "D1", false)];
         assert_eq!(own_panel(&desk, Some(&["D1".to_string()])), Some(2));
@@ -458,7 +457,6 @@ mod tests {
         assert_eq!(own_panel(&desk[1..], None), Some(2));
     }
     #[test]
-    #[ignore = "bisect"]
     fn brightness_of_an_hdr_screen_is_that_of_the_windows_slider() {
         assert_eq!((level_of(1000), level_of(3500), level_of(6000)), (0.0, 0.5, 1.0));
         assert_eq!((white_of(0.0), white_of(0.5), white_of(1.0)), (1000, 3500, 6000));
@@ -468,7 +466,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn panel_brightness_follows_policy_and_power_source() {
         assert_eq!((panel_level([1, 30, 70], Some(true)), panel_level([1, 30, 70], Some(false)), panel_level([1, 30, 70], None)), (0.3, 0.3, 0.3));
         assert_eq!((panel_level([2, 30, 70], Some(true)), panel_level([2, 30, 70], Some(false)), panel_level([2, 30, 70], None)), (0.7, 0.7, 0.7));
@@ -477,13 +474,11 @@ mod tests {
         assert_eq!((panel_level([3, 200, 120], Some(true)), panel_level([3, 200, 120], Some(false)), panel_level([3, 200, 120], None)), (1.0, 1.0, 1.0));
     }
     #[test]
-    #[ignore = "bisect"]
     fn there_is_a_way_to_read_the_mode() {
         let (read, _) = modes().unwrap();
         assert_eq!(unsafe { read(&mut GUID::zeroed()) }, 0);
     }
     #[test]
-    #[ignore = "bisect"]
     fn structures_have_the_size_windows_expects() {
         assert_eq!((size_of::<ColorInfo>(), size_of::<SetWhite>()), (36, 28));
     }

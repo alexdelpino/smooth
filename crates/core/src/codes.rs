@@ -212,7 +212,6 @@ pub fn find(text: &str) -> Option<String> {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn finds() {
         assert_eq!(find("Your login code is 482913").as_deref(), Some("482913"));
         assert_eq!(find("482 913 to Twój kod weryfikacyjny").as_deref(), Some("482913"));
@@ -233,7 +232,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn turkish_in_capitals_or_without_its_letters() {
         for t in [
             "TEK KULLANIMLIK ŞİFRENİZ: 482913",
@@ -255,7 +253,6 @@ mod tests {
     }
     /// Letters that take more than one byte must not move the place of the hint.
     #[test]
-    #[ignore = "bisect"]
     fn the_nearest_number_counts() {
         for t in [
             "Zgłoszenie żółć, źródło, świąteczną łączność: kod 482913, nr 771204",
@@ -268,7 +265,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_code_may_look_like_a_year() {
         for t in ["Your verification code is 2024", "Kod: 2024. Ważny 10 minut", "Twój kod to 2024", "Code:2024", "验证码：2024", "認証コードは2024です"] {
             assert_eq!(find(t).as_deref(), Some("2024"), "{t}");
@@ -293,7 +289,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn telephone_numbers_are_no_codes() {
         assert_eq!(find("Your verification code is 48291. Questions? Call 800 555 0199").as_deref(), Some("48291"));
         assert_eq!(find("Twój kod: 7391. Infolinia 801 302 302").as_deref(), Some("7391"));
@@ -303,7 +298,6 @@ mod tests {
         assert_eq!(find("Login code 482 913, valid until 24.12.2026").as_deref(), Some("482913"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn mixed_phone_separators_are_not_codes() {
         for phone in ["(202) 555-0199", "(202)555-0199", "+1 (202) 555-0199", "202 555-0199", "202-555 0199"] {
             assert_eq!(find(&format!("Login help: call {phone}.")), None, "{phone}");
@@ -316,7 +310,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_is_for_signing_in_counts_more_than_six_digits() {
         for (text, code) in [
             ("Order 771204. Your verification code is 7391", "7391"),
@@ -345,7 +338,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn ignores() {
         for t in ["Meeting at 14:30 in room 204512", "Your code review is ready, 2026", "Kod rabatowy na zakupy za 199,99 zł", "Login from 192.168.1.10", "Order #123456 login to view"] {
             assert_eq!(find(t), None, "{t}");

@@ -129,7 +129,6 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "bisect"]
     fn letters_of_one_device_go_together_and_windows_stays() {
         let one = |n, letter, free| (n, Disk { letter, free, total: free, ..Default::default() });
         let all = group([one(0, 'C', 1), one(2, 'E', 2), one(3, 'F', 4), one(2, 'G', 8), one(0, 'H', 16)].into_iter(), Some(0));
@@ -139,7 +138,6 @@ mod tests {
         assert!(all[0].same(&all[0].clone()) && !all[0].same(&Drive { number: 2, disks: all[1].disks.clone() }));
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_drive_of_windows_is_never_offered() {
         let system = std::env::var("SystemDrive").unwrap().chars().next().unwrap();
         assert!(list().iter().flat_map(|d| &d.disks).all(|d| d.letter != system));

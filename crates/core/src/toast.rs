@@ -272,7 +272,6 @@ pub(crate) fn decode(s: &str) -> String {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn comments_are_not_visible_notification_text() {
         let xml = "<toast><visual><binding template=\"ToastGeneric\"><!-- <text>not visible</text> --><text>Real message</text><!-- </visual> --><text>Second line</text></binding></visual></toast>";
         assert_eq!(lines(xml, &[]), ["Real message", "Second line"]);
@@ -281,19 +280,16 @@ mod tests {
         assert_eq!(source(xml, &[]).as_deref(), Some("actual source"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn names_those_who_wrote_the_most() {
         assert_eq!(callers(&["Chat", "Mail", "Mail", "Shop", "News", "Mail"]), "Mail 3 · Chat · Shop");
         assert_eq!(callers(&[]), "");
     }
     #[test]
-    #[ignore = "bisect"]
     fn puts_those_of_one_sender_together() {
         assert_eq!(groups(&["mail", "build", "mail", "build", "build", "clock"]), [vec![0, 2], vec![1, 3, 4], vec![5]]);
         assert!(groups::<&str>(&[]).is_empty());
     }
     #[test]
-    #[ignore = "bisect"]
     fn knows_what_waits_for_an_answer() {
         for x in ["<toast scenario='alarm'>", r#"<toast launch="a>b" scenario="incomingCall"><visual/></toast>"#, "<toast scenario = 'Reminder'/>"] {
             assert!(asks(x), "{x}");
@@ -303,7 +299,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn badges() {
         for (xml, text) in [(r#"<badge value="7"/>"#, "7"), (r#"<?xml version="1.0"?><badge version='1' value='250' />"#, "99+"), (r#"<badge value="newMessage"/>"#, "")] {
             assert_eq!(badge(xml).as_deref(), Some(text));
@@ -313,7 +308,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn reads_the_words() {
         let xml = &r#"<toast launch="a>b"><visual><binding template="ToastGeneric"><text hint-maxLines="1"> Ola &amp; Jan </text><text/><text></text>
             <image src="x"/><group><subgroup><text id='2' lang="a>b">1 &lt; 2 &#380;&#x142;&nbsp;</text></subgroup></group><text><![CDATA[a & b]]></text><text>c{end}d</text></binding></visual>
@@ -326,7 +320,6 @@ mod tests {
     }
     /// As Chromium writes them.
     #[test]
-    #[ignore = "bisect"]
     fn keeps_the_website_apart_from_the_message() {
         let of =
             |site: &str| format!(r#"<toast><visual><binding template="ToastGeneric"><text>Instagram</text><text>Yoo</text><text placement="Attribution">{site}</text></binding></visual></toast>"#);
@@ -342,7 +335,6 @@ mod tests {
         assert_eq!(source("<toast><visual><text>a</text><text>placement=\"attribution\"</text></visual></toast>", &[]), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn literal_tags_do_not_end_a_notification() {
         let xml = "<visual><text>A &amp; <![CDATA[</text> &amp; </visual>]]> B</text><text>Next</text></visual><text>Action</text>";
         assert_eq!(lines(xml, &[]), ["A & </text> &amp; </visual> B", "Next"]);
@@ -351,7 +343,6 @@ mod tests {
         assert!(lines("<text><![CDATA[unfinished</text>", &[]).is_empty());
     }
     #[test]
-    #[ignore = "bisect"]
     fn puts_the_values_in() {
         let of = |words: &[&str]| words.iter().map(|w| format!("<text>{w}</text>")).collect::<String>();
         let values = [("title", "Ola & {body}"), ("body", " 1 &lt; 2\r\n3 "), ("none", "")].map(|(k, v)| (k.to_string(), v.to_string()));
@@ -364,7 +355,6 @@ mod tests {
         assert_eq!(source(r#"<text placement="attribution">{title}</text>"#, &values).as_deref(), Some("Ola & {body}"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn finds_who_wrote() {
         let f = |p: &str, round| Some(Face { path: p.into(), round });
         assert_eq!(face(r#"<toast><image placement="hero" src="C:\a.png"/><image placement="appLogoOverride" hint-crop="circle" src="C:\b &amp; c.png"/></toast>"#), f(r"C:\b & c.png", true));
@@ -373,7 +363,6 @@ mod tests {
         assert_eq!(face(r#"<image alt="Ola > Jan" placement="appLogoOverride" src="C:\x.png"/>"#), f(r"C:\x.png", false));
     }
     #[test]
-    #[ignore = "bisect"]
     fn finds_where_a_click_leads() {
         let to = |l: &str| Some(Click::Open(l.to_string()));
         assert_eq!(click(r#"<toast activationType="protocol" launch="ms-settings:printers"><visual/></toast>"#), to("ms-settings:printers"));
@@ -409,7 +398,6 @@ mod tests {
         assert_eq!(click(r#"<toast activationType="Foreground" launch="action=open&amp;chat=7"/>"#), tell("action=open&chat=7"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_name_will_do_when_nothing_is_said_about_clicks() {
         let named = |xml, tag| click_named(xml, tag);
         assert_eq!(named("<toast><visual/></toast>", "7c1e-4b"), Some(Click::Named("7c1e-4b".into())));
@@ -421,7 +409,6 @@ mod tests {
         assert_eq!(tag_words("n#https://a.b#07").as_deref(), Some("type=click&tag=n#https://a.b#07"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn finds_who_hears_a_click() {
         let m = r#"<Package><Applications><Application Id="Other" Executable="o.exe"><uap:VisualElements/></Application>
             <Application Id="App" Executable="a.exe"><Extensions><desktop:Extension Category="windows.toastNotificationActivation">
@@ -432,7 +419,6 @@ mod tests {
         assert_eq!(listener("<Application Id=", "App"), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn leads_to_the_session() {
         let app = "Claude_pzs8sxrjxfjjc!Claude";
         assert_eq!(session(app, "session-local_f2b0-1a").as_deref(), Some("claude://code/continue?session=local_f2b0-1a"));
@@ -443,7 +429,6 @@ mod tests {
         assert_eq!(session("Other_app!App", "session-local_f2b0"), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn leaves_the_rest_alone() {
         for x in [
             "",

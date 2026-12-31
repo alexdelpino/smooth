@@ -268,7 +268,6 @@ mod tests {
         String::from_utf8((0..take(4, wide)).map(|i| take(4 + wide + i * 8, 8) as u8).collect()).unwrap()
     }
     #[test]
-    #[ignore = "bisect"]
     fn every_size_says_what_was_put_in() {
         for v in 1..=20 {
             let most = room(v) - if v < 10 { 2 } else { 3 };
@@ -282,7 +281,6 @@ mod tests {
         assert_eq!(code(&"x".repeat(859)), None, "too long");
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_frame_is_the_one_of_the_standard() {
         let c = code("https://a.example").unwrap();
         assert_eq!(c.size, 21);
@@ -295,7 +293,6 @@ mod tests {
         assert_eq!((0..8).fold(0, |b, i| b | (s.dark[8 * s.n + s.n - 1 - i] as u32) << i), 0b111011111000100 & 255);
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_masks_are_the_ones_of_the_standard() {
         // Reading undoes the same mask that writing laid on, so a wrong one would only show in front of a camera.
         let tile = |m: usize| (0..6).map(|y| (0..6).map(|x| if masked(m, x, y) { '#' } else { '.' }).collect::<String>()).collect::<Vec<_>>().join(" ");

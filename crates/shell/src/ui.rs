@@ -685,7 +685,6 @@ pub mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn the_plus_adds_what_was_typed() {
         let easel = Easel::new();
         let mut st = state();
@@ -705,7 +704,6 @@ pub mod tests {
         assert_eq!(adds(&st, g::ADD), [false, false]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn from_right_to_left_all_is_where_it_is_seen() {
         let easel = Easel::new();
         let mut st = state();
@@ -726,7 +724,6 @@ pub mod tests {
         assert_eq!(places(&st), (250.0, 0.0, 100.0), "a song still begins on the left of its place");
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_caret_goes_the_way_the_text_is_read() {
         let easel = Easel::new();
         let mut st = state();

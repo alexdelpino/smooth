@@ -1034,14 +1034,12 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "bisect"]
     fn a_banner_is_wider_than_the_notification_centre() {
         // As measured at 175 %.
         assert!(banner_wide(693, 168) && !banner_wide(630, 168) && !banner_wide(1, 168));
         assert!(banner_wide(396, 96) && banner_wide(495, 120) && !banner_wide(360, 96));
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_next_screen_goes_round() {
         let at = |id: isize, x: i32| crate::util::Monitor { id, name: String::new(), x, y: 0, w: 1920, h: 1080, scale: 1.0, primary: x == 0 };
         // The one on the left was plugged in last.
@@ -1052,7 +1050,6 @@ mod tests {
         assert_eq!(beside(&all[..1], 1, true), None, "nowhere to go");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_window_shows_the_icon_it_was_given() {
         unsafe {
             let w = CreateWindowExW(WINDOW_EX_STYLE(0), w!("STATIC"), w!("icon"), WS_POPUP, 0, 0, 10, 10, None, None, None, None).unwrap();
@@ -1065,7 +1062,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_window_left_out_says_why() {
         unsafe {
             let window = |ex| CreateWindowExW(ex, w!("STATIC"), w!("aside"), WS_POPUP | WS_VISIBLE, -9000, -9000, 10, 10, None, None, None, None).unwrap();
@@ -1088,13 +1084,11 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_program_windows_never_saw_as_a_game_is_not_listed() {
         assert!(!listed_game(""));
         assert!(!listed_game(r"c:\windows\explorer.exe"));
     }
     #[test]
-    #[ignore = "bisect"]
     #[ignore = "needs a computer that has played something"]
     fn games_windows_has_seen_are_listed() {
         let list = r"System\GameConfigStore\Children";
@@ -1105,7 +1099,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn borderless_maximised_windows_are_not_full_screen() {
         let screen = RECT { left: 0, top: 0, right: 2560, bottom: 1600 };
         let over = RECT { left: -7, top: -7, right: 2567, bottom: 1607 };
@@ -1119,7 +1112,6 @@ mod tests {
         assert!(!is_fullscreen_window("Windows.UI.Core.CoreWindow", WS_POPUP, false, screen, screen, || false));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_game_that_keeps_its_frame_is_full_screen_when_windows_says_so() {
         let screen = RECT { left: 0, top: 0, right: 2304, bottom: 1440 };
         let part = RECT { left: 0, top: 0, right: 1920, bottom: 1080 };
@@ -1131,7 +1123,6 @@ mod tests {
         assert!(!is_fullscreen_window("WorkerW", WS_POPUP, false, screen, screen, || true), "the desktop");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_bubble_is_small() {
         let screen = RECT { left: 1920, top: 0, right: 3840, bottom: 1080 };
         assert!(bubble_size(RECT { left: 2734, top: 960, right: 3026, bottom: 1037 }, screen));
@@ -1140,7 +1131,6 @@ mod tests {
         assert!(!bubble_size(RECT::default(), screen));
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_lies_over_the_bar_does_not_move_it() {
         let make = |ex| id(unsafe { CreateWindowExW(ex, w!("STATIC"), None, WS_POPUP, 0, 0, 10, 10, None, None, None, None) }.unwrap());
         let bar = make(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
@@ -1153,7 +1143,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn one_program_scales_games() {
         assert!(is_scaler(r"C:\SteamLibrary\steamapps\common\Lossless Scaling\LosslessScaling.exe") && is_scaler(r"d:\losslessscaling.exe"));
         for other in [r"C:\Discord\Discord.exe", r"C:\Games\FakeLosslessScaling.exe", ""] {
@@ -1161,7 +1150,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn click_through_and_overlay_styles() {
         assert!(click_through(WS_EX_TRANSPARENT | WS_EX_LAYERED));
         assert!(click_through(WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_TOPMOST));
@@ -1176,7 +1164,6 @@ mod tests {
         assert!(!overlay_style(WS_EX_TOPMOST));
     }
     #[test]
-    #[ignore = "bisect"]
     fn shell_overlay_identifies_windows_start_and_excludes_desktop_and_apps() {
         // Notifications are no Start, nor is a folder.
         assert!(is_start_host(r"C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\searchhost.exe"));

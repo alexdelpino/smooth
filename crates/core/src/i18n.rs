@@ -582,7 +582,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn rules_of_numbers() {
         let of = |r: Rule| [0, 1, 2, 3, 5, 11, 12, 19, 20, 21, 22, 101, 102, 111, 120].map(|n| r.form(n));
         assert_eq!(of(Rule::Romanian), [1, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 2]);
@@ -591,7 +590,6 @@ mod tests {
         assert_eq!(of(Rule::Latvian), [1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn plurals_and_dates() {
         let _g = alone();
         let f = |n| plural(n, "window", "windows");
@@ -636,7 +634,6 @@ mod tests {
         assert_eq!(language_code(), "en");
     }
     #[test]
-    #[ignore = "bisect"]
     fn from_right_to_left() {
         let _g = alone();
         let d = crate::date::Date::new(2026, 12, 24);
@@ -660,13 +657,11 @@ mod tests {
         set_language("en");
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_system_language_and_the_choice() {
         assert_eq!(["ru-RU", "pl", "PL_pl", "en-US", "plt-MG", ""].map(detect), ["ru", "pl", "pl", "en", "en", "en"]);
         assert_eq!([resolve("auto", "pl"), resolve("ru", "pl"), resolve("klingon", "pl"), resolve("klingon", "klingon"), resolve("en", "pl")], ["pl", "ru", "pl", "en", "en"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn every_name_of_a_language_in_windows() {
         let some = [
             ("zh-CN", "zh-cn"),
@@ -717,7 +712,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn numbers_and_dates_of_other_languages() {
         let _g = alone();
         let d = crate::date::Date::new(2026, 12, 24);
@@ -752,7 +746,6 @@ mod tests {
         set_language("en");
     }
     #[test]
-    #[ignore = "bisect"]
     fn catalogs_are_whole() {
         assert_eq!(LOCALES[SOURCE].code, "en");
         assert!(LOCALES[SOURCE].texts().one.is_empty());

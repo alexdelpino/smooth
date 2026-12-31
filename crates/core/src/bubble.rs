@@ -50,7 +50,6 @@ pub fn brightness(told: Option<Duration>, taken: Option<Duration>, ends: bool, s
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn only_the_brightness_stays_unseen() {
         let (slider, other) = ((192.0, 61.0), (260.0, 61.0));
         let ago = |ms| Some(Duration::from_millis(ms));
@@ -67,7 +66,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn whichever_comes_first() {
         let t = Instant::now();
         let mut b = Bubble::default();
@@ -77,7 +75,6 @@ mod tests {
     }
     /// A program that sets the volume by itself has no bubble, and the brightness has no volume.
     #[test]
-    #[ignore = "bisect"]
     fn one_without_the_other() {
         let t = Instant::now();
         let mut b = Bubble::default();
@@ -85,7 +82,6 @@ mod tests {
         assert!(!b.window(at(t, 2000)) && !b.window(at(t, 2100)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_gesture_that_goes_on() {
         let t = Instant::now();
         let mut b = Bubble::default();

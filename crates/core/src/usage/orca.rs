@@ -87,7 +87,6 @@ mod tests {
         Window { label: label.into(), used, resets_at, length, worth: None }
     }
     #[test]
-    #[ignore = "bisect"]
     fn reads_what_orca_keeps() {
         let p = orca(
             r#"{"version":1,"series":{
@@ -110,7 +109,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn it_is_the_same_account_as_elsewhere() {
         let here = orca(r#"{"series":{"local|codex|default|weekly":{"windowMinutes":10080,"points":[[200,25,9000]]}}}"#);
         let session = codex(r#"{"timestamp":100,"payload":{"type":"token_count","rate_limits":{"secondary":{"used_percent":10,"window_minutes":10080,"resets_at":9000}}}}"#, 100).unwrap();

@@ -34,7 +34,6 @@ impl Banner {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn a_banner_nobody_can_explain_comes_back() {
         let start = Instant::now();
         let at = |ms| start + Duration::from_millis(ms);
@@ -54,7 +53,6 @@ mod tests {
         assert!(b.missed());
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_banner_that_is_needed_may_come_later() {
         let start = Instant::now();
         let at = |ms| start + Duration::from_millis(ms);

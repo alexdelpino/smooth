@@ -3,6 +3,10 @@
 What is under a version here becomes the text of its release, and what the program shows before it updates. So it is written for
 those who use Smooth: what they will notice, in plain words.
 
+## 0.7.12
+
+Fork fix: this copy always claims start-with-Windows, so an upstream copy can no longer open at sign-in instead of the mod. Wheel-over-app volume stays the default.
+
 ## 0.7.11
 
 Fork build on upstream 0.7.1, with Alex's mod (wheel volume, layout, chevron, calendar).

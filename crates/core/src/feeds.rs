@@ -271,7 +271,6 @@ pub fn vdf(text: &str, key: &str) -> Vec<String> {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn calendar_addresses() {
         for t in ["https://a.example/B.ics?k=C", "webcal://a.example/B.ics?k=C", "webcals://a.example/B.ics?k=C", "Webcal://a.example/B.ics?k=C", " HTTPS://a.example/B.ics?k=C "] {
             assert_eq!(calendar(t).as_deref(), Some("https://a.example/B.ics?k=C"), "{t}");
@@ -282,7 +281,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn reads_local_calendar_files() {
         let path = std::env::temp_dir().join(format!("smooth-calendar-{}.ics", std::process::id()));
         std::fs::write(&path, "BEGIN:VCALENDAR\nEND:VCALENDAR\n").unwrap();
@@ -296,7 +294,6 @@ mod tests {
         let _ = std::fs::remove_file(path);
     }
     #[test]
-    #[ignore = "bisect"]
     fn links_to_calendar_files_may_be_escaped() {
         let dir = std::env::temp_dir().join(format!("smooth-calendar-links-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -311,7 +308,6 @@ mod tests {
         let _ = std::fs::remove_dir_all(dir);
     }
     #[test]
-    #[ignore = "bisect"]
     fn picks_a_london() {
         let t = towns(
             r#"{"results":[{"name":"London","admin1":"England","country":"United Kingdom","latitude":51.5,"longitude":-0.1},{"name":"London","admin1":"Ontario","country":"Canada","latitude":42.9,"longitude":-81.2}]}"#,
@@ -321,7 +317,6 @@ mod tests {
         assert!(towns("{}", "").is_empty() && towns("x", "").is_empty());
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_larger_town_comes_before_a_county_seat() {
         let town = |name: &str, state: &str, kind: &str, n: u32| format!(r#"{{"name":"{name}","admin1":"{state}","feature_code":"{kind}","population":{n},"latitude":1.0,"longitude":1.0}}"#);
         let all = [town("Auburn Dam", "California", "DAM", 0), town("Auburn", "Nebraska", "PPLA2", 3500), town("New Auburn", "Ohio", "PPL", 90000), town("Auburn", "Washington", "PPL", 87000)];
@@ -330,7 +325,6 @@ mod tests {
         assert_eq!(found, ["Washington", "Nebraska", "Ohio", "California"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_state_gets_its_comma() {
         assert_eq!(town_names(" Auburn  Washington "), ["Auburn Washington", "Auburn, Washington"]);
         assert_eq!(town_names("Boston New Hampshire"), ["Boston New Hampshire", "Boston New, Hampshire", "Boston, New Hampshire"]);
@@ -338,7 +332,6 @@ mod tests {
         assert_eq!(town_names("London"), ["London"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn reads_weather() {
         let w = weather(
             r#"{"current":{"time":"2026-12-24T11:15","temperature_2m":5.1,"apparent_temperature":2.0,"wind_speed_10m":9,"relative_humidity_2m":80,"weather_code":61,"is_day":1},
@@ -350,7 +343,6 @@ mod tests {
         assert!(weather("{}").is_none());
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_hour_without_a_temperature_is_left_out() {
         let data = r#"{"current":{"time":"2026-12-24T10:00","temperature_2m":0,"apparent_temperature":0,"wind_speed_10m":9,"relative_humidity_2m":80,"weather_code":61,"is_day":1},
           "hourly":{"time":["2026-12-24T10:00","2026-12-24T11:00","2026-12-24T12:00","2026-12-24T13:00"],"temperature_2m":[0,null,6],"weather_code":[3,61,0,3],"precipitation_probability":[1,2,3,4]},
@@ -371,7 +363,6 @@ mod tests {
         weather(&data.to_string()).unwrap()
     }
     #[test]
-    #[ignore = "bisect"]
     fn every_day_has_its_hours() {
         let w = week();
         let of = |n| w.hours(n).iter().map(|h| (h.date.d, h.hour)).collect::<Vec<_>>();
@@ -380,7 +371,6 @@ mod tests {
         assert!(w.hours(0)[0].light && !w.hours(0)[3].light);
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_sun_rises_and_sets() {
         let mut w = week();
         assert_eq!(w.sun(), Some((false, 15 * 60 + 29)));
@@ -392,7 +382,6 @@ mod tests {
         assert_eq!(w.sun(), None, "a night without an end");
     }
     #[test]
-    #[ignore = "bisect"]
     fn air_by_two_indexes() {
         assert_eq!(air(r#"{"current":{"european_aqi":44,"us_aqi":63}}"#), Some([44.0, 63.0]));
         assert_eq!(air(r#"{"current":{"european_aqi":null,"us_aqi":63}}"#), None);
@@ -400,7 +389,6 @@ mod tests {
         assert_eq!([12.0, 44.0, 77.0, 130.0].map(|v| air_level(v, true)), [0, 0, 1, 2]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_missing_observation_is_not_a_zero_reading() {
         let mut data = serde_json::json!({
             "current": {"time": "2026-12-24T11:15", "weather_code": 0, "temperature_2m": 0, "apparent_temperature": 0, "wind_speed_10m": 0, "relative_humidity_2m": 80},
@@ -415,27 +403,23 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn reads_github_user() {
         for input in ["ada", "@ada", "https://github.com/ada/", "https://github.com/ada?tab=repositories", "https://github.com/ada/#readme", "https://github.com/ada?tab=repositories&q=org/repo"] {
             assert_eq!(github_user(input), "ada", "{input}");
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn reads_contributions() {
         let h = r#"<td data-date="2026-12-24" id="d-0-1" data-level="3" role="x"></td><td data-date="2026-12-23" id="d-0-0" data-level="0"></td>
           <tool-tip id="t1" for="d-0-1" x>13 contributions on December 24th.</tool-tip><tool-tip for="d-0-0">No contributions on December 23rd.</tool-tip>"#;
         assert_eq!(contributions(h), [(Date::new(2026, 12, 23), 0, 0), (Date::new(2026, 12, 24), 3, 13)]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn steam_names_may_have_quotes() {
         assert_eq!(vdf(r#""name" "The \"Best\" Game""#, "name"), [r#"The "Best" Game"#]);
         assert_eq!(vdf(r#""path" "D:\\Games""#, "path"), [r"D:\Games"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn reads_steam() {
         assert_eq!(vdf("\"AppState\"\n{\n\t\"appid\"\t\t\"322170\"\n\t\"name\"\t\t\"Geometry Dash\"\n}", "name"), ["Geometry Dash"]);
     }

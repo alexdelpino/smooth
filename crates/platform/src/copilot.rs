@@ -119,7 +119,6 @@ mod tests {
     const END: &str = "{\"type\":\"assistant.turn_end\",\"data\":{},\"id\":\"e\"}\n";
 
     #[test]
-    #[ignore = "bisect"]
     fn follows_a_session() {
         let root = std::env::temp_dir().join(format!("smooth-copilot-{}", std::process::id()));
         let dir = root.join("one");

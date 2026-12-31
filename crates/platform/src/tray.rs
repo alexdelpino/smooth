@@ -1035,7 +1035,6 @@ mod tests {
         b
     }
     #[test]
-    #[ignore = "bisect"]
     fn life_of_an_icon() {
         let mut l = vec![];
         let go = |l: &mut Vec<Icon>, b: Vec<u8>| apply(l, &parse(&b).unwrap(), |_| None, drop);
@@ -1052,7 +1051,6 @@ mod tests {
     }
     /// Its program was there before us, and only ever changes it.
     #[test]
-    #[ignore = "bisect"]
     fn a_change_that_says_everything_brings_the_icon() {
         let mut l = vec![];
         let go = |l: &mut Vec<Icon>, flags| adopt(l, &parse(&wire(MODIFY, 7, flags, "x")).unwrap(), |_| None);
@@ -1064,7 +1062,6 @@ mod tests {
         assert_eq!(apply(&mut l, &parse(&wire(ADD, 7, 7, "x")).unwrap(), |_| None, drop), Some(false), "added properly later, it stays one icon");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_click_is_told_in_the_way_that_was_asked_for() {
         let icon = |version| Icon { uid: 7, version, ..Default::default() };
         assert_eq!(wording(&icon(3), NIN_BALLOONUSERCLICK, 5, 6), (WPARAM(7), LPARAM(0x405)));
@@ -1072,7 +1069,6 @@ mod tests {
     }
     /// As Proton VPN does it: the window comes with the icon and is left out afterwards.
     #[test]
-    #[ignore = "bisect"]
     fn an_icon_named_by_guid_keeps_its_window() {
         let named = |what: u32, window: u32, state: u32| {
             let mut b = wire(what, 0, NIF_GUID.0 | NIF_STATE.0, "");
@@ -1094,7 +1090,6 @@ mod tests {
         assert_eq!(l[0].pin_key, key);
     }
     #[test]
-    #[ignore = "bisect"]
     fn explorers_eject_icon_is_recognised() {
         let icon = |tip: &str| Icon { tip: tip.into(), ..Default::default() };
         assert!(icon("Safely Remove Hardware and Eject Media").is_eject());
@@ -1102,7 +1097,6 @@ mod tests {
         assert!(!icon("WhatsApp").is_eject());
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_icon_by_number_leaves_the_one_by_guid_alone() {
         let mut l = vec![];
         let go = |l: &mut Vec<Icon>, what: u32, guid: u128, tip: &str| {
@@ -1118,7 +1112,6 @@ mod tests {
         assert_eq!((l.len(), l[0].tip.as_str()), (1, "Renamed"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn ask_once_for_an_icon_that_went_to_explorer() {
         let mut restart = Restart { bar: 10, ..Default::default() };
         let owner = |h| if h == 42 { 7 } else { 0 };
@@ -1141,7 +1134,6 @@ mod tests {
         assert!(restart.tick(12, true, &list, owner).is_empty());
     }
     #[test]
-    #[ignore = "bisect"]
     fn ask_again_only_who_has_no_icon() {
         // Two windows each of a program whose icon came and one whose icon did not, and one of our own.
         let owner = |h| match h {
@@ -1154,7 +1146,6 @@ mod tests {
         assert_eq!(without_icon(1..=5, &[], owner), [1, 2, 3, 4]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn nobody_is_asked_for_an_icon_forever() {
         let mut asked = Asked::default();
         let owner = |h| h as u32 + 1_000_000;
@@ -1166,7 +1157,6 @@ mod tests {
         assert_eq!(asked.missing(vec![1, 2], &[], owner), [1], "another window by the same name");
     }
     #[test]
-    #[ignore = "bisect"]
     fn skip_normal_deletes_returned_icons_and_reused_windows() {
         let mut restart = Restart { bar: 10, ..Default::default() };
         let icon = Icon { hwnd: 42, guid: 123, image: Some(Pixels { w: 1, h: 1, bgra: vec![0; 4] }.into()), ..Default::default() };
@@ -1183,7 +1173,6 @@ mod tests {
         assert!(restart.removed.is_empty());
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_program_learns_where_its_icon_was_clicked() {
         let ask = |what: u32, window: u32, uid: u32, guid: u128| {
             let mut b: Vec<u8> = [0x3475_3423, what, 40, 0, window, uid].iter().flat_map(|v: &u32| v.to_le_bytes()).collect();
@@ -1203,7 +1192,6 @@ mod tests {
         assert_eq!(whereabouts(&[], &i), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_blinking_icon_keeps_its_place() {
         let mut l = vec![];
         let mut go = |what, hicon| {
@@ -1217,7 +1205,6 @@ mod tests {
         assert_eq!(go(MODIFY, 1), (true, Some(255)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_icon_hears_of_the_pointer() {
         const CALLBACK: u32 = WM_APP + 8;
         thread_local!(static GOT: RefCell<Vec<(usize, isize)>> = const { RefCell::new(vec![]) });
@@ -1256,7 +1243,6 @@ mod tests {
         assert_eq!(got[5].0, 3);
     }
     #[test]
-    #[ignore = "bisect"]
     fn badges_come_change_and_go() {
         let mut all = Badges::new();
         let number = |n: u8| Some(Pixels { w: 1, h: 1, bgra: vec![n; 4] });
@@ -1267,7 +1253,6 @@ mod tests {
         assert!(put_badge(&mut all, 7, None) && all.is_empty());
     }
     #[test]
-    #[ignore = "bisect"]
     fn progress_grows_pauses_and_ends() {
         let mut all = HashMap::new();
         let mut go = |m, l| (put_progress(&mut all, 7, m, l), all.get(&7).map(|p| (p.percent, p.pace)));
@@ -1279,14 +1264,12 @@ mod tests {
         assert_eq!(go(PACE, 0), (true, None));
     }
     #[test]
-    #[ignore = "bisect"]
     fn rubbish_is_refused() {
         assert_eq!(parse(&[]), None);
         assert_eq!(parse(&[1; 40]), None);
         assert!(parse(&wire(ADD, 1, 0, "a")[..40]).is_some_and(|r| r.tip.is_empty()));
     }
     #[test]
-    #[ignore = "bisect"]
     fn only_the_hidden_taskbar_is_no_bar_that_waits() {
         let bars = [hwnd(0x1_04D2), hwnd(-0x7FFF_FF00)];
         assert!(names(LRESULT(0x1_04D2), &bars));
@@ -1295,7 +1278,6 @@ mod tests {
         assert!(!names(LRESULT(0x1_04D2), &[]));
     }
     #[test]
-    #[ignore = "bisect"]
     fn appbar_wire_layout_matches_windows() {
         assert_eq!(size_of::<AppBarDataV2>(), 40);
         assert_eq!(size_of::<AppBarMsg>(), 64);

@@ -97,7 +97,6 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "bisect"]
     fn every_mark_is_whole_and_fits() {
         for (name, mark) in MARKS {
             let all = outlines(mark, 240.0);
@@ -107,7 +106,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn services_are_known_by_their_names() {
         assert!(["Claude", "OpenAI API", "GitHub Copilot", "Mistral Vibe", "DeepSeek"].iter().all(|m| known(m).is_some()));
         assert!(known("Budget").is_none() && known("").is_none());

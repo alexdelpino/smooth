@@ -80,7 +80,6 @@ mod tests {
         v.into_iter().map(|l| l.short).collect()
     }
     #[test]
-    #[ignore = "bisect"]
     fn two_keyboards_never_share_a_label() {
         assert_eq!(labels(&[("pl", "PL"), ("en", "US")]), ["PL", "EN"]);
         assert_eq!(labels(&[("en", "US"), ("de", "DE"), ("en", "GB")]), ["US", "DE", "UK"]);
@@ -90,7 +89,6 @@ mod tests {
         assert_eq!(labels(&[("fil", "PH")]), ["FIL"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn languages_sharing_a_region_stay_distinct() {
         assert_eq!(labels(&[("en", "US"), ("en", "CA"), ("fr", "FR"), ("fr", "CA")]), ["EN", "EN²", "FR", "FR²"]);
         assert_eq!(labels(&[("fa", "IR"), ("en", "US")]), ["FA", "EN"]);
@@ -98,13 +96,11 @@ mod tests {
         assert_eq!(labels(&[("en", "US"), ("en", "CA"), ("fr", "CA"), ("fr", "FR"), ("de", "DE"), ("de", "AT")]), ["EN", "EN²", "FR", "FR²", "DE", "AT"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn more_than_ten_keyboards_of_one_language_stay_distinct() {
         let names = labels(&[("en", "US"); 11]);
         assert_eq!(&names[8..], ["EN⁹", "EN¹⁰", "EN¹¹"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_an_input_method_writes() {
         let (zh, ja, ko, pl) = (0x0804_0804, 0x0411_0411, 0x0412_0412, 0x0415_0415);
         assert_eq!([sign(zh, true, 1), sign(zh, true, 0), sign(zh, false, 1)], [Some("中"), Some("英"), Some("英")]);
@@ -114,7 +110,6 @@ mod tests {
         assert!(writes_two_ways(0x0404_0404) && writes_two_ways(0xE020_0411u32 as i32 as isize) && !writes_two_ways(pl));
     }
     #[test]
-    #[ignore = "bisect"]
     fn round_the_list_and_back() {
         let all = [10, 20, 30];
         assert_eq!((next(&all, 30, 1), next(&all, 10, -1), next(&all, 20, 1)), (Some(10), Some(30), Some(30)));

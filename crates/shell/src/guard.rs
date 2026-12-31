@@ -132,7 +132,6 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "bisect"]
     fn only_a_crash_that_did_not_come_at_once_is_followed_by_a_new_start() {
         let (soon, late) = (Duration::from_secs(5), Duration::from_secs(300));
         assert!(again(PANIC, late, 0).is_some() && again(0xC000_0005, late, 0).is_some());
@@ -140,7 +139,6 @@ mod tests {
         assert!(again(0, late, 0).is_none() && again(1, late, 0).is_none(), "ended by somebody");
     }
     #[test]
-    #[ignore = "bisect"]
     fn whoever_keeps_crashing_leaves_the_taskbar_to_windows() {
         let (late, day) = (Duration::from_secs(300), Duration::from_secs(86_400));
         assert_eq!([0, 1, 2].map(|n| again(PANIC, late, n)), [Some(1), Some(2), None]);

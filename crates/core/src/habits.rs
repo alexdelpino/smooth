@@ -82,7 +82,6 @@ mod tests {
         h.lifts(typed).get(what).copied().unwrap_or(0)
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_was_chosen_comes_first_next_time() {
         let mut h = Habits::default();
         assert_eq!(lift(&h, "google", "chrome"), 0);
@@ -94,7 +93,6 @@ mod tests {
         assert_eq!(lift(&h, "google", "chrome"), 300);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_change_of_mind_wins_soon() {
         let mut h = Habits::default();
         (0..9).for_each(|t| h.learn("co", "code", t));
@@ -107,7 +105,6 @@ mod tests {
         assert!(lift(&h, "cod", "code") > lift(&h, "cod", "comet"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn it_does_not_grow_without_end() {
         let mut h = Habits::default();
         (0..MOST as i64 + 50).for_each(|t| h.learn(&format!("q{t}"), "x", t));

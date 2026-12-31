@@ -170,7 +170,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn helpers_and_their_helpers_count_to_the_app() {
         // In no order, as Windows lists them.
         let all = [sample(30, 20, "node.exe", 0.25, 30), sample(10, 1, r"C:\App\app.exe", 0.0, 10), sample(20, 10, "cmd.exe", 0.125, 20), sample(50, 1, "other.exe", 0.25, 90)];
@@ -180,7 +179,6 @@ mod tests {
         assert_eq!(list(all, &[]), [is("a.exe", 0.625, 9), is("b.exe", 0.25, 6)]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_a_launcher_starts_is_an_app_of_its_own() {
         for launcher in [r"C:\Windows\Explorer.EXE", "svchost.exe", r"C:\Programs\Smooth\smooth.exe"] {
             assert_eq!(list([sample(10, 1, launcher, 0.0, 10), sample(20, 10, "app.exe", 0.5, 20)], &[]), [is("app.exe", 0.5, 20), is(launcher, 0.0, 10)]);
@@ -190,7 +188,6 @@ mod tests {
         assert_eq!(list(all, &[20]), [is("game.exe", 0.75, 50), is("store.exe", 0.125, 10)]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_number_that_was_used_again_is_no_parent() {
         let all = [sample(20, 30, "child.exe", 0.5, 20), sample(30, 1, "newer.exe", 0.25, 30), sample(40, 99, "orphan.exe", 0.125, 1)];
         assert_eq!(list(all, &[]).len(), 3);
@@ -203,7 +200,6 @@ mod tests {
         assert_eq!(list(circle, &[]).len(), 3);
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_list_is_in_the_order_that_was_asked_for() {
         let all = [sample(10, 1, "a.exe", 0.5, 1), sample(20, 10, "helper.exe", 0.0, 1), sample(30, 1, "b.exe", 0.25, 9), sample(40, 1, "c.exe", 0.0, 5)];
         let names = |by| {
@@ -217,7 +213,6 @@ mod tests {
         assert_eq!(a.all.iter().map(|i| i.pid).collect::<Vec<_>>(), [10, 20]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn nothing_windows_or_the_bar_need_can_be_ended() {
         let may = |exe: &str, window| may_end(&Process { exe: exe.into(), window, ..Default::default() }, r"C:\Windows", r"D:\Smooth\smooth.exe");
         assert!(may(r"C:\Programs\Editor.exe", false) && may(r"c:\windows\System32\mspaint.exe", true));
@@ -229,7 +224,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_list_of_windows_is_read() {
         const BASE: usize = 0x10_0000;
         let mut b = vec![0u8; 320];

@@ -136,7 +136,6 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "bisect"]
     fn desktops_as_windows_writes_them_down() {
         let one = [0xE9, 0x7D, 0xC4, 0x1E, 0xD0, 0x7F, 0x08, 0x49, 0xBB, 0x01, 0x0D, 0x64, 0xAB, 0x0A, 0xFC, 0x7A];
         let two = [0x40, 0x21, 0x34, 0xC8, 0xF0, 0x4C, 0xD0, 0x47, 0xA2, 0xB2, 0x6C, 0xA1, 0x17, 0x0E, 0xB8, 0x86];
@@ -150,7 +149,6 @@ mod tests {
         assert_eq!(sort_out(&[], &two, name), Desks::default(), "nobody has made a second one yet");
     }
     #[test]
-    #[ignore = "bisect"]
     fn watching_ends_when_nobody_cares() {
         let (tx, rx) = std::sync::mpsc::channel();
         let tx = std::sync::Mutex::new(tx);

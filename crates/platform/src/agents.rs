@@ -143,7 +143,6 @@ fn ask(args: &[&str]) -> Option<Vec<u8>> {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     #[ignore = "needs T3 Code in WSL, and that it runs"]
     fn limits_come_out_of_wsl() {
         for v in [in_wsl(None), limits(true).unwrap()] {

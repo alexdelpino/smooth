@@ -78,7 +78,6 @@ impl<M: PartialEq> Asks<M> {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn asking_is_no_reason_to_ask_again() {
         let start = Instant::now();
         let at = |s| start + Duration::from_secs(s);
@@ -102,7 +101,6 @@ mod tests {
         (0..n).filter(|_| l.due(mark)).count()
     }
     #[test]
-    #[ignore = "bisect"]
     fn nothing_new_is_not_looked_at() {
         let mut l = Looks::default();
         assert!(l.due(Some(1)), "the first time there is always something to see");
@@ -110,7 +108,6 @@ mod tests {
         assert!(l.due(Some(2)), "a change is seen in the same turn");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_wrong_mark_only_delays() {
         let mut l = Looks::default();
         turns(&mut l, Some(1), 1 + AFTER as usize);
@@ -120,7 +117,6 @@ mod tests {
         assert_eq!(turns(&mut l, None, 5), 5, "no mark, no shortcut");
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_unfinished_look_is_repeated() {
         let mut l = Looks::default();
         turns(&mut l, Some(1), 10);

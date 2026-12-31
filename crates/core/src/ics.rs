@@ -598,7 +598,6 @@ mod tests {
         events(&t, from, from.add(days), &|u| u + 3600).into_iter().map(|e| (e.title, format!("{} {}", Date::of(e.start).key(), crate::date::clock(crate::date::minutes(e.start), true)))).collect()
     }
     #[test]
-    #[ignore = "bisect"]
     fn local_calendars_saved_with_a_unicode_bom_are_read() {
         let path = std::env::temp_dir().join(format!("smooth-calendar-encoding-{}.ics", std::process::id()));
         let text = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:test\r\nSUMMARY:Lịch 🗓️\r\nDTSTAMP:20261220T080000Z\r\nDTSTART:20261224T130000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
@@ -619,7 +618,6 @@ mod tests {
         std::fs::remove_file(path).unwrap();
     }
     #[test]
-    #[ignore = "bisect"]
     fn bad_or_oversized_local_calendars_are_not_partially_read() {
         let path = std::env::temp_dir().join(format!("smooth-calendar-invalid-{}.ics", std::process::id()));
         for bytes in [&[0xff, 0xfe, b'A'][..], &[0xfe, 0xff, 0xd8, 0x00], &[0xff, 0xff]] {
@@ -633,7 +631,6 @@ mod tests {
         assert_eq!(read_file(&path, 9), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn finds_the_address_of_a_video_call() {
         assert_eq!(meeting("Join: https://us02web.zoom.us/j/123?pwd=a, or call"), Some("https://us02web.zoom.us/j/123?pwd=a"));
         assert_eq!(meeting("https://example.com <https://meet.google.com/abc-defg-hij>"), Some("https://meet.google.com/abc-defg-hij"));
@@ -648,7 +645,6 @@ mod tests {
         assert_eq!(of("LOCATION:Room 2"), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_calendar_that_never_ends() {
         let from = Date::new(2026, 12, 1);
         let of = |event: &str, n: usize| events(&format!("BEGIN:VEVENT\nUID:a\n{event}\nEND:VEVENT\n").repeat(n), from, from.add(430), &|u| u);
@@ -662,7 +658,6 @@ mod tests {
         assert_eq!(of("DTSTART:19500102T100000\nRRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,MO,TH", 1).len(), 62);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_full_calendar_keeps_the_first_days() {
         // Sixty events every day are more than fit. What is cut off is at the end, never one of the sixty on the first day.
         let from = Date::new(2026, 12, 1);
@@ -675,7 +670,6 @@ mod tests {
         assert!(Date::of(all[EVENTS - 1].start) < from.add(340));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_long_past_leaves_room_for_today() {
         let event = |day: &str| format!("BEGIN:VEVENT\nSUMMARY:{day}\nDTSTART:{day}T100000\nEND:VEVENT\n");
         let today = Date::new(2026, 12, 24);
@@ -683,7 +677,6 @@ mod tests {
         assert_eq!((of("20161224"), of("20270101")), (1, 0));
     }
     #[test]
-    #[ignore = "bisect"]
     fn signs_with_a_backslash() {
         for (written, meant) in [
             (r"\\\\srv\\new\\notes", r"\\srv\new\notes"),
@@ -696,7 +689,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_unbalanced_alarm_does_not_hide_the_next_event() {
         for alarm in ["BEGIN:VALARM", "END:VALARM"] {
             let first = format!("BEGIN:VEVENT\n{alarm}\nEND:VEVENT");
@@ -706,7 +698,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn parts_in_any_capitals() {
         for write in [str::to_uppercase as fn(&str) -> String, str::to_lowercase] {
             let zone = NEW_YORK.lines().map(|l| if l.starts_with("BEGIN") || l.starts_with("END") { write(l) } else { l.into() }).collect::<Vec<_>>().join("\n");
@@ -716,7 +707,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn utc_suffix_is_case_insensitive() {
         let day = Date::new(2026, 12, 28);
         let here = |utc| utc + 330 * 60;
@@ -731,7 +721,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn single_folded_and_utc() {
         let r = list("BEGIN:VEVENT\nSUMMARY:Design\\, rev\n iew\nDTSTART:20261224T130000Z\nDTEND:20261224T140000Z\nBEGIN:VALARM\nSUMMARY:no\nEND:VALARM\nEND:VEVENT", Date::new(2026, 12, 24), 1);
         assert_eq!(r, [("Design, review".to_string(), "2026-12-24 14:00".to_string())]);
@@ -739,7 +728,6 @@ mod tests {
     /// The way Google writes it.
     const NEW_YORK: &str = "BEGIN:VTIMEZONE\nTZID:America/New_York\nBEGIN:DAYLIGHT\nTZOFFSETFROM:-0500\nTZOFFSETTO:-0400\nDTSTART:19700308T020000\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU\nEND:DAYLIGHT\nBEGIN:STANDARD\nTZOFFSETFROM:-0400\nTZOFFSETTO:-0500\nDTSTART:19701101T020000\nRRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU\nEND:STANDARD\nEND:VTIMEZONE";
     #[test]
-    #[ignore = "bisect"]
     fn other_time_zones() {
         let at = |event: &str, from: Date, days| list(&format!("{NEW_YORK}\nBEGIN:VEVENT\nUID:a\nSUMMARY:x\n{event}\nEND:VEVENT"), from, days).into_iter().map(|e| e.1).collect::<Vec<_>>();
         let standup = "DTSTART;TZID=America/New_York:20261207T093000\nRRULE:FREQ=WEEKLY;BYDAY=MO";
@@ -756,7 +744,6 @@ mod tests {
         assert_eq!(at("DTSTART;TZID=Nowhere:20261224T093000", Date::new(2026, 12, 24), 1), ["2026-12-24 9:30"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn time_zones_of_outlook() {
         let zone = "BEGIN:VTIMEZONE\nTZID:(UTC-05:00) Eastern Time\\, US\nBEGIN:STANDARD\nDTSTART:16010101T020000\nTZOFFSETFROM:-0400\nTZOFFSETTO:-0500\nRRULE:FREQ=YEARLY;INTERVAL=1;BYDAY=1SU;BYMONTH=11\nEND:STANDARD\nBEGIN:DAYLIGHT\nDTSTART:16010101T020000\nTZOFFSETFROM:-0500\nTZOFFSETTO:-0400\nRRULE:FREQ=YEARLY;INTERVAL=1;BYDAY=2SU;BYMONTH=3\nEND:DAYLIGHT\nEND:VTIMEZONE";
         let r =
@@ -764,7 +751,6 @@ mod tests {
         assert_eq!(r.iter().map(|e| e.1.as_str()).collect::<Vec<_>>(), ["2026-11-01 15:30", "2026-12-01 15:30"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn clocks_that_change() {
         let zones = zones(&format!("\n{NEW_YORK}\n"), Date::new(2030, 1, 1).at(0));
         let ny = &zones[1];
@@ -778,7 +764,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn utc_does_not_follow_the_clocks_here() {
         let summer = Date::new(2026, 10, 25).at(60);
         let here = |utc| utc + if utc < summer { 7200 } else { 3600 };
@@ -787,7 +772,6 @@ mod tests {
         assert_eq!(hours, [15, 14]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_event_takes_as_long_on_the_day_the_clocks_change() {
         let ends = |event: &str, day: Date, change: i64, ahead: (i64, i64)| {
             let t = format!("BEGIN:VEVENT\n{event}\nEND:VEVENT");
@@ -807,7 +791,6 @@ mod tests {
         assert_eq!(r, ["11:00 – 11:00"], "a day later at the same time");
     }
     #[test]
-    #[ignore = "bisect"]
     fn rules_that_name_months_and_days() {
         let days = |rule: &str, start: &str, n| {
             let r = list(&format!("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:{start}\nRRULE:{rule}\nEND:VEVENT"), Date::new(2026, 11, 1), n);
@@ -819,21 +802,18 @@ mod tests {
         assert_eq!(days("FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=30", "20260101T090000", 400), [""; 0]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn mixed_case_rules_keep_the_weekdays_and_count() {
         let text = "BEGIN:VEVENT\nSUMMARY:Team Sync\nDTSTART:20261207T090000\nrrule:freq=Weekly;ByDay=mo,We;count=2\nEND:VEVENT";
         let r = list(text, Date::new(2026, 12, 1), 31);
         assert_eq!(r, [("Team Sync".to_string(), "2026-12-07 9:00".to_string()), ("Team Sync".to_string(), "2026-12-09 9:00".to_string())]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_calendar_that_was_cut_off() {
         let t = "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
         assert!(whole(t) && whole(&t.to_lowercase()) && whole(&format!("{t}<!-- cached -->")));
         assert!(!whole(&t[..t.len() - 5]) && !whole("<html>") && !whole("") && !whole(&format!("{t}BEGIN:VCALENDAR\r\n")));
     }
     #[test]
-    #[ignore = "bisect"]
     fn weeks_begin_where_the_rule_says() {
         let days = |rule: &str, start: &str, from: Date, n| {
             let r = list(&format!("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:{start}\nRRULE:{rule}\nEND:VEVENT"), from, n);
@@ -846,7 +826,6 @@ mod tests {
         assert_eq!(days("FREQ=WEEKLY;WKST=SU;INTERVAL=2;BYDAY=SU,WE", "20261206T090000", Date::new(2026, 12, 1), 31), ["2026-12-06", "2026-12-09", "2026-12-20", "2026-12-23"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn weekly_positions_count_only_the_selected_days() {
         let days = |rule: &str, start: &str| {
             let text = format!("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:{start}T090000\nRRULE:FREQ=WEEKLY;COUNT=2;{rule}\nEND:VEVENT");
@@ -857,7 +836,6 @@ mod tests {
         assert_eq!(days("BYMONTH=12;BYDAY=MO,TU;BYSETPOS=1", "20261201"), ["2026-12-01 9:00", "2026-12-07 9:00"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn weekly_with_exceptions_and_moves() {
         let r = list(
             "BEGIN:VEVENT\nUID:a\nSUMMARY:Standup\nDTSTART;TZID=Europe/Warsaw:20261130T093000\nRRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR\nEXDATE;TZID=Europe/Warsaw:20261225T093000\nEND:VEVENT\nBEGIN:VEVENT\nUID:a\nRECURRENCE-ID:20261223T093000\nSUMMARY:Standup late\nDTSTART:20261223T110000\nEND:VEVENT",
@@ -865,7 +843,6 @@ mod tests {
         assert_eq!(r.iter().map(|x| x.1.as_str()).collect::<Vec<_>>(), ["2026-12-21 9:30", "2026-12-23 11:00"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn every_rule_keeps_to_its_months() {
         let days = |rule: &str, start: &str, from: Date, n| {
             let r = list(&format!("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:{start}\nRRULE:{rule}\nEND:VEVENT"), from, n);
@@ -880,7 +857,6 @@ mod tests {
         assert_eq!(days("FREQ=DAILY;BYMONTH=1;COUNT=32", "20260101T090000", Date::new(2027, 1, 1), 31), ["2027-01-01"], "the months between do not count");
     }
     #[test]
-    #[ignore = "bisect"]
     fn rules() {
         let one =
             |rule: &str, start: &str, from: Date, days| list(&format!("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:{start}\nRRULE:{rule}\nEND:VEVENT"), from, days).into_iter().map(|x| x.1).collect::<Vec<_>>();
@@ -893,7 +869,6 @@ mod tests {
         assert_eq!(one("FREQ=SECONDLY", "20261224T100000", Date::new(2026, 12, 24), 1).len(), 1);
     }
     #[test]
-    #[ignore = "bisect"]
     fn dates_that_were_added() {
         let at = |body: &str| list(&format!("{NEW_YORK}\nBEGIN:VEVENT\nUID:a\nSUMMARY:x\n{body}\nEND:VEVENT"), Date::new(2026, 12, 1), 31).into_iter().map(|e| e.1).collect::<Vec<_>>();
         assert_eq!(at("DTSTART:20261201T090000\nRDATE:20261209T100000,20261217T090000\nRDATE:20261203T090000"), ["2026-12-01 9:00", "2026-12-03 9:00", "2026-12-09 10:00", "2026-12-17 9:00"]);
@@ -906,7 +881,6 @@ mod tests {
         assert_eq!(at("DTSTART:20261201T090000\nRDATE:20261209T090000,20261210T090000\nEXDATE:20261209T090000"), ["2026-12-01 9:00", "2026-12-10 9:00"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn extra_dates_keep_their_own_lengths() {
         let event = "BEGIN:VEVENT\nDTSTART:20261201T090000Z\nDTEND:20261201T100000Z\nRRULE:FREQ=DAILY;COUNT=4\nRDATE;VALUE=PERIOD:20261202T090000Z/20261202T113000Z,20261203T090000Z/PT30M,20261205T090000Z/PT2H\nRDATE:20261202T090000Z\nEXDATE:20261205T090000Z\nEND:VEVENT";
         let day = Date::new(2026, 12, 1);
@@ -914,7 +888,6 @@ mod tests {
         assert_eq!(times, [(day, 60), (day.add(1), 150), (day.add(2), 30), (day.add(3), 60)]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_extra_period_can_reach_the_calendar_from_the_day_before() {
         let event = "BEGIN:VEVENT\nDTSTART:20261201T090000\nDURATION:PT1H\nRDATE;VALUE=PERIOD:20261209T220000/20261210T020000\nEND:VEVENT";
         let day = Date::new(2026, 12, 10);
@@ -923,7 +896,6 @@ mod tests {
         assert_eq!((all[0].start, all[0].end), (day.add(-1).at(22 * 60), day.at(120)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_extra_period_uses_its_time_zone_and_duration_units() {
         let event = format!(
             "{NEW_YORK}\nBEGIN:VEVENT\nDTSTART;TZID=America/New_York:20260307T120000\nDURATION:PT1H\nRDATE;TZID=America/New_York;VALUE=PERIOD:20260307T120000/P1D,20260308T013000/PT2H\nEND:VEVENT"
@@ -933,7 +905,6 @@ mod tests {
         assert_eq!(times, [(day.at(17 * 60), day.add(1).at(16 * 60)), (day.add(1).at(6 * 60 + 30), day.add(1).at(8 * 60 + 30))]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_period_ending_beyond_the_window_uses_the_later_offset() {
         let event = format!("{NEW_YORK}\nBEGIN:VEVENT\nDTSTART;TZID=America/New_York:20260301T120000\nRDATE;TZID=America/New_York;VALUE=PERIOD:20260301T120000/20260315T120000\nEND:VEVENT");
         let day = Date::new(2026, 3, 1);
@@ -942,7 +913,6 @@ mod tests {
         assert_eq!((all[0].start, all[0].end), (day.at(17 * 60), day.add(14).at(16 * 60)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn bad_periods_do_not_make_extra_events() {
         let event = "BEGIN:VEVENT\nDTSTART:20261201T090000\nDURATION:PT1H\nRDATE;VALUE=PERIOD:20261202T090000/PT0S,20261203T090000/-PT1H,20261204T090000/20261204T080000,20261205T090000/garbage,20261206/20261207\nRDATE:20261207T090000\nEND:VEVENT";
         let day = Date::new(2026, 12, 1);
@@ -950,25 +920,21 @@ mod tests {
         assert_eq!(days, [day, day.add(6)]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn monthly_plain_weekdays_include_every_match() {
         let r = list("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20261207T090000\nRRULE:FREQ=MONTHLY;BYDAY=MO;COUNT=5\nEND:VEVENT", Date::new(2026, 12, 1), 50);
         assert_eq!(r.iter().map(|e| e.1.as_str()).collect::<Vec<_>>(), ["2026-12-07 9:00", "2026-12-14 9:00", "2026-12-21 9:00", "2026-12-28 9:00", "2027-01-04 9:00",]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn monthly_weekdays_are_counted_in_date_order() {
         let r = list("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20261207T090000\nRRULE:FREQ=MONTHLY;BYDAY=-1FR,1MO;COUNT=3\nEND:VEVENT", Date::new(2026, 12, 1), 62);
         assert_eq!(r.iter().map(|e| e.1.as_str()).collect::<Vec<_>>(), ["2026-12-07 9:00", "2026-12-25 9:00", "2027-01-04 9:00"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn monthly_overlapping_weekdays_count_once() {
         let r = list("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20260803T090000\nRRULE:FREQ=MONTHLY;BYDAY=1MO,-5MO;COUNT=3\nEXDATE:20260907T090000\nEND:VEVENT", Date::new(2026, 8, 1), 92);
         assert_eq!(r.iter().map(|e| e.1.as_str()).collect::<Vec<_>>(), ["2026-08-03 9:00", "2026-10-05 9:00"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn monthly_weekdays_respect_start_and_until() {
         let r = list("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20261209T090000\nRRULE:FREQ=MONTHLY;BYDAY=WE,MO;UNTIL=20270104T090000\nEND:VEVENT", Date::new(2026, 12, 1), 45);
         assert_eq!(
@@ -977,7 +943,6 @@ mod tests {
         );
     }
     #[test]
-    #[ignore = "bisect"]
     fn monthly_places_among_the_weekdays() {
         let days = |rule: &str| {
             let r = list(&format!("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20261201T090000\nRRULE:FREQ=MONTHLY;{rule}\nEND:VEVENT"), Date::new(2026, 12, 1), 62);
@@ -988,7 +953,6 @@ mod tests {
         assert_eq!(days("BYDAY=SA,SU;BYSETPOS=1,-1;COUNT=3"), ["2026-12-05", "2026-12-27", "2027-01-02"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn daily_keeps_to_its_weekdays() {
         let r = list("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20261221T090000\nRRULE:FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR;COUNT=7\nEND:VEVENT", Date::new(2026, 12, 21), 14);
         assert_eq!(
@@ -997,7 +961,6 @@ mod tests {
         );
     }
     #[test]
-    #[ignore = "bisect"]
     fn length_from_duration() {
         let len = |body: &str| {
             let t = format!("BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:x\r\n{body}\r\nEND:VEVENT\r\nEND:VCALENDAR");
@@ -1012,7 +975,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn times_that_do_not_exist() {
         let at = |t: &str| list(&format!("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:20261222T{t}\nEND:VEVENT"), Date::new(2026, 12, 20), 10).into_iter().map(|e| e.1).collect::<Vec<_>>();
         assert_eq!(at("093000"), ["2026-12-22 9:30"]);
@@ -1026,13 +988,11 @@ mod tests {
         assert_eq!(e.iter().map(|e| e.end - e.start).collect::<Vec<_>>(), [LONGEST]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn garbage_is_harmless() {
         assert!(events("BEGIN:VEVENT\nDTSTART:2026\nDTSTART:ąąąąąąąąąąąą\nRRULE:FREQ=WEEKLY;BYDAY=X\nRRULE:FREQ=WEEKLY;BYDAY=€\nEND:VEVENT", Date::new(2026, 1, 1), Date::new(2026, 2, 1), &|x| x)
             .is_empty());
     }
     #[test]
-    #[ignore = "bisect"]
     fn yearly_weekdays_without_a_month_are_counted_across_the_year() {
         let days = |start: &str, rule: &str| {
             let event = format!("BEGIN:VEVENT\nSUMMARY:x\nDTSTART:{start}T090000\nRRULE:FREQ=YEARLY;COUNT=3;{rule}\nEND:VEVENT");

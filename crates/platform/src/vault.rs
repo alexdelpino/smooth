@@ -56,7 +56,6 @@ fn open_up(path: &Path) {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn only_what_is_sealed_is_opened() {
         let sealed = seal(b"a secret".to_vec());
         assert!(sealed.starts_with(MARK) && !sealed.windows(6).any(|w| w == b"secret"));

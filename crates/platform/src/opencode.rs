@@ -85,7 +85,6 @@ mod tests {
         agents(&rows, Maker::OpenCode).into_iter().map(|a| (a.id, a.project, a.phase)).collect()
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_session_says_how_it_goes() {
         let s = |id: &str, parent: &str, busy: i64, idle: &str, outcome: &str, ago: i64| format!("('{id}', 'T', 'C:/work/{id}/', {parent}, {}, {idle}, '{outcome}', {}, NULL)", NOW - busy, NOW - ago);
         let sessions = [
@@ -109,7 +108,6 @@ mod tests {
         assert_eq!(phases(&tables), want.map(|(id, p)| (id.to_string(), id.to_string(), p)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn older_ones_are_known_by_their_last_message() {
         // What the last message says, what its last part does, and how long ago that was.
         let of = |message: &str, part: &str, ago: i64| {
@@ -137,7 +135,6 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_database_of_another_kind_is_none() {
         let db = Db::open(Path::new(":memory:")).unwrap();
         assert!(sessions(&db, "", NOW).is_none());

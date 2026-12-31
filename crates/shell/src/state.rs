@@ -1523,7 +1523,6 @@ pub mod tests {
         st
     }
     #[test]
-    #[ignore = "bisect"]
     fn movement_and_saving_follow_windows_unless_told_otherwise() {
         let mut st = with(vec![]);
         for windows in [true, false] {
@@ -1538,7 +1537,6 @@ pub mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_app_keeps_its_own_icon_until_the_chosen_one_is_there() {
         let mut st = with(vec![]);
         st.cfg.bar.icons.insert("app".into(), "chosen.png".into());
@@ -1552,7 +1550,6 @@ pub mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_program_is_not_taken_for_an_app_without_one() {
         let app = |id: &str, target: &str| os::apps::App { id: id.into(), target: target.into(), ..Default::default() };
         let st = with(vec![app("Store!App", ""), app("Maker.Game", r"C:\Game\GameLauncher.exe")]);
@@ -1561,7 +1558,6 @@ pub mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_message_is_known_again_by_its_words_and_its_sender() {
         let mut st = with(["Mail", "Chat"].map(|id| os::apps::App { id: id.into(), name: id.into(), ..Default::default() }).into());
         let note = |id, aumid: &str, body: &str, at| os::notify::Note {
@@ -1585,7 +1581,6 @@ pub mod tests {
         assert_eq!(["Mail", "Mail.Work", "Some.Program", "Chat"].map(|a| st.mutes(&note(1, a, "", 0))), [true, true, true, false]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_second_screen_shows_what_is_on_it() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         (st.main, st.bars) = (1, vec![1, 2]);
@@ -1618,7 +1613,6 @@ pub mod tests {
         assert_eq!(st.tasks_on(1).iter().filter_map(|t| st.one(t)).map(|w| w.hwnd).collect::<Vec<_>>(), [11, 10, 12, 13]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn screens_are_told_apart() {
         let m = |id, n: u8, x| os::util::Monitor { id, name: format!(r"\\.\DISPLAY{n}"), x, y: 0, w: 1920, h: 1080, scale: 1.0, primary: id == 1 };
         let all = [m(1, 1, 0), m(2, 2, -1920), m(3, 3, 1920), m(4, 4, 3840), m(5, 5, 5760)];
@@ -1629,7 +1623,6 @@ pub mod tests {
         assert_eq!(v.iter().map(|d| d.key.as_str()).collect::<Vec<_>>(), ["p1", "p2", "p3", r"\\.\DISPLAY4", r"\\.\DISPLAY5"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn what_is_said_of_one_screen_counts_beside_others() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         let display = |monitor, key: &str| Display { monitor, key: key.into(), name: key.into() };
@@ -1643,7 +1636,6 @@ pub mod tests {
         assert_eq!((st.hide_on(2), st.islands_on(2).count(), st.only()), (Hide::Never, 7, None));
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_calendar_turns_by_what_it_shows() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         st.day = Date::new(2026, 1, 31);
@@ -1660,7 +1652,6 @@ pub mod tests {
         assert_eq!(st.second(st.day), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_stale_notification_click_cannot_open_a_different_toast() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         let note =
@@ -1673,7 +1664,6 @@ pub mod tests {
         assert_eq!(st.note(1), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn news_is_told_on_one_screen_or_on_all() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         let until = Instant::now() + Duration::from_secs(60);
@@ -1686,7 +1676,6 @@ pub mod tests {
         assert!(st.app_volume_showing());
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_stopwatch_counts_up_and_never_ends() {
         let mut t = Timer::up(Duration::from_secs(75));
         assert_eq!((t.shown().0.as_str(), t.over()), ("1:15", false));
@@ -1696,7 +1685,6 @@ pub mod tests {
         assert!(Timer { ends: Instant::now(), ..Timer::new(60, false) }.over());
     }
     #[test]
-    #[ignore = "bisect"]
     fn news_is_in_the_pill_or_on_a_card() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         let note = os::notify::Note { id: 1, app: "a".into(), aumid: String::new(), title: "b".into(), body: String::new(), at: 0, face: None, click: None, source: None, tray: None, asks: false };
@@ -1726,7 +1714,6 @@ pub mod tests {
         }
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_pill_of_an_upright_bar_lies_down_only_to_tell() {
         use smooth_core::config::Edge;
         let look = os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
@@ -1756,7 +1743,6 @@ pub mod tests {
         assert_ne!(playing, st.pill_news());
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_pill_keeps_the_song_until_the_next_one() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         assert!(!st.between_songs(None, false));
@@ -1770,7 +1756,6 @@ pub mod tests {
         assert!(!st.between_songs(Some(&paused), true) && !st.between_songs(Some(&other), false));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_new_song_is_shown_for_a_moment_if_that_is_wanted() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         let song = |title: &str, playing| os::media::Track { title: title.into(), ..track("a", playing) };
@@ -1790,7 +1775,6 @@ pub mod tests {
         assert!(st.pill(0) == Pill::Media);
     }
     #[test]
-    #[ignore = "bisect"]
     fn music_that_is_left_out_is_not_in_the_pill() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         st.track = Some(track("video", true));
@@ -1803,7 +1787,6 @@ pub mod tests {
         assert_eq!(st.pill(0), Pill::Idle);
     }
     #[test]
-    #[ignore = "bisect"]
     fn music_paused_in_the_pill_stays_there() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         st.track = Some(track("player", false));
@@ -1815,7 +1798,6 @@ pub mod tests {
         assert!(matches!(st.pill(0), Pill::Next(..)));
     }
     #[test]
-    #[ignore = "bisect"]
     fn silent_music_gives_way_to_what_was_chosen() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         st.track = Some(track("player", false));
@@ -1832,7 +1814,6 @@ pub mod tests {
         assert!(!st.pill_away(0));
     }
     #[test]
-    #[ignore = "bisect"]
     fn previews_can_be_kept_for_apps_with_several_windows() {
         let mut st = with(vec![]);
         for (hwnd, app) in [(1, "one"), (2, "two"), (3, "two")] {
@@ -1848,7 +1829,6 @@ pub mod tests {
         assert_eq!(shown(Previews::Never), [false; 3]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_app_wears_the_badge_of_one_of_its_windows() {
         let mut st = with(vec![]);
         let task = |id: &str, windows: &[isize]| Task { id: id.into(), windows: windows.to_vec(), pinned: true };
@@ -1863,7 +1843,6 @@ pub mod tests {
         assert!(st.badge(&task("Shop.Chat_x!App", &[])).is_none() && st.badge(&task("a", &[11])).is_none(), "switched off");
     }
     #[test]
-    #[ignore = "bisect"]
     fn an_app_shows_the_work_that_will_take_longest() {
         let mut st = with(vec![]);
         let at = |percent| os::tray::Progress { percent, pace: os::tray::Pace::Going };
@@ -1875,7 +1854,6 @@ pub mod tests {
         assert_eq!((of(&[1, 2, 3], true), of(&[1, 2], true), of(&[1], true), of(&[2], false)), (Some(12), Some(98), None, None));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_pinned_profile_is_known_without_a_window() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         let p = |name: &str, icon: &str| Profile { app: "B".into(), name: name.into(), icon: icon.into(), command: "b.exe".into() };
@@ -1888,7 +1866,6 @@ pub mod tests {
         assert!(st.icon("B.2").is_none() && st.wanted.borrow().contains("B"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_holiday_lasts_all_day() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         let d = Date::new(2026, 12, 24);
@@ -1903,7 +1880,6 @@ pub mod tests {
         assert_eq!([st.count(d, 3), st.count(d, 9), st.count(d.add(1), 3), st.count(d.add(2), 3)], [3, 6, 1, 0]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_pill_shows_events_of_your_own() {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         let d = Date::new(2026, 12, 24);

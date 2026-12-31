@@ -899,7 +899,6 @@ pub fn watch(post: Post<()>) {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "bisect"]
     fn reads_the_number_of_a_class() {
         let g = GUID::from_u128(0x849d5497_0c74_4be8_a4e0_6f1b2a4f2c11);
         assert_eq!(class("849D5497-0c74-4be8-a4e0-6f1b2a4f2c11"), Some(g));
@@ -911,7 +910,6 @@ mod tests {
         assert_eq!(listener("Smooth.No.Such.App"), None);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_shortcut_with_arguments_does_not_own_the_program() {
         let a = |n: &str, t: &str| App { id: n.into(), name: n.into(), target: t.into(), ..Default::default() };
         let cmd = format!("{}\\system32\\cmd.exe", std::env::var("SystemRoot").unwrap());
@@ -920,7 +918,6 @@ mod tests {
         assert!(v.iter().all(|a| !a.shared));
     }
     #[test]
-    #[ignore = "bisect"]
     fn apps_that_differ_only_in_their_arguments_share_a_program() {
         let a = |n: &str, t: &str| App { id: n.into(), name: n.into(), target: t.into(), ..Default::default() };
         let launcher = r"C:\O\Launcher.exe";
@@ -937,7 +934,6 @@ mod tests {
         assert_eq!(v[0].target, launcher, "it can still be shown in its folder");
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_desktop_adds_only_what_is_new() {
         let a = |n: &str, t: &str, args| (App { id: n.into(), name: n.into(), target: t.into(), ..Default::default() }, args);
         let known = [a("Launcher", r"D:\L\Launcher.exe", false), a("Mail", "", false)];
@@ -953,7 +949,6 @@ mod tests {
         assert_eq!(names, ["Play the game", "Another profile", "A link"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn only_links_of_launchers_are_games() {
         assert!(starts_a_game("[InternetShortcut]\r\nIconIndex=0\r\nURL=com.epicgames.launcher://apps/x?action=launch\r\n"));
         for other in ["https://example.com", "HTTP://example.com", "file:///C:/a.exe", "steam://rungameid/1", "://x", r"C:\a.exe", ""] {
@@ -962,7 +957,6 @@ mod tests {
         assert!(!starts_a_game("BASEURL=game://x"));
     }
     #[test]
-    #[ignore = "bisect"]
     fn other_files_on_the_desktop_are_no_news() {
         let dir = std::env::temp_dir().join(format!("smooth-desktop-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -975,7 +969,6 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
     #[test]
-    #[ignore = "bisect"]
     fn the_picture_without_a_plate() {
         let names = [
             "Logo.scale-200.png",
@@ -998,7 +991,6 @@ mod tests {
         assert_eq!(unplated(scaled.into_iter(), "Logo", 64, false), Some(scaled[1]));
     }
     #[test]
-    #[ignore = "bisect"]
     fn explorer_is_there_also_when_windows_does_not_list_it() {
         let v = with_explorer(with_explorer(vec![App::default()]));
         assert!(v.len() == 2 && v[1].id == EXPLORER && Path::new(&v[1].target).is_file());
@@ -1007,13 +999,11 @@ mod tests {
         assert_eq!(with_explorer(vec![listed.clone()]), [listed]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn programs_with_and_without_an_icon() {
         assert!(has_icon(&format!("{}\\explorer.exe", std::env::var("SystemRoot").unwrap())));
         assert!(!has_icon(&std::env::current_exe().unwrap().to_string_lossy()), "tests are built without one");
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_shortcut_of_a_program_without_an_icon_has_none_either() {
         let _ = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
         let windows = std::env::var("SystemRoot").unwrap();
@@ -1037,7 +1027,6 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_document_is_forgotten_but_not_deleted() {
         let dir = std::env::temp_dir().join(format!("smooth-recent-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -1065,7 +1054,6 @@ mod tests {
         assert_eq!(left, ["Other.lnk", "Plan.txt", "Plan.txt.bak"]);
     }
     #[test]
-    #[ignore = "bisect"]
     fn dir_watcher_hears_added_and_removed_shortcuts() {
         use std::sync::mpsc::channel;
         use std::time::Duration;
@@ -1106,7 +1094,6 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_shortcut_keeps_its_arguments() {
         let _ = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
         let windows = std::env::var("SystemRoot").unwrap();

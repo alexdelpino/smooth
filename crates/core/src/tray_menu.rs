@@ -42,7 +42,6 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "bisect"]
     fn panel_activation_during_a_second_click_does_not_cancel_the_handoff() {
         assert_eq!(MenuFocus::Waiting.change(Foreground::Panel, false, true), Action::KeepWaiting);
         assert_eq!(MenuFocus::Waiting.change(Foreground::Owner, false, true), Action::TrackOwner);
@@ -50,7 +49,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "bisect"]
     fn exit_returns_to_the_tray_but_switching_away_dismisses_it() {
         assert_eq!(MenuFocus::App.change(Foreground::Elsewhere, false, true), Action::WaitForExit);
         assert_eq!(MenuFocus::App.change(Foreground::Elsewhere, true, false), Action::Restore);

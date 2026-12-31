@@ -111,7 +111,6 @@ mod tests {
         String::from_utf16(&request_path(&s.encode_utf16().collect::<Vec<_>>())).unwrap()
     }
     #[test]
-    #[ignore = "bisect"]
     fn a_missing_path_is_the_root() {
         assert_eq!(path(""), "/");
         assert_eq!(path("?ics=1"), "/?ics=1");
@@ -119,13 +118,11 @@ mod tests {
         assert_eq!(path(":8443?x=1#f"), "/?x=1");
     }
     #[test]
-    #[ignore = "bisect"]
     fn paths_stay_and_fragments_go() {
         assert_eq!(path("/a/b?x=1#frag"), "/a/b?x=1");
         assert_eq!(path(":443/cal.ics#top"), "/cal.ics");
     }
     #[test]
-    #[ignore = "bisect"]
     fn only_https_is_fetched() {
         assert!(fetch("http://example.com/a", 10, |_| {}).is_err());
         assert!(fetch("", 10, |_| {}).is_err());
