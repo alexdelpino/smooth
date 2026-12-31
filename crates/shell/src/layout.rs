@@ -409,8 +409,11 @@ mod tests {
         let sh = shared();
         let (mut ctx, mut st) = screen(1920.0, 1080.0);
         let original = islands(&st, &sh, &mut ctx, None);
+        assert!(original.iter().all(|i| i.0 != Island::Tray));
         st.cfg.bar.toggle_tray_pin("app:chat:1");
-        assert_eq!(islands(&st, &sh, &mut ctx, None), original);
+        // Fork: pinning brings the chevron, even before its icon shows.
+        let chevron = islands(&st, &sh, &mut ctx, None);
+        assert!(chevron.iter().any(|(i, r)| *i == Island::Tray && r.w > 0.0));
         let mut icon = smooth_platform::tray::Icon::default();
         icon.pin_key = "app:chat:1".into();
         icon.image = Some(smooth_platform::image::Pixels { w: 1, h: 1, bgra: vec![255; 4] }.into());
@@ -418,7 +421,7 @@ mod tests {
         let shown = islands(&st, &sh, &mut ctx, None);
         assert!(shown.iter().any(|(i, r)| *i == Island::Tray && r.w > 0.0));
         st.tray[0].hidden = true;
-        assert_eq!(islands(&st, &sh, &mut ctx, None), original);
+        assert_eq!(islands(&st, &sh, &mut ctx, None), chevron);
         st.tray[0].hidden = false;
         assert_eq!(islands(&st, &sh, &mut ctx, None), shown);
         // A program can give the same number to all of its icons, one window each: one pin shows them all.
@@ -445,9 +448,9 @@ mod tests {
         for i in 1..=30 {
             st.cfg.bar.toggle_tray_hidden(&format!("app:chat:{i}"));
         }
-        // Back to the chevron alone, as at the beginning.
+        // Back to the chevron alone.
         st.cfg.bar.tray_arrow = false;
-        assert_eq!(islands(&st, &sh, &mut ctx, None), original);
+        assert_eq!(islands(&st, &sh, &mut ctx, None), chevron);
     }
 
     #[test]

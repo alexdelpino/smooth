@@ -1630,10 +1630,10 @@ pub mod tests {
         st.cfg.bar.on_screen("tv", |s| (s.hide, s.without) = (Some(Hide::Always), vec![Island::Status]));
         st.only = Some("tv".into());
         assert_eq!((st.hide_on(1), st.hide_on(2), st.only().map(|d| d.monitor)), (Hide::Never, Hide::Always, Some(2)));
-        assert_eq!((st.islands_on(1).count(), st.islands_on(2).count()), (7, 6));
+        assert_eq!((st.islands_on(1).count(), st.islands_on(2).count()), (9, 8), "fork default: weather and pill left, tray and status right");
         // Alone, a screen without a clock would be the only one there is.
         st.displays.remove(0);
-        assert_eq!((st.hide_on(2), st.islands_on(2).count(), st.only()), (Hide::Never, 7, None));
+        assert_eq!((st.hide_on(2), st.islands_on(2).count(), st.only()), (Hide::Never, 9, None));
     }
     #[test]
     fn the_calendar_turns_by_what_it_shows() {
@@ -1728,7 +1728,7 @@ pub mod tests {
             // A panel is open there, on one of the screens.
             st.no_place.set(Some(1));
             assert!(!st.pill_lies(1) && st.pill_lies(2));
-            (st.volume_until, st.no_place) = (None, Cell::new(None));
+            (st.told_until, st.no_place) = (None, Cell::new(None));
             assert!(!st.pill_lies(1), "music can go on for hours");
             st.told_until = soon;
             assert!(st.pill_lies(1));
