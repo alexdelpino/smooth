@@ -594,7 +594,7 @@ fn notes_body(ui: &mut Ui, mut a: Rect) {
         }
         ui.p.text(&body, words, smooth_compose::TextStyle { size: 12.0, weight: 400, align: Align::Left, color: c.dim, wrap: true });
     }
-    ui.button(a.center(170.0, 28.0), None, tr("Clear everything"), Kind::Quiet, Act::NotesClear);
+    // The clear button sits under the list in draw(), always in sight; not again here.
 }
 
 /// The clock's panel, tall at the right like Windows 10: notifications fill

@@ -47,7 +47,6 @@ fn d3d_device() -> Result<ID3D11Device> {
 impl Gfx {
     /// The calling thread needs a dispatcher queue.
     pub fn new() -> Result<Rc<Gfx>> {
-        println!("::error::CI-TEST {}", std::thread::current().name().unwrap_or("?"));
         unsafe {
             let compositor = Compositor::new()?;
             let factory: ID2D1Factory1 = D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, None)?;
@@ -59,7 +58,6 @@ impl Gfx {
     }
     /// Only what is needed to measure text.
     pub fn fonts() -> Result<Shared> {
-        println!("::error::CI-TEST {}", std::thread::current().name().unwrap_or("?"));
         unsafe { Shared::new(&D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, None)?) }
     }
     pub fn generation(&self) -> u64 {
