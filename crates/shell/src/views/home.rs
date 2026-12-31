@@ -793,6 +793,7 @@ mod tests {
     fn many_notifications_do_not_push_the_button_to_clear_them_out_of_sight() {
         let easel = Easel::new();
         let mut st = state();
+        st.month = false; // fork default is the whole month
         st.tab = Tab::Notes;
         let clear = |out: &Out| out.spots.iter().find(|s| matches!(s.act, Act::NotesClear)).map(|s| s.r);
         let ctx = screen(1080.0);
@@ -830,6 +831,8 @@ mod tests {
     #[test]
     fn the_list_grows_with_what_waits_in_it() {
         let mut st = state();
+        st.month = false; // fork default is the whole month
+        st.month = false; // fork default is the whole month
         let list = |st: &State, h: f32| parts(st, screen(h)).list.unwrap();
         let few = size(&st, screen(1080.0)).1;
         assert_eq!(list(&st, 1080.0), LIST);
@@ -846,6 +849,7 @@ mod tests {
     fn every_event_of_a_full_day_can_be_reached() {
         let easel = Easel::new();
         let mut st = state();
+        st.month = false; // fork default is the whole month
         st.own = (8..15).map(|h| smooth_core::store::OwnEvent { title: "Lunch".into(), start: st.day.at(h * 60) }).collect();
         let ctx = screen(1080.0);
         let (list, total) = easel.draw(&st, ctx, size(&st, ctx), draw).day.unwrap();
